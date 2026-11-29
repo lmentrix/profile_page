@@ -14,12 +14,11 @@ At the top of the `<script>` in `page.html`, change `CFG`:
 const CFG = {
   github:   "https://github.com/lmentrix",
   githubUser: "lmentrix",
-  linkedin: "https://www.linkedin.com/in/YOUR-LINKEDIN-ID/",
+  linkedin: "https://www.linkedin.com/in/yifei-zhou-b4b707184/",
   resume:   "resume.pdf"
 };
 ```
 
-Your LinkedIn public URL is shown at LinkedIn → Me → View profile → "Public profile & URL" (it looks like `linkedin.com/in/your-name`).
 
 ## Publish on GitHub Pages
 Repo: `lmentrix/profile_page`. In the repo go to Settings → Pages → Build and deployment → Source: "Deploy from a branch", Branch: `main`, folder `/ (root)`, Save.
