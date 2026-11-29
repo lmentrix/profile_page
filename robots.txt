@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://profile-page.synaptik.workers.dev/sitemap.xml

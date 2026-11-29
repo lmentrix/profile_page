@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- Social share card (1200x630). Rendered to og-image.png by tools/render-og.js -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@400;500&family=Special+Elite&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:1200px;height:630px;background:#05070a;color:#e6ecf1;overflow:hidden}
+body{position:relative;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+canvas{position:absolute;inset:0}
+.bar{position:absolute;left:0;right:0;height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 56px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#e8483d;background:rgba(232,72,61,.09)}
+.bar.t{top:0;border-bottom:1px solid rgba(232,72,61,.4)}
+.bar.b{bottom:0;border-top:1px solid rgba(232,72,61,.4)}
+.c{position:absolute;left:56px;top:92px;width:640px}
+.eb{font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:#7c8994;margin-bottom:26px}
+.eb b{color:#9fdcff;font-weight:400}
+h1{font-family:"Syncopate","Arial Black",sans-serif;font-weight:700;font-size:112px;line-height:.9;letter-spacing:-.02em;margin:0 0 30px;text-transform:uppercase}
+h1 span{display:block}
+h1 .o{color:transparent;-webkit-text-stroke:2px #e6ecf1}
+.roles{display:flex;flex-wrap:wrap;gap:10px}
+.roles span{border:1px solid rgba(176,206,230,.3);padding:8px 13px;font-size:16px;letter-spacing:.06em;color:#c9d4dc}
+.meta{margin-top:30px;font-size:16px;letter-spacing:.12em;color:#7c8994;text-transform:uppercase}
+.ink{position:absolute;left:380px;top:300px;font-family:"Special Elite","Courier New",monospace;font-size:34px;letter-spacing:.14em;text-transform:uppercase;color:#e8483d;border:4px double #e8483d;padding:10px 20px 6px;transform:rotate(-10deg);opacity:.9}
+.corner{position:absolute;width:26px;height:26px;border:0 solid rgba(176,206,230,.35)}
+</style></head>
+<body>
+<canvas id="c" width="1200" height="630"></canvas>
+<div class="bar t"><span>Declassified // Public release</span><span>Case file YZ-01</span></div>
+<div class="c">
+  <div class="eb"><b>■</b> Case file YZ-01 &nbsp; <b>■</b> Burnaby, BC</div>
+  <h1><span>Yifei</span><span class="o">Zhou</span></h1>
+  <div class="roles"><span>Economics &amp; Finance</span><span>AI Automation</span><span>Software</span></div>
+  <div class="meta">Simon Fraser University · B.A. Economics</div>
+</div>
+<div class="ink">Declassified</div>
+<div class="bar b"><span>profile-page.synaptik.workers.dev</span><span>EN · ZH · ES · JA</span></div>
+<script>
+const x = document.getElementById("c").getContext("2d");
+let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+// stars
+for (let i = 0; i < 260; i++) { x.fillStyle = `rgba(150,170,185,${.15 + r() * .4})`; x.fillRect(r() * 1200, r() * 630, 1.2, 1.2); }
+// point-cloud saucer, projected with a slight tilt
+const cx = 905, cy = 290, tilt = .28, S = 175;
+function dot(px, py, pz, a, col) {
+  const y2 = py * Math.cos(tilt) - pz * Math.sin(tilt), z2 = py * Math.sin(tilt) + pz * Math.cos(tilt);
+  const k = 1 / (1 + z2 * .12);
+  x.fillStyle = col.replace("A", (a * (.55 + .45 * (1 - z2 * .3))).toFixed(2));
+  const sz = 1.2 + r() * 1.5;
+  x.fillRect(cx + px * S * k, cy - y2 * S * k, sz, sz);
+}
+for (let i = 0; i < 9000; i++) {
+  const th = r() * Math.PI * 2, q = r();
+  if (q < .55) { const rr = Math.sqrt(r()) * 1.65, sg = r() < .5 ? 1 : -1; dot(Math.cos(th) * rr, sg * .2 * (1 - (rr / 1.65) ** 2), Math.sin(th) * rr, .75, "rgba(230,236,241,A)"); }
+  else if (q < .72) { const ph = Math.acos(r()); dot(Math.cos(th) * Math.sin(ph) * .52, .14 + Math.cos(ph) * .39, Math.sin(th) * Math.sin(ph) * .52, .8, r() < .4 ? "rgba(159,220,255,A)" : "rgba(230,236,241,A)"); }
+  else if (q < .82) { dot(Math.cos(th) * 1.68, (r() - .5) * .03, Math.sin(th) * 1.68, .95, "rgba(159,220,255,A)"); }
+  else { const h = r(), rr = (.25 + h * .9) * Math.sqrt(r()); dot(Math.cos(th) * rr, -.2 - h * 1.5, Math.sin(th) * rr, .5 * (1 - h), "rgba(159,220,255,A)"); }
+}
+// orbit ring
+x.strokeStyle = "rgba(90,110,125,.5)"; x.setLineDash([4, 7]); x.beginPath(); x.ellipse(cx, cy + 10, 330, 80, 0, 0, Math.PI * 2); x.stroke();
+// HUD corners
+x.setLineDash([]); x.strokeStyle = "rgba(176,206,230,.35)";
+[[56, 56, 1, 1], [1144, 56, -1, 1], [56, 574, 1, -1], [1144, 574, -1, -1]].forEach(([a, b, dx, dy]) => { x.beginPath(); x.moveTo(a, b + 24 * dy); x.lineTo(a, b); x.lineTo(a + 24 * dx, b); x.stroke(); });
+document.body.dataset.ready = 1;
+</script>
+</body></html>
