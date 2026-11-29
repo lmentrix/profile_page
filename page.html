@@ -44,7 +44,7 @@ a{color:inherit;text-decoration:none}
 .flare{color:var(--flare)}
 
 /* ───────── stage + atmosphere ───────── */
-#stage{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;transition:filter .5s var(--ease-out)}
+#stage{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;display:block;transition:filter .5s var(--ease-out)}
 body.jolt #stage{filter:blur(2px) brightness(1.4)}
 .scrim{position:fixed;inset:0;z-index:1;pointer-events:none;
   background:
@@ -441,13 +441,20 @@ body.thud .wrap,body.thud .log-track{animation:thud .32s steps(4)}
   .repo-l{border-right:0;border-bottom:1px solid var(--line)}
 }
 @media (max-width:860px){
-  .scrim{background:linear-gradient(180deg,rgba(5,7,10,.25),rgba(5,7,10,.78) 70%)}
+  .scrim{background:
+     radial-gradient(130% 55% at 50% 24%,transparent 35%,rgba(5,7,10,.5) 80%),
+     linear-gradient(180deg,rgba(5,7,10,0) 0%,rgba(5,7,10,.28) 38%,rgba(5,7,10,.74) 62%,rgba(5,7,10,.86) 100%)}
+  #top .wrap{padding-top:calc(env(safe-area-inset-top,0px) + 46svh)}
+  #top .eyebrow{margin-bottom:18px}
+  .hud-bot .tele{display:none}
+  .corner{display:none}
   .rail{display:none}
   .tele div:nth-child(n+3){display:none}
   .dfields{grid-template-columns:repeat(2,minmax(0,1fr))}
   .classbar span:not(:nth-child(2)){display:none}
   .classbar{justify-content:center}
-  .name-wrap .ink{right:-6px;bottom:4px;font-size:14px}
+  .name-wrap .ink{right:-138px;bottom:16px;font-size:14px}
+  .sk-radar > .ink{left:auto;right:0;top:-14px;font-size:14px}
   .watermark{display:none}
   .classify div:nth-child(3){padding-left:0;border-left:0}
   .classify div{padding-bottom:14px}
@@ -470,6 +477,7 @@ body.thud .wrap,body.thud .log-track{animation:thud .32s steps(4)}
 }
 @media (max-width:520px){
   .clock .utc{display:none}
+  .classbar{letter-spacing:.16em;font-size:8.5px}
   .slate .rule,.slate .rule~span{display:none}
   .tele div:first-child{display:none}
   .sk-list{grid-template-columns:1fr}
@@ -1191,7 +1199,7 @@ function initThree() {
   const small = innerWidth < 760;
   const N = small ? 5200 : 9600;
   const renderer = new T.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: "high-performance" });
-  const PR = Math.min(devicePixelRatio || 1, 1.75);
+  const PR = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75);
   renderer.setPixelRatio(PR);
   renderer.setClearColor(0x05070a, 1);
   const scene = new T.Scene();
@@ -1288,6 +1296,9 @@ function initThree() {
 
   /* per-scene camera, object offset and shader weights */
   const wide = () => innerWidth > 860;
+  const LIFT = [.22, .2, .1, 0, .17, 0, .2];
+  const DIM_M = [1, .6, .62, .72, .42, .45, .8];
+  let offOn = false;
   const KF = [
     { c: [0, .55, 6.0], l: [0, -.35, 0], o: [1.4, .15, 0], roll: 0, beam: 1, sweep: 0, wave: 0, spin: 1 },
     { c: [-2.6, 1.0, 4.4], l: [0, 0, 0], o: [1.9, 0, 0], roll: -.06, beam: 0, sweep: 0, wave: 0, spin: 1 },
@@ -1309,13 +1320,13 @@ function initThree() {
     uTime: { value: 0 }, uBeam: { value: 1 }, uSweep: { value: 0 }, uWave: { value: 0 },
     uSize: { value: small ? 2.6 : 2.3 }, uPR: { value: PR },
     uC1: { value: new T.Color(0xe6ecf1) }, uC2: { value: new T.Color(0x9fdcff) }, uHot: { value: new T.Color(0xffb04a) },
-    uFog: { value: .045 }, uPulse: { value: RM ? 0 : 1 }
+    uFog: { value: .045 }, uPulse: { value: RM ? 0 : 1 }, uDim: { value: 1 }
   };
   const mat = new T.ShaderMaterial({
     uniforms: uni, transparent: true, depthWrite: false, blending: T.AdditiveBlending,
     vertexShader: `
       attribute float aRand; attribute float aBeam;
-      uniform float uTime,uBeam,uSweep,uWave,uSize,uPR,uFog,uPulse;
+      uniform float uTime,uBeam,uSweep,uWave,uSize,uPR,uFog,uPulse,uDim;
       varying float vA; varying float vHot; varying float vR; varying float vPulse;
       void main(){
         vec3 p = position;
@@ -1347,7 +1358,7 @@ function initThree() {
         float tw = .75 + .25*sin(uTime*2. + aRand*40.);
         gl_PointSize = uSize * uPR * (.55 + aRand*.9) * (1. + hot*1.8 + pulse*1.9 + breath*.22) * (4.5 / max(.4,-mv.z));
         float fog = exp(-uFog*uFog*mv.z*mv.z*1.2);
-        vA = (.30 + aRand*.55) * tw * (.78 + pulse*1.6 + breath*.3) * mix(1., 1.-fall, uBeam*aBeam) * fog;
+        vA = uDim * (.30 + aRand*.55) * tw * (.78 + pulse*1.6 + breath*.3) * mix(1., 1.-fall, uBeam*aBeam) * fog;
       }`,
     fragmentShader: `
       uniform vec3 uC1,uC2,uHot;
@@ -1380,10 +1391,15 @@ function initThree() {
   const ring = new T.Line(ringG, new T.LineDashedMaterial({ color: 0x3a4a58, dashSize: .06, gapSize: .1, transparent: true, opacity: .7 }));
   ring.computeLineDistances(); grp.add(ring);
 
+  /* size from the canvas box (100lvh), so phones don't re-layout when the browser bar hides */
+  let sw = 0, sh = 0;
   function resize() {
-    renderer.setSize(innerWidth, innerHeight, false);
-    cam.aspect = innerWidth / innerHeight;
-    cam.fov = innerWidth / innerHeight < .8 ? 58 : 42;
+    const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
+    if (w === sw && Math.abs(h - sh) < 2) return;
+    sw = w; sh = h;
+    renderer.setSize(w, h, false);
+    cam.aspect = w / h;
+    cam.fov = cam.aspect < .8 ? 56 : 42;
     cam.updateProjectionMatrix();
   }
   resize();
@@ -1428,19 +1444,27 @@ function initThree() {
     const KA = KF[a], KB = KF[b], W = wide() ? 1 : 0;
     tc.set(lerp(KA.c[0], KB.c[0], k), lerp(KA.c[1], KB.c[1], k), lerp(KA.c[2], KB.c[2], k));
     tl.set(lerp(KA.l[0], KB.l[0], k), lerp(KA.l[1], KB.l[1], k), lerp(KA.l[2], KB.l[2], k));
-    to.set(lerp(KA.o[0], KB.o[0], k) * W, lerp(KA.o[1], KB.o[1], k) + (W ? 0 : 1.5), lerp(KA.o[2], KB.o[2], k));
+    to.set(lerp(KA.o[0], KB.o[0], k) * W, lerp(KA.o[1], KB.o[1], k), lerp(KA.o[2], KB.o[2], k));
     /* in-scene camera moves (local progress) */
     const L = st.local, hold = 1 - (f - a);
     if (a === 3) { tc.x += L * 6 * hold; tl.x += L * 6 * hold; }           // truck along terrain
     if (a === 5) { tc.z -= L * 2.4 * hold; }                                  // dolly into the gate
     if (a === 2) { tc.x += (L - .5) * 1.2 * hold; }
     if (a === 0) { tc.z += L * .8; }
-    tc.x += nmx * .35; tc.y += -nmy * .22;
+    /* touch screens get a slow handheld drift instead of mouse parallax */
+    const px = FINE ? nmx : Math.sin(t * .27) * .45, py = FINE ? nmy : Math.cos(t * .21) * .28;
+    tc.x += px * .35; tc.y += -py * .22;
     const kd = RM ? 1 : 1 - Math.exp(-dt * 3.2);
     camPos.lerp(tc, kd); camLook.lerp(tl, kd); objPos.lerp(to, kd);
     roll = lerp(roll, lerp(KA.roll, KB.roll, k), kd);
     cam.position.copy(camPos); cam.lookAt(camLook); cam.rotateZ(roll);
     grp.position.copy(objPos);
+    const portrait = cam.aspect < .8;
+    if (portrait) {
+      cam.setViewOffset(sw, sh, 0, sh * lerp(LIFT[a], LIFT[b], k), sw, sh); offOn = true;
+      grp.scale.setScalar(clamp(cam.aspect * 1.75, .62, 1));
+      uni.uDim.value = lerp(DIM_M[a], DIM_M[b], k);
+    } else if (offOn) { cam.clearViewOffset(); offOn = false; grp.scale.setScalar(1); uni.uDim.value = 1; }
     const spin = lerp(KA.spin, KB.spin, k);
     spinA += dt * .16 * spin;
     if (spin < .5) { const tgt = Math.round(spinA / (Math.PI * 2)) * Math.PI * 2; spinA = lerp(spinA, tgt, 1 - Math.exp(-dt * 2)); }
