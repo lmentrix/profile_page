@@ -125,6 +125,7 @@ body.cut .lb{height:9vh}
 
 /* ───────── scenes ───────── */
 main{position:relative;z-index:10}
+.scene{overflow-x:clip}
 .scene{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center}
 .wrap{width:100%;max-width:1440px;margin:0 auto;padding-left:var(--gx);padding-right:var(--gxr);padding-block:120px}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
@@ -228,10 +229,13 @@ body.past .cue{opacity:0}
 
 /* ───────── 04 flight log (pinned horizontal camera pan) ───────── */
 #log{display:block;height:340vh}
+.log-hint{display:inline-flex;align-items:center;gap:10px;margin-top:22px;color:var(--dim)}
+.log-hint i{display:block;width:34px;height:1px;background:var(--ion);animation:hint 1.8s var(--ease) infinite;transform-origin:left}
+@keyframes hint{0%{transform:scaleX(0)}60%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
 .log-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 .log-track{display:flex;gap:28px;padding-left:var(--gx);padding-right:var(--gxr);will-change:transform;align-items:stretch}
-.log-intro{flex:0 0 min(520px,80vw);display:flex;flex-direction:column;justify-content:center}
-.entry{flex:0 0 min(470px,82vw);border:1px solid var(--line);background:rgba(7,10,14,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:26px 26px 28px;display:flex;flex-direction:column;gap:18px;position:relative}
+.log-intro{flex:0 0 clamp(320px,34vw,520px);display:flex;flex-direction:column;justify-content:center}
+.entry{flex:0 0 clamp(330px,31vw,470px);border:1px solid var(--line);background:rgba(7,10,14,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:26px 26px 28px;display:flex;flex-direction:column;gap:18px;position:relative}
 .entry::before{content:"";position:absolute;top:-1px;left:-1px;width:12px;height:12px;border-top:1px solid var(--ion);border-left:1px solid var(--ion)}
 .entry .stamp{display:flex;justify-content:space-between;color:var(--dim);gap:12px}
 .entry .when{font-family:var(--f-display);font-size:22px;letter-spacing:.02em;font-weight:700}
@@ -366,7 +370,7 @@ pre.sig{margin:40px 0 0;font-family:var(--f-mono);font-size:10px;line-height:1.2
 .js .ink{opacity:0;transform:rotate(var(--r)) scale(2.6)}
 .declass .ink{animation:slam .55s cubic-bezier(.2,1.5,.35,1) var(--sd,.55s) forwards}
 @keyframes slam{0%{opacity:0;transform:rotate(var(--r)) scale(2.6)}55%{opacity:.95;transform:rotate(var(--r)) scale(.93)}100%{opacity:.88;transform:rotate(var(--r)) scale(1)}}
-body.thud .wrap,body.thud .log-track{animation:thud .32s steps(4)}
+body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
 @keyframes thud{25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,1px)}}
 
 .js .rd{background-image:linear-gradient(var(--redact),var(--redact));background-repeat:no-repeat;background-position:right center;background-size:100% 88%;
@@ -430,6 +434,42 @@ body.thud .wrap,body.thud .log-track{animation:thud .32s steps(4)}
 #boot.granted .grant .ink{animation:slam .5s cubic-bezier(.2,1.5,.35,1) forwards}
 #boot.granted .c{opacity:.15}
 
+
+/* ── flight log: responsive modes ── */
+/* short laptop screens keep the pan, with tighter cards */
+@media (min-width:861px) and (min-height:560px) and (max-height:780px){
+  .entry{padding:18px 20px 20px;gap:12px}
+  .entry .when{font-size:19px}
+  .entry li{font-size:13px;line-height:1.45}
+  .entry ul{gap:6px}
+  .log-intro h2{font-size:clamp(28px,3.4vw,48px);margin-bottom:16px}
+  .log-intro .lead{font-size:15px}
+  .tl{margin-top:16px}
+  .log-meter{margin-top:20px}
+}
+/* stacked modes: phones, portrait tablets, landscape phones */
+@media (max-width:860px),(max-height:559px){
+  #log{height:auto!important}
+  .log-pin{position:relative;height:auto;overflow:visible;padding-block:110px 80px}
+  .log-track{flex-direction:column;gap:34px;transform:none!important;padding-left:calc(var(--gx) + 30px)}
+  .log-intro{flex:1 1 auto;margin-left:-30px;max-width:560px}
+  .entry{flex:1 1 auto;max-width:640px}
+  .entry::after{content:"";position:absolute;left:-25px;top:-34px;bottom:-35px;width:1px;background:linear-gradient(180deg,var(--line-2),var(--ion) 30%,var(--line-2))}
+  .entry:last-child::after{bottom:auto;height:80px}
+  .entry > .stamp::before{content:"";position:absolute;left:-31px;top:36px;width:13px;height:13px;border-radius:50%;border:1px solid var(--ion);background:var(--void);box-shadow:0 0 0 4px var(--void),0 0 14px var(--ion)}
+  .entry[data-alert] > .stamp::before{border-color:var(--flare);box-shadow:0 0 0 4px var(--void),0 0 14px var(--flare)}
+  .log-meter,.pin-only,.log-hint{display:none}
+}
+/* two-column grid where there is width but not the height or width for a pan */
+@media (min-width:600px) and (max-width:860px),(min-width:600px) and (max-height:559px){
+  .log-track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 22px;padding-left:var(--gx)}
+  .log-intro{grid-column:1 / -1;margin-left:0}
+  .entry{max-width:none}
+  .entry::after,.entry > .stamp::before{display:none}
+  .entry:last-child{grid-column:1 / -1}
+  .entry:last-child ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+}
+
 /* ───────── responsive ───────── */
 @media (max-width:1100px){
   .nav{display:none}
@@ -464,11 +504,6 @@ body.thud .wrap,body.thud .log-track{animation:thud .32s steps(4)}
   .classify div:nth-child(3){padding-left:0;border-left:0}
   .classify div{padding-bottom:14px}
   .chans{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #log{height:auto}
-  .log-pin{position:relative;height:auto;padding-block:110px 80px}
-  .log-track{flex-direction:column;transform:none!important}
-  .log-intro,.entry{flex:1 1 auto}
-  .log-meter{display:none}
   .pj-grid{grid-template-columns:1fr}
   .repo-list{grid-template-columns:1fr}
   .repo-list a{border-left:0}
@@ -647,7 +682,8 @@ body.thud .wrap,body.thud .log-track{animation:thud .32s steps(4)}
     <div class="log-intro">
       <div class="slate mono"><b>Scene 04</b><span>Surveillance log</span><span class="rule"></span></div>
       <h2>Flight<br><span class="o">log.</span></h2>
-      <p class="lead">Three recorded missions, oldest first. The camera pans along the path as you scroll.</p>
+      <p class="lead">Three recorded missions, oldest first.<span class="pin-only"> The camera pans along the path as you scroll.</span></p>
+      <div class="log-hint mono"><i></i>Scroll to pan</div>
       <svg class="tl" viewBox="0 0 440 64" aria-label="Timeline of roles from 2022 to 2026, drawn to scale">
         <line class="ax" x1="0" y1="40" x2="440" y2="40"/>
         <g id="tl-ticks"></g>
@@ -1132,6 +1168,7 @@ const FORMS = ["Lenticular", "Spheroid", "Radial array", "Terrain scan", "Lattic
 let tops = [], VH = innerHeight;
 function measure() {
   VH = innerHeight;
+  sizeLog();
   tops = scenes.map(s => s.getBoundingClientRect().top + scrollY());
 }
 function sceneAt(y) {
@@ -1185,12 +1222,22 @@ document.addEventListener("pointerover", e => {
 
 /* ── horizontal flight log ── */
 const logSec = $("#log"), track = $("#track"), logBar = $("#log-bar");
+const PIN = matchMedia("(min-width:861px) and (min-height:560px)");
+let logDist = 0;
+function sizeLog() {
+  if (!PIN.matches) { logSec.style.height = ""; logDist = 0; track.style.transform = ""; return; }
+  const last = track.lastElementChild;
+  const end = last.offsetLeft + last.offsetWidth + parseFloat(getComputedStyle(track).paddingRight || 0);
+  logDist = Math.max(0, end - innerWidth);
+  /* 1px of scroll ≈ 1px of pan, plus a short hold at each end */
+  logSec.style.height = Math.round(logDist * 1.1 + innerHeight * 1.35) + "px";
+}
 function updateLog() {
-  if (innerWidth <= 860) return;
+  if (!PIN.matches) return;
   const r = logSec.getBoundingClientRect();
-  const p = clamp(-r.top / (r.height - VH));
-  const dist = Math.max(0, track.scrollWidth - innerWidth);
-  track.style.transform = `translate3d(${(-p * dist).toFixed(1)}px,0,0)`;
+  const span = r.height - VH, hold = VH * .175;
+  const p = clamp((-r.top - hold) / Math.max(1, span - hold * 2));
+  track.style.transform = `translate3d(${(-p * logDist).toFixed(1)}px,0,0)`;
   logBar.style.transform = `scaleX(${p.toFixed(4)})`;
 }
 
