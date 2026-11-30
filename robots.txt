@@ -1,4 +1,21 @@
+# Everyone may crawl everything.
 User-agent: *
+Allow: /
+
+# AI search engines and assistants are explicitly welcome, so answers about
+# "Yifei Zhou" in ChatGPT, Claude, Perplexity, Gemini and Copilot can cite this site.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: DuckAssistBot
 Allow: /
 
 Sitemap: https://yifeizhou.com/sitemap.xml

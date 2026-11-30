@@ -1,0 +1,27 @@
+{
+  "name": "yifeizhou-site-tools",
+  "private": true,
+  "description": "Build, SEO and audit tooling for yifeizhou.com (not deployed)",
+  "scripts": {
+    "schema": "tsx schema.ts",
+    "validate": "html-validate ../index.html",
+    "vendor": "node vendor.js",
+    "audit": "node audit.js"
+  },
+  "devDependencies": {
+    "@fontsource/courier-prime": "5.1.0",
+    "@fontsource/jetbrains-mono": "5.1.1",
+    "@fontsource/manrope": "5.1.1",
+    "@fontsource/special-elite": "5.1.0",
+    "@fontsource/syncopate": "5.1.0",
+    "esbuild": "^0.24.0",
+    "html-validate": "8.24.0",
+    "lenis": "1.1.13",
+    "lighthouse": "12.2.1",
+    "schema-dts": "1.1.2",
+    "three": "0.128.0",
+    "tsx": "4.19.2",
+    "typescript": "5.6.3"
+  },
+  "type": "module"
+}

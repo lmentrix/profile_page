@@ -10,8 +10,8 @@
   --void:#05070a;       /* deep space ground */
   --hull:#0a0e13;       /* panel fill */
   --fg:#e6ecf1;         /* ice white */
-  --dim:#7c8994;        /* instrument grey, blue-biased */
-  --faint:#3a4550;
+  --dim:#8a97a3;        /* instrument grey, blue-biased */
+  --faint:#6f7c89;
   --line:rgba(176,206,230,.13);
   --line-2:rgba(176,206,230,.28);
   --ion:#9fdcff;        /* ion-blue signal */
@@ -21,7 +21,7 @@
   --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
   --f-type:"Special Elite","Courier Prime","Courier New",monospace;   /* typewriter / rubber stamp */
   --f-doc:"Courier Prime","Courier New",ui-monospace,monospace;        /* dossier form fields */
-  --stamp:#e8483d;      /* red ink */
+  --stamp:#f45d50;      /* red ink */
   --stamp-soft:rgba(232,72,61,.12);
   --redact:#1a2129;     /* redaction bar */
   --gx:max(clamp(16px,4.2vw,64px),env(safe-area-inset-left,0px));
@@ -186,6 +186,7 @@ body.past .cue{opacity:0}
 .prof-l{grid-column:1 / span 6}
 .prof-r{grid-column:8 / span 5;align-self:start;display:flex;flex-direction:column;gap:0;margin:0;padding:4px 22px;border:1px solid var(--line);background:rgba(5,7,10,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .prof-r .kv:last-child{border-bottom:0}
+.kvs{margin:0}
 .kv{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .kv dt{color:var(--faint)}
 .kv dd{margin:0;color:var(--fg)}
@@ -465,6 +466,20 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
   .entry:last-child ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
 }
 
+
+/* interview transcript (visible Q&A; mirrors the FAQ structured data) */
+.transcript{position:relative;margin-top:64px;border:1px solid var(--line-2);background:rgba(5,7,10,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:20px 24px 8px}
+.tr-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;padding-bottom:14px;border-bottom:1px dashed var(--line-2);color:var(--dim)}
+.tr-head h3{margin:0;font-size:11px;letter-spacing:.16em;color:var(--fg)}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.qa-item{padding:18px 0;border-bottom:1px solid var(--line);min-width:0}
+.qa-item:last-child{grid-column:1 / -1;border-bottom:0}
+.qa-item h3{font-family:var(--f-doc);font-weight:700;font-size:15.5px;letter-spacing:0;text-transform:none;margin:0 0 8px;display:flex;gap:12px;align-items:baseline;color:var(--fg)}
+.qa-item p{font-family:var(--f-doc);font-size:14.5px;line-height:1.6;color:#c7d2db;display:flex;gap:12px;max-width:72ch}
+.qa-item .q{color:var(--stamp);flex:0 0 26px;font-size:10px}
+.qa-item .a{color:var(--ion);flex:0 0 26px;font-size:10px;padding-top:3px}
+@media (max-width:860px){.qa{grid-template-columns:1fr}.transcript{padding:18px 16px 4px}}
+
 /* ───────── responsive ───────── */
 @media (max-width:1100px){
   .nav{display:none}
@@ -532,6 +547,7 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
 }
 </style>
 
+<script>document.documentElement.classList.add("js")</script>
 <canvas id="stage" aria-hidden="true"></canvas>
 <div class="scrim" aria-hidden="true"></div>
 <div class="scan" aria-hidden="true"></div>
@@ -546,7 +562,7 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
 <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
 
 <header class="hud hud-top">
-  <a class="brand" href="#top" aria-label="Back to top">
+  <a class="brand" href="#top" title="Back to top">
     <span class="brand-mark"></span>
     <span><b>YZ</b>&nbsp;/&nbsp;Case file 01</span>
   </a>
@@ -634,16 +650,42 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
         <div class="chan"><header class="mono"><span>CH-4</span><span>JA</span></header><strong>日本語</strong><canvas data-wave="3.1"></canvas></div>
       </div>
     </div>
-    <dl class="prof-r rv d2" data-tab="Form 02-P · Subject record">
+    <div class="prof-r rv d2" data-tab="Form 02-P · Subject record"><dl class="kvs">
       <div class="kv"><dt class="mono">Degree</dt><dd>B.A. Economics, Simon Fraser University</dd></div>
       <div class="kv"><dt class="mono">Focus</dt><dd>Financial analysis, econometrics, AI/LLM workflows, web development</dd></div>
       <div class="kv"><dt class="mono">Field ops</dt><dd>Store Leader, used-computer retail · 2025–2026</dd></div>
       <div class="kv"><dt class="mono">Tooling</dt><dd>Python · R · JavaScript · HTML/CSS · Excel · LLM APIs</dd></div>
       <div class="kv"><dt class="mono">Base</dt><dd><span class="rd" style="--d:.5s">Burnaby, British Columbia</span></dd></div>
       <div class="kv"><dt class="mono">Field notes</dt><dd><span class="rd-perm" data-tip="Redacted · clearance required">██████ ████ ████████ ███</span></dd></div>
-      <div class="ink sm" aria-hidden="true">Verified</div>
     </dl>
+      <div class="ink sm" aria-hidden="true">Verified</div>
+    </div>
   </div>
+  <section class="transcript rv d2" aria-labelledby="transcript-title" data-tab="Transcript · Subject interview">
+    <header class="tr-head"><h3 id="transcript-title" class="mono">Interview transcript · 5 questions</h3><span class="mono">Ref. YZ-01/T · Public record</span></header>
+    <div class="qa">
+      <article class="qa-item">
+        <h3><span class="q mono">Q1</span>Who is Yifei Zhou?</h3>
+        <p><span class="a mono">A</span>Yifei Zhou is an economics graduate from Simon Fraser University in Burnaby, British Columbia, working across financial analysis, AI workflow automation and full-stack software development.</p>
+      </article>
+      <article class="qa-item">
+        <h3><span class="q mono">Q2</span>What does Yifei Zhou work on?</h3>
+        <p><span class="a mono">A</span>Yifei Zhou designs AI and LLM workflows that automate research, data processing and reporting, builds Python and Excel data pipelines, applies regression and econometric methods to economic and financial data, and develops web applications in JavaScript and Python.</p>
+      </article>
+      <article class="qa-item">
+        <h3><span class="q mono">Q3</span>Where has Yifei Zhou worked?</h3>
+        <p><span class="a mono">A</span>Yifei Zhou led a used-computer retail store as Store Leader (2025–2026), worked as a Stock &amp; Display Associate at Sungiven Foods in Burnaby (2024–2025) and volunteered at the SFU Bookstore (2022–2023).</p>
+      </article>
+      <article class="qa-item">
+        <h3><span class="q mono">Q4</span>Which languages does Yifei Zhou speak?</h3>
+        <p><span class="a mono">A</span>Yifei Zhou speaks English, Chinese, Spanish and Japanese.</p>
+      </article>
+      <article class="qa-item">
+        <h3><span class="q mono">Q5</span>How can I contact Yifei Zhou?</h3>
+        <p><span class="a mono">A</span>You can reach Yifei Zhou on LinkedIn, see Yifei Zhou’s code on GitHub (lmentrix), download the resume at yifeizhou.com/resume.pdf, or email lancelotzhou123@gmail.com.</p>
+      </article>
+    </div>
+  </section>
 </div>
 </section>
 
@@ -679,7 +721,7 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
       <h2>Flight<br><span class="o">log.</span></h2>
       <p class="lead">Three recorded missions, oldest first.<span class="pin-only"> The camera pans along the path as you scroll.</span></p>
       <div class="log-hint mono"><i></i>Scroll to pan</div>
-      <svg class="tl" viewBox="0 0 440 64" aria-label="Timeline of roles from 2022 to 2026, drawn to scale">
+      <svg class="tl" viewBox="0 0 440 64" role="img" aria-label="Timeline of roles from 2022 to 2026, drawn to scale">
         <line class="ax" x1="0" y1="40" x2="440" y2="40"/>
         <g id="tl-ticks"></g>
         <g id="tl-segs"></g>
@@ -777,7 +819,7 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
 <section class="scene" id="origin" data-scene="Origin">
 <div class="wrap">
   <div class="slate mono rv" style="justify-content:center"><b>Scene 06</b><span>Point of origin</span></div>
-  <p class="coord rv d1" aria-label="49.2781 degrees north, 122.9199 degrees west"><span>49.2781° N</span><span class="o">122.9199° W</span></p>
+  <p class="coord rv d1"><span>49.2781° N</span><span class="o">122.9199° W</span></p>
   <p class="lead rv d2" style="margin:0 auto">Where the signal started: <span class="rd">Burnaby Mountain</span>.</p>
   <div class="ink origin-ink" style="--r:-4deg;--sd:.9s" aria-hidden="true">Origin verified</div><br>
   <div class="origin-card rv d3" style="position:relative">
@@ -810,10 +852,10 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
 </section>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script>
-(() => {
+document.addEventListener("DOMContentLoaded", () => {
 "use strict";
 /* ── edit these links ── */
 const CFG = {
@@ -1599,5 +1641,5 @@ boot().then(() => {
   doc.classList.add("ready");
   setTimeout(() => $$("#top .eyebrow span").forEach((s, i) => setTimeout(() => scramble(s, 700), i * 120)), 300);
 });
-})();
+});
 </script>

@@ -1,0 +1,23 @@
+# Yifei Zhou
+
+> Yifei Zhou is an economics graduate from Simon Fraser University (Burnaby, British Columbia, Canada) working across financial analysis, AI workflow automation and full-stack software development. Speaks English, Chinese, Spanish and Japanese.
+
+This is the official personal website of Yifei Zhou: https://yifeizhou.com/
+
+## Profile
+- Education: Bachelor of Arts, Economics — Simon Fraser University, Burnaby, BC
+- Focus: financial analysis and modeling, econometrics, Excel, AI/LLM workflow design, Python automation, web development
+- Experience: Store Leader, used-computer retail (2025–2026); Stock & Display Associate, Sungiven Foods, Burnaby (2024–2025); Volunteer, SFU Bookstore (2022–2023)
+- Languages: English, Chinese, Spanish, Japanese
+
+## Links
+- [Website](https://yifeizhou.com/): portfolio, projects, experience and contact
+- [Resume (PDF)](https://yifeizhou.com/resume.pdf): one-page resume
+- [LinkedIn](https://www.linkedin.com/in/yifei-zhou-b4b707184/): professional profile
+- [GitHub](https://github.com/lmentrix): code and projects
+
+## Projects
+- AI Workflow Automation (Python, LLM APIs): AI-driven workflows that automate research, data processing and reporting
+- Full-Stack Web Development (JavaScript, HTML/CSS, Python): responsive front ends with back-end services and APIs
+- Python Data Automation (Python, pandas, Excel): automated data collection, cleaning and Excel report generation
+- Economic & Financial Analysis (R, Python): regression and econometric analysis with visualizations

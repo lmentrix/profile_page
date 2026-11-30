@@ -11,3 +11,5 @@ build.sh
 seo-head.html
 page.html
 tools
+.htmlvalidate.json
+jsonld.json

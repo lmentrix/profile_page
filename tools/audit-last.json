@@ -1,0 +1,14 @@
+{
+  "mobile": {
+    "performance": 75,
+    "accessibility": 96,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "desktop": {
+    "performance": 99,
+    "accessibility": 96,
+    "best-practices": 100,
+    "seo": 100
+  }
+}

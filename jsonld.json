@@ -1,0 +1,141 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://yifeizhou.com/#website",
+      "url": "https://yifeizhou.com/",
+      "name": "Yifei Zhou",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://yifeizhou.com/#profile",
+      "url": "https://yifeizhou.com/",
+      "name": "Yifei Zhou — Economics, Finance & AI Automation",
+      "isPartOf": {
+        "@id": "https://yifeizhou.com/#website"
+      },
+      "dateModified": "2026-11-30",
+      "inLanguage": "en",
+      "mainEntity": {
+        "@id": "https://yifeizhou.com/#person"
+      },
+      "hasPart": {
+        "@id": "https://yifeizhou.com/#faq"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://yifeizhou.com/#person",
+      "name": "Yifei Zhou",
+      "givenName": "Yifei",
+      "familyName": "Zhou",
+      "alternateName": "Zhou Yifei",
+      "url": "https://yifeizhou.com/",
+      "image": "https://yifeizhou.com/og-image.png",
+      "jobTitle": "Economics & Finance · AI Workflow Automation · Software Development",
+      "description": "Yifei Zhou is an economics graduate from Simon Fraser University in Burnaby, BC, combining financial analysis and Excel modeling with AI workflow design, Python automation and full-stack web development.",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Simon Fraser University",
+        "url": "https://www.sfu.ca/"
+      },
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "degree",
+        "name": "Bachelor of Arts, Economics",
+        "recognizedBy": {
+          "@type": "CollegeOrUniversity",
+          "name": "Simon Fraser University"
+        }
+      },
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Burnaby, British Columbia, Canada"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Burnaby",
+        "addressRegion": "BC",
+        "addressCountry": "CA"
+      },
+      "knowsLanguage": [
+        "English",
+        "Chinese",
+        "Spanish",
+        "Japanese"
+      ],
+      "knowsAbout": [
+        "Financial analysis",
+        "Financial modeling",
+        "Budgeting and forecasting",
+        "Discounted cash flow valuation",
+        "Econometrics",
+        "Regression analysis",
+        "Microsoft Excel",
+        "AI workflow automation",
+        "Prompt engineering",
+        "Large language models",
+        "Python",
+        "pandas",
+        "R",
+        "JavaScript",
+        "Full-stack web development"
+      ],
+      "sameAs": [
+        "https://github.com/lmentrix",
+        "https://www.linkedin.com/in/yifei-zhou-b4b707184/"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://yifeizhou.com/#faq",
+      "about": {
+        "@id": "https://yifeizhou.com/#person"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Who is Yifei Zhou?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yifei Zhou is an economics graduate from Simon Fraser University in Burnaby, British Columbia, working across financial analysis, AI workflow automation and full-stack software development."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Yifei Zhou work on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yifei Zhou designs AI and LLM workflows that automate research, data processing and reporting, builds Python and Excel data pipelines, applies regression and econometric methods to economic and financial data, and develops web applications in JavaScript and Python."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where has Yifei Zhou worked?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yifei Zhou led a used-computer retail store as Store Leader (2025–2026), worked as a Stock & Display Associate at Sungiven Foods in Burnaby (2024–2025) and volunteered at the SFU Bookstore (2022–2023)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which languages does Yifei Zhou speak?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yifei Zhou speaks English, Chinese, Spanish and Japanese."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I contact Yifei Zhou?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can reach Yifei Zhou on LinkedIn, see Yifei Zhou’s code on GitHub (lmentrix), download the resume at yifeizhou.com/resume.pdf, or email lancelotzhou123@gmail.com."
+          }
+        }
+      ]
+    }
+  ]
+}

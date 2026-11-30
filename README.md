@@ -35,3 +35,17 @@ three.js r128 (cdnjs) and Lenis 1.1.13 (jsDelivr). Fonts: Syncopate, Manrope, Je
 ## SEO
 - The live address is set once in `build.sh` (`SITE_URL`). If the site moves (e.g. a custom domain), change it there and run `bash build.sh`.
 - Submit `https://yifeizhou.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+
+## SEO & AI-search toolchain (`tools/`)
+Install once: `cd tools && npm install`. Then `bash build.sh` does everything:
+
+| Step | Library | What it does |
+|---|---|---|
+| Structured data | [schema-dts](https://github.com/google/schema-dts) (Google) | `tools/schema.ts` builds Person / ProfilePage / WebSite / FAQPage JSON-LD, type-checked against Schema.org |
+| Self-hosting | three, lenis, @fontsource/* | `tools/vendor.js` copies runtime JS and fonts into `vendor/` and `fonts/` — no third-party requests |
+| Minify + wiring | [esbuild](https://esbuild.github.io/) | `tools/postbuild.js` points the page at local assets, minifies inline CSS/JS, checks the visible Q&A matches the FAQ data |
+| Validation | [html-validate](https://html-validate.org/) | fails the build on invalid HTML |
+| Audit | [Lighthouse](https://github.com/GoogleChrome/lighthouse) (Google) | `npm run audit` serves the build locally (Brotli, like Cloudflare) and scores mobile + desktop |
+
+AI search: `robots.txt` explicitly allows OpenAI, Anthropic, Perplexity, Google, Apple, Bing and DuckDuckGo crawlers; `llms.txt` gives assistants a plain-text summary.
+To edit the Q&A, change `FAQ` in `tools/schema.ts` and the matching transcript in `page.html` (the build fails if they differ).
