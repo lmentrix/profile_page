@@ -5,7 +5,7 @@
 # Change SITE_URL if the site moves to another address (keep the trailing slash).
 set -e
 cd "$(dirname "$0")"
-SITE_URL="https://profile-page.synaptik.workers.dev/"
+SITE_URL="https://yifeizhou.com/"
 TODAY="$(date -u +%Y-%m-%d)"
 
 {

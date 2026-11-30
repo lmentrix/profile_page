@@ -34,4 +34,4 @@ three.js r128 (cdnjs) and Lenis 1.1.13 (jsDelivr). Fonts: Syncopate, Manrope, Je
 
 ## SEO
 - The live address is set once in `build.sh` (`SITE_URL`). If the site moves (e.g. a custom domain), change it there and run `bash build.sh`.
-- Submit `https://profile-page.synaptik.workers.dev/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+- Submit `https://yifeizhou.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
