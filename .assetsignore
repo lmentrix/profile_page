@@ -1,0 +1,13 @@
+# Files in the repo that are not part of the public website
+.git
+.gitignore
+.assetsignore
+.nojekyll
+.wrangler
+node_modules
+wrangler.jsonc
+README.md
+build.sh
+seo-head.html
+page.html
+tools
