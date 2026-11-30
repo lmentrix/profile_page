@@ -13,3 +13,4 @@ page.html
 tools
 .htmlvalidate.json
 jsonld.json
+worker.js
