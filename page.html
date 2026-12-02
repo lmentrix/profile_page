@@ -549,20 +549,20 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
 </style>
 
 <script>document.documentElement.classList.add("js")</script>
-<canvas id="stage" aria-hidden="true"></canvas>
-<div class="scrim" aria-hidden="true"></div>
-<div class="scan" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
-<div class="lb t" aria-hidden="true"></div><div class="lb b" aria-hidden="true"></div>
-<div id="wipe" aria-hidden="true"></div>
-<div class="watermark" aria-hidden="true">Declassified</div>
-<div class="classbar t" aria-hidden="true"><span>Declassified <b>//</b> For public release</span><span>Case file YZ-01 <b>·</b> Division 7 archive</span><span>Declassified <b>//</b> For public release</span></div>
-<div class="classbar b" aria-hidden="true"><span>Handle as public record</span><span>Declassified <b>//</b> Page <b id="cb-pg">01</b> of 07</span><span>Handle as public record</span></div>
-<div id="chap" aria-hidden="true"><span class="mono" id="chap-n">Document 01 / 07</span><b id="chap-t">Contact report</b><i></i></div>
-<div id="reticle" aria-hidden="true"><span>TRK 0000 · 0000</span></div>
+<canvas id="stage" aria-hidden="true" data-nosnippet></canvas>
+<div class="scrim" aria-hidden="true" data-nosnippet></div>
+<div class="scan" aria-hidden="true" data-nosnippet></div>
+<div class="grain" aria-hidden="true" data-nosnippet></div>
+<div class="lb t" aria-hidden="true" data-nosnippet></div><div class="lb b" aria-hidden="true" data-nosnippet></div>
+<div id="wipe" aria-hidden="true" data-nosnippet></div>
+<div class="watermark" aria-hidden="true" data-nosnippet>Declassified</div>
+<div class="classbar t" aria-hidden="true" data-nosnippet><span>Declassified <b>//</b> For public release</span><span>Case file YZ-01 <b>·</b> Division 7 archive</span><span>Declassified <b>//</b> For public release</span></div>
+<div class="classbar b" aria-hidden="true" data-nosnippet><span>Handle as public record</span><span>Declassified <b>//</b> Page <b id="cb-pg">01</b> of 07</span><span>Handle as public record</span></div>
+<div id="chap" aria-hidden="true" data-nosnippet><span class="mono" id="chap-n">Document 01 / 07</span><b id="chap-t">Contact report</b><i></i></div>
+<div id="reticle" aria-hidden="true" data-nosnippet><span>TRK 0000 · 0000</span></div>
 <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
 
-<header class="hud hud-top">
+<header class="hud hud-top" data-nosnippet>
   <a class="brand" href="#top" title="Back to top">
     <span class="brand-mark"></span>
     <span><b>YZ</b>&nbsp;/&nbsp;Case file 01</span>
@@ -578,7 +578,7 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
   <div class="clock"><span class="utc" id="utc">UTC 00:00:00</span><span class="rec" id="met">T+00:00</span></div>
 </header>
 
-<nav class="rail" aria-label="Scene index">
+<nav class="rail" aria-label="Scene index" data-nosnippet>
   <a href="#top"><em>Contact</em>01<i></i></a>
   <a href="#profile"><em>Subject</em>02<i></i></a>
   <a href="#skills"><em>Sensors</em>03<i></i></a>
@@ -588,7 +588,7 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
   <a href="#contact"><em>Channel</em>07<i></i></a>
 </nav>
 
-<footer class="hud hud-bot" aria-hidden="true">
+<footer class="hud hud-bot" aria-hidden="true" data-nosnippet>
   <div class="tele">
     <div><i>Cam xyz</i><b id="t-cam">+0.00 +0.00 +0.00</b></div>
     <div><i>Form</i><b id="t-form">Lenticular</b></div>
@@ -602,14 +602,14 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
 
 <!-- ═════════ SCENE 01 · CONTACT ═════════ -->
 <section class="scene" id="top" data-scene="Contact">
-<pre class="ascii-ufo" aria-hidden="true" id="ufo"></pre>
+<pre class="ascii-ufo" aria-hidden="true" data-nosnippet id="ufo"></pre>
 <div class="wrap">
   <div class="grid">
     <div class="hero-copy">
-      <div class="eyebrow mono"><span>Case file YZ-01</span><span>Burnaby, BC</span><span>Declassified 2026</span></div>
-      <div class="name-wrap"><h1 class="name"><span class="l l1"><span>Yifei</span></span> <span class="l l2"><span>Zhou</span></span></h1><div class="ink" aria-hidden="true">Declassified</div></div>
+      <div class="eyebrow mono" data-nosnippet><span>Case file YZ-01</span><span>Burnaby, BC</span><span>Declassified 2026</span></div>
+      <div class="name-wrap"><h1 class="name"><span class="l l1"><span>Yifei</span></span> <span class="l l2"><span>Zhou</span></span></h1><div class="ink" aria-hidden="true" data-nosnippet>Declassified</div></div>
       <div class="roles rv"><span>Economics &amp; Finance</span><span>AI Workflow Automation</span><span>Software Development</span></div>
-      <p class="lead rv d1">I&#8217;m Yifei Zhou, an economics graduate from Simon Fraser University. I combine financial analysis and Excel modeling with AI workflow design, Python automation and full-stack web development.</p>
+      <p class="lead rv d1">I&#8217;m Yifei Zhou, an economics graduate from Simon Fraser University in Burnaby (Metro Vancouver), BC. I combine financial analysis and Excel modeling with AI workflow design, Python automation and full-stack web development.</p>
       <div class="btns rv d2">
         <a class="btn pri" data-link="github" href="https://github.com/lmentrix">GitHub <span class="ar">↗</span></a>
         <a class="btn" data-link="linkedin" href="https://www.linkedin.com/in/yifei-zhou-b4b707184/">LinkedIn <span class="ar">↗</span></a>
@@ -617,7 +617,7 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
       </div>
     </div>
     <div class="dossier rv d3" data-tab="Subject card · YZ-01">
-      <div class="fp" aria-hidden="true"><svg id="fp" viewBox="0 0 84 104"></svg><span>L-INDEX</span></div>
+      <div class="fp" aria-hidden="true" data-nosnippet><svg id="fp" viewBox="0 0 84 104"></svg><span>L-INDEX</span></div>
       <dl class="dfields">
         <div><dt>Subject</dt><dd>Zhou, Yifei</dd></div>
         <div><dt>Class</dt><dd>Analyst / Builder</dd></div>
@@ -626,17 +626,17 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
         <div><dt>Channels</dt><dd>EN · ZH · ES · JA</dd></div>
         <div><dt>Clearance</dt><dd><span class="rd-perm" data-tip="Clearance level 7 required">██████</span></dd></div>
       </dl>
-      <div class="ink sm" aria-hidden="true">Verified</div>
+      <div class="ink sm" aria-hidden="true" data-nosnippet>Verified</div>
     </div>
   </div>
 </div>
-<aside class="feed mono" aria-hidden="true"><header><span>Sensor feed · ASCII</span><span class="ion" id="feed-fps">-- fps</span></header><pre id="feed"></pre></aside>
-<div class="cue mono"><i></i>Scroll to track object</div>
+<aside class="feed mono" aria-hidden="true" data-nosnippet><header><span>Sensor feed · ASCII</span><span class="ion" id="feed-fps">-- fps</span></header><pre id="feed"></pre></aside>
+<div class="cue mono" data-nosnippet><i></i>Scroll to track object</div>
 </section>
 
 <!-- ═════════ SCENE 02 · SUBJECT ═════════ -->
 <section class="scene" id="profile" data-scene="Subject">
-<div class="ghost-num" aria-hidden="true">02</div>
+<div class="ghost-num" aria-hidden="true" data-nosnippet>02</div>
 <div class="wrap">
   <div class="slate mono rv"><b>Scene 02</b><h2 class="slate-h">About Yifei Zhou</h2><span class="rule"></span><span>Ref. YZ-01/P</span></div>
   <div class="grid">
@@ -659,7 +659,7 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
       <div class="kv"><dt class="mono">Base</dt><dd>Burnaby, British Columbia</dd></div>
       <div class="kv"><dt class="mono">Field notes</dt><dd><span class="rd-perm" data-tip="Redacted · clearance required">██████ ████ ████████ ███</span></dd></div>
     </dl>
-      <div class="ink sm" aria-hidden="true">Verified</div>
+      <div class="ink sm" aria-hidden="true" data-nosnippet>Verified</div>
     </div>
   </div>
   <section class="transcript rv d2" aria-labelledby="transcript-title" data-tab="Transcript · Subject interview">
@@ -692,7 +692,7 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
 
 <!-- ═════════ SCENE 03 · SENSORS ═════════ -->
 <section class="scene" id="skills" data-scene="Sensor array">
-<div class="ghost-num" aria-hidden="true">03</div>
+<div class="ghost-num" aria-hidden="true" data-nosnippet>03</div>
 <div class="wrap">
   <div class="slate mono rv"><b>Scene 03</b><h2 class="slate-h">Yifei Zhou · Skills</h2><span class="rule"></span><span>6 sectors</span></div>
   <div class="grid">
@@ -700,7 +700,7 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
       <h2 class="rv">Six sectors,<br><span class="o">one sweep.</span></h2>
       <p class="lead rv d1" style="margin-bottom:34px">Each sector on the scope is a skill domain from my resume. Each blip is one listed skill. Hover a domain to light its sector.</p>
     </div>
-    <div class="sk-radar rv d2" aria-hidden="true"><div class="ink">Analyzed<small>Capability assessment</small></div><svg id="radar" viewBox="-60 -30 520 460"></svg></div>
+    <div class="sk-radar rv d2" aria-hidden="true" data-nosnippet><div class="ink">Analyzed<small>Capability assessment</small></div><svg id="radar" viewBox="-60 -30 520 460"></svg></div>
     <div class="sk-list rv d2" id="domains">
       <div class="dom" data-i="0"><header><h3>Finance</h3><span class="mono">S-1</span></header><ul><li>Financial statement &amp; ratio analysis</li><li>Financial modeling</li><li>Budgeting &amp; forecasting</li><li>Valuation basics (DCF)</li><li>Pricing &amp; margin analysis</li></ul></div>
       <div class="dom" data-i="1"><header><h3>Economics &amp; Data</h3><span class="mono">S-2</span></header><ul><li>Regression &amp; econometric modeling</li><li>Statistical analysis</li><li>Data visualization</li></ul></div>
@@ -733,21 +733,21 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
       <div><div class="when">Volunteer</div><div class="org">Donation Service · SFU Bookstore, Burnaby, BC</div></div>
       <ul><li>Handled cash and card transactions accurately on the POS system for students and the community.</li></ul>
       <div class="code mono">Status · Complete · 9 mo</div>
-      <div class="ink sm" aria-hidden="true">Confirmed</div>
+      <div class="ink sm" aria-hidden="true" data-nosnippet>Confirmed</div>
     </article>
     <article class="entry" data-tab="Surveillance log 02">
       <div class="stamp mono"><span>Entry 02</span><span>Sep 2024 – Feb 2025</span></div>
       <div><div class="when">Stock &amp; Display</div><div class="org">Associate · <span class="rd">Sungiven Foods</span>, Burnaby, BC</div></div>
       <ul><li>Kept stock and displays accurate and well organized, with regular quality checks.</li><li>Delivered friendly, multilingual customer service in English, Chinese, Spanish and Japanese.</li></ul>
       <div class="code mono">Status · Complete · 6 mo</div>
-      <div class="ink sm" aria-hidden="true">Confirmed</div>
+      <div class="ink sm" aria-hidden="true" data-nosnippet>Confirmed</div>
     </article>
     <article class="entry" data-tab="Surveillance log 03" data-alert="active">
       <div class="stamp mono"><span>Entry 03</span><span class="flare">2025 – 2026</span></div>
       <div><div class="when">Store Leader</div><div class="org">Sales · Used Computer Retail</div></div>
       <ul><li>Led full store operations, coordinating the team across sales, product intake and customer service.</li><li>Drove sales by matching customers with refurbished computers that fit their needs and budgets.</li><li>Priced used hardware on condition and market data, protecting margins while keeping stock moving.</li><li>Turned sales and stock data into decisions on purchasing, promotions and product mix.</li></ul>
       <div class="code mono">Status · Lead role · 1 yr</div>
-      <div class="ink sm" aria-hidden="true" style="--r:8deg">Priority</div>
+      <div class="ink sm" aria-hidden="true" data-nosnippet style="--r:8deg">Priority</div>
     </article>
   </div>
   <div class="log-meter mono"><span>2022</span><span class="bar"><i id="log-bar"></i></span><span>2026</span></div>
@@ -756,7 +756,7 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
 
 <!-- ═════════ SCENE 05 · ARTIFACTS ═════════ -->
 <section class="scene" id="projects" data-scene="Artifacts">
-<div class="ghost-num" aria-hidden="true">05</div>
+<div class="ghost-num" aria-hidden="true" data-nosnippet>05</div>
 <div class="wrap">
   <div class="slate mono rv"><b>Scene 05</b><h2 class="slate-h">Yifei Zhou · Projects</h2><span class="rule"></span><span>Exhibits A–D</span></div>
   <div class="grid">
@@ -766,7 +766,7 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
     </div>
     <div class="pj-grid">
       <article class="pj rv" data-schem="ai" data-tab="Exhibit A">
-        <div class="scope"><div class="scope-hud mono"><span><i class="led"></i>Schematic 01 · live</span><span>Loop · validate</span></div><svg class="schem" viewBox="0 0 480 210" aria-hidden="true"></svg></div>
+        <div class="scope" data-nosnippet><div class="scope-hud mono"><span><i class="led"></i>Schematic 01 · live</span><span>Loop · validate</span></div><svg class="schem" viewBox="0 0 480 210" aria-hidden="true" data-nosnippet></svg></div>
         <div class="pj-body">
           <header class="mono"><span>Evidence 05-01</span><span>Python · LLM APIs</span></header>
           <h3>AI Workflow Automation</h3>
@@ -775,7 +775,7 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
         </div>
       </article>
       <article class="pj rv d1" data-schem="web" data-tab="Exhibit B">
-        <div class="scope"><div class="scope-hud mono"><span><i class="led"></i>Schematic 02 · live</span><span>Client ⇄ server</span></div><svg class="schem" viewBox="0 0 480 210" aria-hidden="true"></svg></div>
+        <div class="scope" data-nosnippet><div class="scope-hud mono"><span><i class="led"></i>Schematic 02 · live</span><span>Client ⇄ server</span></div><svg class="schem" viewBox="0 0 480 210" aria-hidden="true" data-nosnippet></svg></div>
         <div class="pj-body">
           <header class="mono"><span>Evidence 05-02</span><span>JS · HTML/CSS · Python</span></header>
           <h3>Full-Stack Web Development</h3>
@@ -784,7 +784,7 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
         </div>
       </article>
       <article class="pj rv" data-schem="data" data-tab="Exhibit C">
-        <div class="scope"><div class="scope-hud mono"><span><i class="led"></i>Schematic 03 · live</span><span>3 sources → 1 report</span></div><svg class="schem" viewBox="0 0 480 210" aria-hidden="true"></svg></div>
+        <div class="scope" data-nosnippet><div class="scope-hud mono"><span><i class="led"></i>Schematic 03 · live</span><span>3 sources → 1 report</span></div><svg class="schem" viewBox="0 0 480 210" aria-hidden="true" data-nosnippet></svg></div>
         <div class="pj-body">
           <header class="mono"><span>Evidence 05-03</span><span>Python · pandas · Excel</span></header>
           <h3>Python Data Automation</h3>
@@ -793,7 +793,7 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
         </div>
       </article>
       <article class="pj rv d1" data-schem="econ" data-tab="Exhibit D">
-        <div class="scope"><div class="scope-hud mono"><span><i class="led"></i>Schematic 04 · live</span><span>OLS fit</span></div><svg class="schem" viewBox="0 0 480 210" aria-hidden="true"></svg></div>
+        <div class="scope" data-nosnippet><div class="scope-hud mono"><span><i class="led"></i>Schematic 04 · live</span><span>OLS fit</span></div><svg class="schem" viewBox="0 0 480 210" aria-hidden="true" data-nosnippet></svg></div>
         <div class="pj-body">
           <header class="mono"><span>Evidence 05-04</span><span>R · Python</span></header>
           <h3>Economic &amp; Financial Analysis</h3>
@@ -822,7 +822,7 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
   <div class="slate mono rv" style="justify-content:center"><b>Scene 06</b><h2 class="slate-h">Yifei Zhou · Education</h2></div>
   <p class="coord rv d1"><span>49.2781° N</span><span class="o">122.9199° W</span></p>
   <p class="lead rv d2" style="margin:0 auto">Where the signal started: Burnaby Mountain.</p>
-  <div class="ink origin-ink" style="--r:-4deg;--sd:.9s" aria-hidden="true">Origin verified</div><br>
+  <div class="ink origin-ink" style="--r:-4deg;--sd:.9s" aria-hidden="true" data-nosnippet>Origin verified</div><br>
   <div class="origin-card rv d3" style="position:relative">
     <div><i class="mono">Degree</i><b>Bachelor of Arts, Economics</b></div>
     <div><i class="mono">Institution</i><b>Simon Fraser University</b></div>
@@ -845,9 +845,9 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
 <div class="signoff rv d2">
     <div><span class="mono">Case officer</span><span class="sigline">Y. Zhou</span></div>
     <div><span class="mono">File status</span><span class="sigline">Open · 2026</span></div>
-    <div class="ink" style="--r:-7deg" aria-hidden="true">Open channel<small>Replies welcome</small></div>
+    <div class="ink" style="--r:-7deg" aria-hidden="true" data-nosnippet>Open channel<small>Replies welcome</small></div>
   </div>
-<pre class="sig" aria-hidden="true" id="sig"></pre>
+<pre class="sig" aria-hidden="true" data-nosnippet id="sig"></pre>
   <div class="foot mono"><span>© 2026 Yifei Zhou · Economics, AI automation &amp; software development · Burnaby, BC</span><span>End of transmission</span></div>
 </div>
 </section>
@@ -1134,7 +1134,7 @@ fetch(`https://api.github.com/users/${CFG.githubUser}/repos?sort=pushed&per_page
 
 /* ── dossier: folder tabs, barcodes, fingerprint ── */
 $$("[data-tab]").forEach(el => {
-  const t = document.createElement("span"); t.className = "ftab"; t.setAttribute("aria-hidden", "true");
+  const t = document.createElement("span"); t.className = "ftab"; t.setAttribute("aria-hidden", "true"); t.setAttribute("data-nosnippet", "");
   t.innerHTML = el.dataset.tab + (el.dataset.alert ? `<em>● ${el.dataset.alert}</em>` : "");
   el.prepend(t);
 });
@@ -1142,10 +1142,10 @@ function barcode(str, w = 74) {
   let h = 0; for (const c of str) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   let x = 0, r = "";
   while (x < w) { h = (h * 1103515245 + 12345) >>> 0; const bw = 1 + (h >>> 16) % 3; if ((h >>> 8) & 1) r += `<rect x="${x}" width="${bw}" height="14" fill="currentColor"/>`; x += bw + 1; }
-  return `<svg viewBox="0 0 ${w} 14" aria-hidden="true">${r}</svg>`;
+  return `<svg viewBox="0 0 ${w} 14" aria-hidden="true" data-nosnippet>${r}</svg>`;
 }
 $$(".slate").forEach((sl, i) => {
-  const b = document.createElement("span"); b.className = "bc";
+  const b = document.createElement("span"); b.className = "bc"; b.setAttribute("data-nosnippet", "");
   b.innerHTML = barcode(sl.textContent) + `<span class="pg">YZ-01/${String(i + 2).padStart(2, "0")}</span>`;
   sl.appendChild(b);
 });
@@ -1578,7 +1578,7 @@ function initThree() {
 /* ── boot sequence ── */
 function boot() {
   if (RM) return Promise.resolve();
-  const el = document.createElement("div"); el.id = "boot";
+  const el = document.createElement("div"); el.id = "boot"; el.setAttribute("data-nosnippet", "");
   el.innerHTML = `<div class="h a"></div><div class="h b"></div><div class="c"><pre id="boot-log"></pre><div class="bar"><i></i></div><div class="pct"><span>Verifying clearance</span><span id="boot-pct">000</span></div></div><div class="grant"><div class="ink">Access granted<small>Case file YZ-01 · public release</small></div></div>`;
   document.body.appendChild(el);
   const lines = ["> secure terminal · division 7 archive", "> verify clearance ........... <b>ok</b>", "> retrieve case file <b>YZ-01</b>", "> decrypt 7 documents ......... <b>ok</b>", "> status: <b>DECLASSIFIED</b> · public release"];
