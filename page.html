@@ -126,6 +126,7 @@ main{position:relative;z-index:10}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
 .slate{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:34px;color:var(--dim)}
 .slate b{color:var(--ion);font-weight:400}
+.slate-h{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--fg);margin:0}
 .slate .rule{flex:1;max-width:240px;height:1px;background:linear-gradient(90deg,var(--line-2),transparent)}
 .ghost-num{position:absolute;right:var(--gxr);top:90px;font-family:var(--f-display);font-weight:700;font-size:clamp(120px,22vw,340px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(176,206,230,.08);pointer-events:none;user-select:none}
 h2{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,4.4vw,64px);line-height:1.02;letter-spacing:-.01em;margin:0 0 28px;text-transform:uppercase;text-wrap:balance}
@@ -608,11 +609,11 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
       <div class="eyebrow mono"><span>Case file YZ-01</span><span>Burnaby, BC</span><span>Declassified 2026</span></div>
       <div class="name-wrap"><h1 class="name"><span class="l l1"><span>Yifei</span></span> <span class="l l2"><span>Zhou</span></span></h1><div class="ink" aria-hidden="true">Declassified</div></div>
       <div class="roles rv"><span>Economics &amp; Finance</span><span>AI Workflow Automation</span><span>Software Development</span></div>
-      <p class="lead rv d1">I&#8217;m Yifei Zhou, an economics graduate from <span class="rd">Simon Fraser University</span>. I combine financial analysis and Excel modeling with <span class="rd" style="--d:.45s">AI workflow design</span>, Python automation and full-stack web development.</p>
+      <p class="lead rv d1">I&#8217;m Yifei Zhou, an economics graduate from Simon Fraser University. I combine financial analysis and Excel modeling with AI workflow design, Python automation and full-stack web development.</p>
       <div class="btns rv d2">
         <a class="btn pri" data-link="github" href="https://github.com/lmentrix">GitHub <span class="ar">↗</span></a>
         <a class="btn" data-link="linkedin" href="https://www.linkedin.com/in/yifei-zhou-b4b707184/">LinkedIn <span class="ar">↗</span></a>
-        <a class="btn" data-link="resume" href="resume.pdf">Resume · PDF <span class="ar">↗</span></a>
+        <a class="btn" href="resume/">Resume <span class="ar">↗</span></a>
       </div>
     </div>
     <div class="dossier rv d3" data-tab="Subject card · YZ-01">
@@ -637,7 +638,7 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
 <section class="scene" id="profile" data-scene="Subject">
 <div class="ghost-num" aria-hidden="true">02</div>
 <div class="wrap">
-  <div class="slate mono rv"><b>Scene 02</b><span>Subject profile</span><span class="rule"></span><span>Ref. YZ-01/P</span></div>
+  <div class="slate mono rv"><b>Scene 02</b><h2 class="slate-h">About Yifei Zhou</h2><span class="rule"></span><span>Ref. YZ-01/P</span></div>
   <div class="grid">
     <div class="prof-l">
       <h2 class="rv">Finance mind,<br><span class="o">engineer's hands.</span></h2>
@@ -655,7 +656,7 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
       <div class="kv"><dt class="mono">Focus</dt><dd>Financial analysis, econometrics, AI/LLM workflows, web development</dd></div>
       <div class="kv"><dt class="mono">Field ops</dt><dd>Store Leader, used-computer retail · 2025–2026</dd></div>
       <div class="kv"><dt class="mono">Tooling</dt><dd>Python · R · JavaScript · HTML/CSS · Excel · LLM APIs</dd></div>
-      <div class="kv"><dt class="mono">Base</dt><dd><span class="rd" style="--d:.5s">Burnaby, British Columbia</span></dd></div>
+      <div class="kv"><dt class="mono">Base</dt><dd>Burnaby, British Columbia</dd></div>
       <div class="kv"><dt class="mono">Field notes</dt><dd><span class="rd-perm" data-tip="Redacted · clearance required">██████ ████ ████████ ███</span></dd></div>
     </dl>
       <div class="ink sm" aria-hidden="true">Verified</div>
@@ -693,7 +694,7 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
 <section class="scene" id="skills" data-scene="Sensor array">
 <div class="ghost-num" aria-hidden="true">03</div>
 <div class="wrap">
-  <div class="slate mono rv"><b>Scene 03</b><span>Capability assessment</span><span class="rule"></span><span>6 sectors</span></div>
+  <div class="slate mono rv"><b>Scene 03</b><h2 class="slate-h">Yifei Zhou · Skills</h2><span class="rule"></span><span>6 sectors</span></div>
   <div class="grid">
     <div class="sk-head">
       <h2 class="rv">Six sectors,<br><span class="o">one sweep.</span></h2>
@@ -717,7 +718,7 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
 <div class="log-pin">
   <div class="log-track" id="track">
     <div class="log-intro">
-      <div class="slate mono"><b>Scene 04</b><span>Surveillance log</span><span class="rule"></span></div>
+      <div class="slate mono"><b>Scene 04</b><h2 class="slate-h">Yifei Zhou · Experience</h2><span class="rule"></span></div>
       <h2>Flight<br><span class="o">log.</span></h2>
       <p class="lead">Three recorded missions, oldest first.<span class="pin-only"> The camera pans along the path as you scroll.</span></p>
       <div class="log-hint mono"><i></i>Scroll to pan</div>
@@ -729,7 +730,7 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
     </div>
     <article class="entry" data-tab="Surveillance log 01">
       <div class="stamp mono"><span>Entry 01</span><span>Sep 2022 – May 2023</span></div>
-      <div><div class="when">Volunteer</div><div class="org">Donation Service · <span class="rd">SFU Bookstore</span>, Burnaby, BC</div></div>
+      <div><div class="when">Volunteer</div><div class="org">Donation Service · SFU Bookstore, Burnaby, BC</div></div>
       <ul><li>Handled cash and card transactions accurately on the POS system for students and the community.</li></ul>
       <div class="code mono">Status · Complete · 9 mo</div>
       <div class="ink sm" aria-hidden="true">Confirmed</div>
@@ -757,7 +758,7 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
 <section class="scene" id="projects" data-scene="Artifacts">
 <div class="ghost-num" aria-hidden="true">05</div>
 <div class="wrap">
-  <div class="slate mono rv"><b>Scene 05</b><span>Evidence locker</span><span class="rule"></span><span>Exhibits A–D</span></div>
+  <div class="slate mono rv"><b>Scene 05</b><h2 class="slate-h">Yifei Zhou · Projects</h2><span class="rule"></span><span>Exhibits A–D</span></div>
   <div class="grid">
     <div class="pj-head">
       <h2 class="rv">Recovered<br><span class="o">artifacts.</span></h2>
@@ -818,9 +819,9 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
 <!-- ═════════ SCENE 06 · ORIGIN ═════════ -->
 <section class="scene" id="origin" data-scene="Origin">
 <div class="wrap">
-  <div class="slate mono rv" style="justify-content:center"><b>Scene 06</b><span>Point of origin</span></div>
+  <div class="slate mono rv" style="justify-content:center"><b>Scene 06</b><h2 class="slate-h">Yifei Zhou · Education</h2></div>
   <p class="coord rv d1"><span>49.2781° N</span><span class="o">122.9199° W</span></p>
-  <p class="lead rv d2" style="margin:0 auto">Where the signal started: <span class="rd">Burnaby Mountain</span>.</p>
+  <p class="lead rv d2" style="margin:0 auto">Where the signal started: Burnaby Mountain.</p>
   <div class="ink origin-ink" style="--r:-4deg;--sd:.9s" aria-hidden="true">Origin verified</div><br>
   <div class="origin-card rv d3" style="position:relative">
     <div><i class="mono">Degree</i><b>Bachelor of Arts, Economics</b></div>
@@ -833,12 +834,12 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
 <!-- ═════════ SCENE 07 · CHANNEL ═════════ -->
 <section class="scene" id="contact" data-scene="Open channel">
 <div class="wrap">
-  <div class="slate mono rv"><b>Scene 07</b><span>Open channel</span><span class="rule"></span><span>Awaiting report</span></div>
+  <div class="slate mono rv"><b>Scene 07</b><h2 class="slate-h">Contact Yifei Zhou</h2><span class="rule"></span><span>Awaiting report</span></div>
   <h2 class="tx rv">Make<br><span class="o">contact.</span></h2>
   <div class="ch-grid rv d1">
     <a class="ch" data-link="github" href="https://github.com/lmentrix"><span class="mono">Freq · 01</span><strong>GitHub <span class="ar">↗</span></strong><small>Source and experiments</small></a>
     <a class="ch" data-link="linkedin" href="https://www.linkedin.com/in/yifei-zhou-b4b707184/"><span class="mono">Freq · 02</span><strong>LinkedIn <span class="ar">↗</span></strong><small>Professional profile</small></a>
-    <a class="ch" data-link="resume" href="resume.pdf"><span class="mono">Freq · 03</span><strong>Resume <span class="ar">↗</span></strong><small>One page · PDF</small></a>
+    <a class="ch" href="resume/"><span class="mono">Freq · 03</span><strong>Resume <span class="ar">↗</span></strong><small>Web version · PDF download</small></a>
     <div class="ch"><span class="mono">Freq · 04</span><strong>Email</strong><span class="email-txt" id="email">lancelotzhou123@gmail.com</span><button class="copy" id="copy" type="button">Copy address</button></div>
   </div>
 <div class="signoff rv d2">

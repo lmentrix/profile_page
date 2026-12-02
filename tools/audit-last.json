@@ -1,13 +1,25 @@
 {
-  "mobile": {
-    "performance": 75,
-    "accessibility": 96,
+  "home mobile": {
+    "performance": 69,
+    "accessibility": 100,
     "best-practices": 100,
     "seo": 100
   },
-  "desktop": {
+  "home desktop": {
     "performance": 99,
-    "accessibility": 96,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "resume/ mobile": {
+    "performance": 97,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "resume/ desktop": {
+    "performance": 100,
+    "accessibility": 100,
     "best-practices": 100,
     "seo": 100
   }

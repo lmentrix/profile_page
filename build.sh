@@ -31,6 +31,12 @@ cat > sitemap.xml <<XML
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>${SITE_URL}resume/</loc>
+    <lastmod>${TODAY}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
 XML
 
@@ -73,6 +79,7 @@ This is the official personal website of Yifei Zhou: ${SITE_URL}
 
 ## Links
 - [Website](${SITE_URL}): portfolio, projects, experience and contact
+- [Resume](${SITE_URL}resume/): full resume as a web page
 - [Resume (PDF)](${SITE_URL}resume.pdf): one-page resume
 - [LinkedIn](https://www.linkedin.com/in/yifei-zhou-b4b707184/): professional profile
 - [GitHub](https://github.com/lmentrix): code and projects
@@ -85,6 +92,6 @@ This is the official personal website of Yifei Zhou: ${SITE_URL}
 TXT
 
 if [ $TOOLS = 1 ]; then
-  (cd tools && node postbuild.js && npx --no-install html-validate ../index.html)
+  (cd tools && node postbuild.js && npx --no-install html-validate ../index.html ../resume/index.html)
 fi
 echo "built index.html, sitemap.xml, robots.txt, llms.txt for $SITE_URL (tools: $TOOLS)"

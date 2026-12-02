@@ -12,6 +12,7 @@ This is the official personal website of Yifei Zhou: https://yifeizhou.com/
 
 ## Links
 - [Website](https://yifeizhou.com/): portfolio, projects, experience and contact
+- [Resume](https://yifeizhou.com/resume/): full resume as a web page
 - [Resume (PDF)](https://yifeizhou.com/resume.pdf): one-page resume
 - [LinkedIn](https://www.linkedin.com/in/yifei-zhou-b4b707184/): professional profile
 - [GitHub](https://github.com/lmentrix): code and projects

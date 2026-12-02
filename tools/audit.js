@@ -29,17 +29,17 @@ const chrome = await chromeLauncher.launch({
   chromeFlags: ["--headless=new", "--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
 });
 const out = {};
-for (const form of ["mobile", "desktop"]) {
+for (const page of ["", "resume/"]) for (const form of ["mobile", "desktop"]) {
   const flags = { port: chrome.port, output: "json", logLevel: "error", onlyCategories: ["performance", "accessibility", "best-practices", "seo"] };
   const config = form === "desktop" ? (await import("lighthouse/core/config/desktop-config.js")).default : undefined;
-  const { lhr } = await lighthouse(url, flags, config);
+  const { lhr } = await lighthouse(url + page, flags, config);
   const scores = Object.fromEntries(Object.values(lhr.categories).map(c => [c.id, Math.round(c.score * 100)]));
   const fails = Object.values(lhr.audits)
     .filter(a => a.score !== null && a.score < 0.9 && a.scoreDisplayMode !== "informative" && a.scoreDisplayMode !== "manual")
     .map(a => `  - [${a.score}] ${a.id}: ${a.title}${a.displayValue ? " (" + a.displayValue + ")" : ""}`);
   const m = lhr.audits;
-  out[form] = scores;
-  console.log(`\n=== ${form.toUpperCase()} ===`, JSON.stringify(scores));
+  out[(page || "home") + " " + form] = scores;
+  console.log(`\n=== /${page} ${form.toUpperCase()} ===`, JSON.stringify(scores));
   console.log(`  LCP ${m["largest-contentful-paint"]?.displayValue}  CLS ${m["cumulative-layout-shift"]?.displayValue}  TBT ${m["total-blocking-time"]?.displayValue}  FCP ${m["first-contentful-paint"]?.displayValue}`);
   console.log(fails.join("\n") || "  (no failing audits)");
 }
