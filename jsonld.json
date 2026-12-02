@@ -36,6 +36,7 @@
       "image": "https://yifeizhou.com/og-image.png",
       "jobTitle": "Economics & Finance · AI Workflow Automation · Software Development",
       "description": "Yifei Zhou is an economics graduate from Simon Fraser University in Burnaby, BC, combining financial analysis and Excel modeling with AI workflow design, Python automation and full-stack web development.",
+      "disambiguatingDescription": "The Yifei Zhou from Burnaby, British Columbia, Canada: Simon Fraser University economics graduate working in financial analysis, AI workflow automation and software development (GitHub: lmentrix).",
       "alumniOf": {
         "@type": "CollegeOrUniversity",
         "name": "Simon Fraser University",
@@ -101,6 +102,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yifei Zhou is an economics graduate from Simon Fraser University in Burnaby, British Columbia, working across financial analysis, AI workflow automation and full-stack software development."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Yifei Zhou is this?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This is the official website of Yifei Zhou from Burnaby, British Columbia, Canada: the Simon Fraser University economics graduate who works in financial analysis, AI workflow automation and software development, on GitHub as lmentrix and on LinkedIn as yifei-zhou-b4b707184. Several people share the name Yifei Zhou; this site is about this one."
           }
         },
         {

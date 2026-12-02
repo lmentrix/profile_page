@@ -21,6 +21,8 @@ const person: Person = {
   jobTitle: "Economics & Finance · AI Workflow Automation · Software Development",
   description:
     "Yifei Zhou is an economics graduate from Simon Fraser University in Burnaby, BC, combining financial analysis and Excel modeling with AI workflow design, Python automation and full-stack web development.",
+  disambiguatingDescription:
+    "The Yifei Zhou from Burnaby, British Columbia, Canada: Simon Fraser University economics graduate working in financial analysis, AI workflow automation and software development (GitHub: lmentrix).",
   alumniOf: { "@type": "CollegeOrUniversity", name: "Simon Fraser University", url: "https://www.sfu.ca/" },
   hasCredential: {
     "@type": "EducationalOccupationalCredential",
@@ -43,6 +45,8 @@ const person: Person = {
 export const FAQ: [string, string][] = [
   ["Who is Yifei Zhou?",
    "Yifei Zhou is an economics graduate from Simon Fraser University in Burnaby, British Columbia, working across financial analysis, AI workflow automation and full-stack software development."],
+  ["Which Yifei Zhou is this?",
+   "This is the official website of Yifei Zhou from Burnaby, British Columbia, Canada: the Simon Fraser University economics graduate who works in financial analysis, AI workflow automation and software development, on GitHub as lmentrix and on LinkedIn as yifei-zhou-b4b707184. Several people share the name Yifei Zhou; this site is about this one."],
   ["What does Yifei Zhou work on?",
    "Yifei Zhou designs AI and LLM workflows that automate research, data processing and reporting, builds Python and Excel data pipelines, applies regression and econometric methods to economic and financial data, and develops web applications in JavaScript and Python."],
   ["Where has Yifei Zhou worked?",

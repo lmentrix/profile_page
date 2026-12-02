@@ -481,6 +481,28 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
 .qa-item .a{color:var(--ion);flex:0 0 26px;font-size:10px;padding-top:3px}
 @media (max-width:860px){.qa{grid-template-columns:1fr}.transcript{padding:18px 16px 4px}}
 
+
+/* fact sheet: statistics, quotation, sources (GEO, Aggarwal et al. KDD 2024) */
+.facts{border-top:1px dashed var(--line-2);padding:22px 0 18px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 40px}
+.facts-h{margin:0 0 12px;font-size:11px;letter-spacing:.16em;color:var(--fg);font-weight:400}
+.facts > .facts-h{grid-column:1 / -1;margin:0}
+.stats{grid-column:1 / -1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;border:1px solid var(--line)}
+.stats div{padding:14px 16px;min-width:0}
+.stats div+div{border-left:1px solid var(--line)}
+.stats dt{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.stats dd{margin:4px 0 2px;font-family:var(--f-display);font-weight:700;font-size:40px;line-height:1;color:var(--ion);font-variant-numeric:tabular-nums}
+.stats .stat-note{margin:0;font-family:var(--f-body);font-weight:400;font-size:12.5px;line-height:1.45;color:var(--dim)}
+.quote{margin:0;border-left:2px solid var(--stamp);padding:4px 0 4px 18px}
+.quote blockquote{margin:0}
+.quote blockquote p{font-family:var(--f-doc);font-size:16px;line-height:1.55;color:var(--fg);max-width:none}
+.quote figcaption{margin-top:10px;color:var(--dim);font-size:10px;letter-spacing:.14em}
+.quote figcaption::before{content:"— "}
+.sources ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--dim)}
+.sources li::before{content:"›";color:var(--ion);margin-right:8px;font-family:var(--f-mono)}
+.sources a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+.sources a:hover{color:var(--ion)}
+@media (max-width:860px){.facts{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+
 /* ───────── responsive ───────── */
 @media (max-width:1100px){
   .nav{display:none}
@@ -663,28 +685,54 @@ body.thud .wrap,body.thud .log-intro{animation:thud .32s steps(4)}
     </div>
   </div>
   <section class="transcript rv d2" aria-labelledby="transcript-title" data-tab="Transcript · Subject interview">
-    <header class="tr-head"><h3 id="transcript-title" class="mono">Interview transcript · 5 questions</h3><span class="mono">Ref. YZ-01/T · Public record</span></header>
+    <header class="tr-head"><h3 id="transcript-title" class="mono">Interview transcript · 6 questions</h3><span class="mono">Ref. YZ-01/T · Public record</span></header>
     <div class="qa">
       <article class="qa-item">
         <h3><span class="q mono">Q1</span>Who is Yifei Zhou?</h3>
         <p><span class="a mono">A</span>Yifei Zhou is an economics graduate from Simon Fraser University in Burnaby, British Columbia, working across financial analysis, AI workflow automation and full-stack software development.</p>
       </article>
       <article class="qa-item">
-        <h3><span class="q mono">Q2</span>What does Yifei Zhou work on?</h3>
+        <h3><span class="q mono">Q2</span>Which Yifei Zhou is this?</h3>
+        <p><span class="a mono">A</span>This is the official website of Yifei Zhou from Burnaby, British Columbia, Canada: the Simon Fraser University economics graduate who works in financial analysis, AI workflow automation and software development, on GitHub as lmentrix and on LinkedIn as yifei-zhou-b4b707184. Several people share the name Yifei Zhou; this site is about this one.</p>
+      </article>
+      <article class="qa-item">
+        <h3><span class="q mono">Q3</span>What does Yifei Zhou work on?</h3>
         <p><span class="a mono">A</span>Yifei Zhou designs AI and LLM workflows that automate research, data processing and reporting, builds Python and Excel data pipelines, applies regression and econometric methods to economic and financial data, and develops web applications in JavaScript and Python.</p>
       </article>
       <article class="qa-item">
-        <h3><span class="q mono">Q3</span>Where has Yifei Zhou worked?</h3>
+        <h3><span class="q mono">Q4</span>Where has Yifei Zhou worked?</h3>
         <p><span class="a mono">A</span>Yifei Zhou led a used-computer retail store as Store Leader (2025–2026), worked as a Stock &amp; Display Associate at Sungiven Foods in Burnaby (2024–2025) and volunteered at the SFU Bookstore (2022–2023).</p>
       </article>
       <article class="qa-item">
-        <h3><span class="q mono">Q4</span>Which languages does Yifei Zhou speak?</h3>
+        <h3><span class="q mono">Q5</span>Which languages does Yifei Zhou speak?</h3>
         <p><span class="a mono">A</span>Yifei Zhou speaks English, Chinese, Spanish and Japanese.</p>
       </article>
       <article class="qa-item">
-        <h3><span class="q mono">Q5</span>How can I contact Yifei Zhou?</h3>
+        <h3><span class="q mono">Q6</span>How can I contact Yifei Zhou?</h3>
         <p><span class="a mono">A</span>You can reach Yifei Zhou on LinkedIn, see Yifei Zhou’s code on GitHub (lmentrix), download the resume at yifeizhou.com/resume.pdf, or email lancelotzhou123@gmail.com.</p>
       </article>
+    </div>
+    <div class="facts">
+      <h3 class="mono facts-h">Fact sheet · Yifei Zhou</h3>
+      <dl class="stats">
+        <div><dt>Languages spoken</dt><dd>4</dd><dd class="stat-note">English, Chinese, Spanish, Japanese</dd></div>
+        <div><dt>Listed skills</dt><dd>30</dd><dd class="stat-note">across 6 domains, from DCF valuation to LLM workflows</dd></div>
+        <div><dt>Roles since 2022</dt><dd>3</dd><dd class="stat-note">incl. 1 year as Store Leader, used-computer retail</dd></div>
+        <div><dt>Technical projects</dt><dd>4</dd><dd class="stat-note">AI automation, full-stack web, Python data, econometrics</dd></div>
+      </dl>
+      <figure class="quote">
+        <blockquote><p>Economics graduate from Simon Fraser University combining financial analysis and Excel modeling with AI workflow design, Python automation, and full-stack web development.</p></blockquote>
+        <figcaption class="mono">Yifei Zhou, resume summary</figcaption>
+      </figure>
+      <div class="sources">
+        <h3 class="mono facts-h">Sources &amp; verification</h3>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/yifei-zhou-b4b707184/" rel="me">LinkedIn: Yifei Zhou</a> · professional profile</li>
+          <li><a href="https://github.com/lmentrix" rel="me">GitHub: lmentrix</a> · code, including this website</li>
+          <li><a href="resume/">Resume: Yifei Zhou</a> · <a href="resume.pdf">PDF</a></li>
+          <li><a href="https://www.sfu.ca/economics.html">Simon Fraser University, Department of Economics</a> · degree program (B.A. Economics)</li>
+        </ul>
+      </div>
     </div>
   </section>
 </div>

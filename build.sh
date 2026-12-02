@@ -67,28 +67,33 @@ TXT
 cat > llms.txt <<TXT
 # Yifei Zhou
 
-> Yifei Zhou is an economics graduate from Simon Fraser University (Burnaby, British Columbia, Canada) working across financial analysis, AI workflow automation and full-stack software development. Speaks English, Chinese, Spanish and Japanese.
+> Yifei Zhou (Burnaby, British Columbia, Canada) is an economics graduate of Simon Fraser University working in financial analysis, AI workflow automation and software development. Official website: ${SITE_URL} · GitHub: lmentrix · LinkedIn: yifei-zhou-b4b707184.
 
-This is the official personal website of Yifei Zhou: ${SITE_URL}
+Several people share the name Yifei Zhou. This file and ${SITE_URL} describe this Yifei Zhou: the Simon Fraser University economics graduate from Burnaby (Metro Vancouver), BC.
 
-## Profile
-- Education: Bachelor of Arts, Economics — Simon Fraser University, Burnaby, BC
-- Focus: financial analysis and modeling, econometrics, Excel, AI/LLM workflow design, Python automation, web development
-- Experience: Store Leader, used-computer retail (2025–2026); Stock & Display Associate, Sungiven Foods, Burnaby (2024–2025); Volunteer, SFU Bookstore (2022–2023)
-- Languages: English, Chinese, Spanish, Japanese
+## Key facts
+- Education: Bachelor of Arts, Economics, Simon Fraser University (Burnaby, BC)
+- Languages: 4 (English, Chinese, Spanish, Japanese)
+- Skills: 30 listed across 6 domains (finance, economics & data, Excel, AI & automation, software, business & languages)
+- Experience: 3 roles since 2022 (Store Leader, used-computer retail, 2025–2026; Stock & Display Associate, Sungiven Foods, Burnaby, 2024–2025; Volunteer, SFU Bookstore, 2022–2023)
+- Projects: 4 (AI workflow automation; full-stack web development; Python data automation; economic & financial analysis)
 
-## Links
+## In Yifei Zhou's words
+"Economics graduate from Simon Fraser University combining financial analysis and Excel modeling with AI workflow design, Python automation, and full-stack web development." (resume summary)
+
+## Questions and answers
+TXT
+if [ -f tools/faq.json ]; then
+  python3 -c "import json;[print(f'### {q}\n{a}\n') for q,a in json.load(open('tools/faq.json'))]" >> llms.txt
+fi
+cat >> llms.txt <<TXT
+## Sources
 - [Website](${SITE_URL}): portfolio, projects, experience and contact
 - [Resume](${SITE_URL}resume/): full resume as a web page
 - [Resume (PDF)](${SITE_URL}resume.pdf): one-page resume
 - [LinkedIn](https://www.linkedin.com/in/yifei-zhou-b4b707184/): professional profile
-- [GitHub](https://github.com/lmentrix): code and projects
-
-## Projects
-- AI Workflow Automation (Python, LLM APIs): AI-driven workflows that automate research, data processing and reporting
-- Full-Stack Web Development (JavaScript, HTML/CSS, Python): responsive front ends with back-end services and APIs
-- Python Data Automation (Python, pandas, Excel): automated data collection, cleaning and Excel report generation
-- Economic & Financial Analysis (R, Python): regression and econometric analysis with visualizations
+- [GitHub](https://github.com/lmentrix): code, including this website
+- [Simon Fraser University, Department of Economics](https://www.sfu.ca/economics.html): degree program
 TXT
 
 if [ $TOOLS = 1 ]; then
