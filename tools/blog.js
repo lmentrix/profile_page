@@ -5,6 +5,7 @@
 //
 // Post format: front matter between --- lines, then Markdown.
 //   title, description (<=160 chars), date (YYYY-MM-DD), updated (optional), tags (comma list),
+//   published (optional, YYYY-MM-DDTHH:MM, orders several posts on one day),
 //   tldr (one or two sentences, shown first: the answer AI search quotes), image (optional hero file in blog/<slug>/)
 // A "## FAQ" section with "### Question" headings becomes FAQPage structured data.
 // ![alt](file.svg "caption") becomes a <figure> with a caption.
@@ -171,7 +172,7 @@ const posts = fs.readdirSync(SRC).filter(f => f.endsWith(".md")).map(f => {
   const ogFile = path.join(BLOG, slug, "og.png");
   const image = fs.existsSync(ogFile) ? url + "og.png" : SITE + "og-image.png";
   return { ...meta, slug, url, image, body };
-}).sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+}).sort((a, b) => (b.published || b.date).localeCompare(a.published || a.date) || a.slug.localeCompare(b.slug));
 
 const person = {
   "@type": "Person", "@id": SITE + "#person", name: "Yifei Zhou", url: SITE,
