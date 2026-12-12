@@ -7,6 +7,18 @@
   <description>Practical notes on SwiftUI, iOS, web development, Python and AI automation.</description>
   <language>en</language>
   <item>
+    <title>SwiftUI NavigationStack Tutorial: Type-Safe Navigation with NavigationPath and Deep Links</title>
+    <link>https://yifeizhou.com/blog/swiftui-navigationstack-navigationpath-deep-links/</link>
+    <guid isPermaLink="true">https://yifeizhou.com/blog/swiftui-navigationstack-navigationpath-deep-links/</guid>
+    <pubDate>Sat, 12 Dec 2026 16:00:00 GMT</pubDate>
+    <description>Model every screen as a case of a Hashable, Codable Route enum, push values with NavigationLink(value:), map them to views once with .navigationDestination(for: Route.self), and keep the stack in a NavigationPath (or [Route]) owned by a router. Deep links and state restoration then just set that path.</description>
+    <category>SwiftUI</category>
+    <category>iOS</category>
+    <category>Swift</category>
+    <category>Navigation</category>
+    <category>Deep Links</category>
+  </item>
+  <item>
     <title>SwiftUI State Management: @State vs @Binding vs @Observable vs @Environment</title>
     <link>https://yifeizhou.com/blog/swiftui-state-management-observable/</link>
     <guid isPermaLink="true">https://yifeizhou.com/blog/swiftui-state-management-observable/</guid>

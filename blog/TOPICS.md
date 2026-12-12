@@ -4,7 +4,7 @@ The daily post takes the first unchecked topic, writes it, and ticks it off here
 Add, remove or reorder lines freely. Done topics stay checked so they are not repeated.
 
 - [x] SwiftUI state management: @State vs @Binding vs @Observable vs @Environment (2026-12-11)
-- [ ] SwiftUI NavigationStack: type-safe navigation with NavigationPath and deep links
+- [x] SwiftUI NavigationStack: type-safe navigation with NavigationPath and deep links (2026-12-12)
 - [ ] Swift concurrency for SwiftUI apps: async/await, .task, and @MainActor explained
 - [ ] SwiftUI layout: how HStack, VStack, frame and Spacer actually size views
 - [ ] SwiftData basics: @Model, @Query and relationships in a SwiftUI app

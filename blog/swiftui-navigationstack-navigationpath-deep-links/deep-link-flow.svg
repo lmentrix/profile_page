@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="t">
+  <title id="t">How a deep link URL becomes a navigation path</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#9fdcff"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#f45d50"/></marker>
+    <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#9fdcff" stroke-opacity=".05"/></pattern>
+  </defs>
+  <style>
+    .hd{font:700 13px 'JetBrains Mono',Menlo,Consolas,monospace;letter-spacing:.22em;fill:#f45d50}
+    .s{font:400 12.5px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#8a97a3}
+    .t{font:500 15px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#e6ecf1}
+    .c{font:600 14px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#9fdcff}
+    .am{font:600 13px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#f2c46d}
+    .rd{font:600 13px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#f45d50}
+    .box{fill:#0d1218;stroke:#3a4a57;stroke-width:1.2}
+    .key{fill:rgba(159,220,255,.08);stroke:#9fdcff;stroke-width:1.4}
+    .ln{fill:none;stroke:#9fdcff;stroke-width:1.4}
+  </style>
+  <rect width="960" height="520" fill="#0a0e13"/>
+  <rect width="960" height="520" fill="url(#g)"/>
+  <text x="40" y="44" class="hd">DEEP LINK → PATH</text>
+  <text x="40" y="66" class="s">Every entry point (Safari, widget, notification, Universal Link) ends in one assignment.</text>
+
+  <rect class="box" x="40" y="100" width="400" height="70" rx="4"/>
+  <text x="60" y="130" class="am">URL</text>
+  <text x="60" y="154" class="t">readinglist://book/42</text>
+
+  <rect class="box" x="520" y="100" width="400" height="70" rx="4"/>
+  <text x="540" y="130" class="am">.onOpenURL { url in }</text>
+  <text x="540" y="154" class="t">router.handle(url)</text>
+  <path class="ln" d="M440 135 H512" marker-end="url(#a)"/>
+
+  <rect class="box" x="520" y="214" width="400" height="96" rx="4"/>
+  <text x="540" y="244" class="am">parse</text>
+  <text x="540" y="268" class="t">scheme == "readinglist"</text>
+  <text x="540" y="292" class="t">host "book" · path ["42"]</text>
+  <path class="ln" d="M720 170 V206" marker-end="url(#a)"/>
+
+  <rect class="box" x="40" y="214" width="400" height="96" rx="4"/>
+  <text x="60" y="244" class="rd">unknown host / bad id</text>
+  <text x="60" y="268" class="t">return, path unchanged</text>
+  <text x="60" y="292" class="s">the user stays where they were</text>
+  <path d="M520 262 H448" fill="none" stroke="#f45d50" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#r)"/>
+
+  <rect class="key" x="520" y="354" width="400" height="70" rx="4"/>
+  <text x="540" y="384" class="am">build</text>
+  <text x="540" y="408" class="c">path = [.book(id: 42)]</text>
+  <path class="ln" d="M720 310 V346" marker-end="url(#a)"/>
+
+  <rect class="key" x="40" y="354" width="400" height="70" rx="4"/>
+  <text x="60" y="384" class="am">NavigationStack</text>
+  <text x="60" y="408" class="c">Root → BookDetailView(42)</text>
+  <path class="ln" d="M520 389 H448" marker-end="url(#a)"/>
+
+  <text x="40" y="470" class="s">Replacing the path (not appending) gives the same stack no matter where the app was.</text>
+</svg>

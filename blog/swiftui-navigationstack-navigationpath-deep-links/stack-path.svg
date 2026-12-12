@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="t">
+  <title id="t">NavigationPath values map one to one to pushed screens</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#9fdcff"/></marker>
+    <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#9fdcff" stroke-opacity=".05"/></pattern>
+  </defs>
+  <style>
+    .hd{font:700 13px 'JetBrains Mono',Menlo,Consolas,monospace;letter-spacing:.22em;fill:#f45d50}
+    .s{font:400 12.5px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#8a97a3}
+    .t{font:500 15px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#e6ecf1}
+    .c{font:600 15px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#9fdcff}
+    .am{font:600 13px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#f2c46d}
+    .box{fill:#0d1218;stroke:#3a4a57;stroke-width:1.2}
+    .val{fill:rgba(159,220,255,.08);stroke:#9fdcff;stroke-width:1.4}
+    .scr{fill:#0d1218;stroke:#9fdcff;stroke-width:1.2}
+  </style>
+  <rect width="960" height="560" fill="#0a0e13"/>
+  <rect width="960" height="560" fill="url(#g)"/>
+  <text x="40" y="44" class="hd">THE PATH IS THE STACK</text>
+  <text x="40" y="66" class="s">router.path holds values. NavigationStack draws one screen per value, on top of the root.</text>
+
+  <!-- path column -->
+  <text x="40" y="112" class="am">router.path</text>
+  <rect class="box" x="40" y="126" width="330" height="300" rx="4"/>
+  <text x="60" y="156" class="s">index 1 (last)</text>
+  <rect class="val" x="60" y="166" width="290" height="56" rx="4"/>
+  <text x="78" y="200" class="c">.author(name: "Le Guin")</text>
+  <text x="60" y="256" class="s">index 0</text>
+  <rect class="val" x="60" y="266" width="290" height="56" rx="4"/>
+  <text x="78" y="300" class="c">.book(id: 42)</text>
+  <text x="60" y="360" class="s">append → push</text>
+  <text x="60" y="384" class="s">removeLast() → pop</text>
+  <text x="60" y="408" class="s">removeLast(count) → root</text>
+
+  <!-- screens -->
+  <text x="520" y="112" class="am">NavigationStack</text>
+  <rect class="box" x="520" y="330" width="380" height="96" rx="6"/>
+  <text x="542" y="364" class="t">Root: Reading list</text>
+  <text x="542" y="390" class="s">always present, not in the path</text>
+
+  <rect class="scr" x="540" y="228" width="380" height="96" rx="6"/>
+  <text x="562" y="262" class="t">BookDetailView(bookID: 42)</text>
+  <text x="562" y="288" class="s">screen 1</text>
+
+  <rect class="scr" x="560" y="126" width="380" height="96" rx="6" fill="#111a22"/>
+  <text x="582" y="160" class="t">AuthorView(name: "Le Guin")</text>
+  <text x="582" y="186" class="s">screen 2 (visible on top)</text>
+
+  <path d="M352 194 C440 194 470 174 552 174" fill="none" stroke="#9fdcff" stroke-width="1.4" marker-end="url(#a)"/>
+  <path d="M352 294 C440 294 460 276 532 276" fill="none" stroke="#9fdcff" stroke-width="1.4" marker-end="url(#a)"/>
+
+  <text x="40" y="482" class="s">.navigationDestination(for: Route.self) turns each value into its view.</text>
+  <text x="40" y="506" class="s">Setting the whole path at once (deep link, restore) rebuilds the stack in one step.</text>
+</svg>

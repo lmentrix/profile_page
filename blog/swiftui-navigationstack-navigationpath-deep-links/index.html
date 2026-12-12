@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SwiftUI NavigationStack Tutorial: Type-Safe Navigation with NavigationPath and Deep Links | Yifei Zhou</title>
+<meta name="description" content="Build programmatic SwiftUI navigation: NavigationStack, a Codable Route enum, a NavigationPath router, deep links with onOpenURL and state restoration.">
+<meta name="author" content="Yifei Zhou">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://yifeizhou.com/blog/swiftui-navigationstack-navigationpath-deep-links/">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Yifei Zhou — Blog" href="https://yifeizhou.com/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yifei Zhou">
+<meta property="og:title" content="SwiftUI NavigationStack Tutorial: Type-Safe Navigation with NavigationPath and Deep Links | Yifei Zhou">
+<meta property="og:description" content="Build programmatic SwiftUI navigation: NavigationStack, a Codable Route enum, a NavigationPath router, deep links with onOpenURL and state restoration.">
+<meta property="og:url" content="https://yifeizhou.com/blog/swiftui-navigationstack-navigationpath-deep-links/">
+<meta property="og:image" content="https://yifeizhou.com/blog/swiftui-navigationstack-navigationpath-deep-links/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SwiftUI NavigationStack Tutorial: Type-Safe Navigation with NavigationPath and Deep Links | Yifei Zhou">
+<meta name="twitter:description" content="Build programmatic SwiftUI navigation: NavigationStack, a Codable Route enum, a NavigationPath router, deep links with onOpenURL and state restoration.">
+<meta name="twitter:image" content="https://yifeizhou.com/blog/swiftui-navigationstack-navigationpath-deep-links/og.png">
+<meta property="article:published_time" content="2026-12-12">
+<meta property="article:modified_time" content="2026-12-12">
+<meta property="article:author" content="https://yifeizhou.com/">
+<meta property="article:tag" content="SwiftUI">
+<meta property="article:tag" content="iOS">
+<meta property="article:tag" content="Swift">
+<meta property="article:tag" content="Navigation">
+<meta property="article:tag" content="Deep Links">
+<link rel="preload" href="/fonts/syncopate-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://yifeizhou.com/blog/swiftui-navigationstack-navigationpath-deep-links/#article",
+   "headline": "SwiftUI NavigationStack Tutorial: Type-Safe Navigation with NavigationPath and Deep Links",
+   "description": "Build programmatic SwiftUI navigation: NavigationStack, a Codable Route enum, a NavigationPath router, deep links with onOpenURL and state restoration.",
+   "abstract": "Model every screen as a case of a Hashable, Codable Route enum, push values with NavigationLink(value:), map them to views once with .navigationDestination(for: Route.self), and keep the stack in a NavigationPath (or [Route]) owned by a router. Deep links and state restoration then just set that path.",
+   "url": "https://yifeizhou.com/blog/swiftui-navigationstack-navigationpath-deep-links/",
+   "mainEntityOfPage": "https://yifeizhou.com/blog/swiftui-navigationstack-navigationpath-deep-links/",
+   "image": "https://yifeizhou.com/blog/swiftui-navigationstack-navigationpath-deep-links/og.png",
+   "datePublished": "2026-12-12",
+   "dateModified": "2026-12-12",
+   "author": {
+    "@id": "https://yifeizhou.com/#person"
+   },
+   "publisher": {
+    "@id": "https://yifeizhou.com/#person"
+   },
+   "keywords": "SwiftUI, iOS, Swift, Navigation, Deep Links",
+   "wordCount": 1796,
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://yifeizhou.com/blog/#blog"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Yifei Zhou",
+     "item": "https://yifeizhou.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Field notes",
+     "item": "https://yifeizhou.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "SwiftUI NavigationStack Tutorial: Type-Safe Navigation with NavigationPath and Deep Links",
+     "item": "https://yifeizhou.com/blog/swiftui-navigationstack-navigationpath-deep-links/"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://yifeizhou.com/#person",
+   "name": "Yifei Zhou",
+   "url": "https://yifeizhou.com/",
+   "sameAs": [
+    "https://github.com/lmentrix",
+    "https://www.linkedin.com/in/yifei-zhou-b4b707184/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://yifeizhou.com/blog/swiftui-navigationstack-navigationpath-deep-links/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the difference between NavigationStack and NavigationView?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "NavigationStack, introduced in iOS 16, replaces the deprecated NavigationView. It can be bound to a path of data values, which makes programmatic navigation, deep linking and state restoration possible without the isActive and tag bindings NavigationView needed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I pop to the root view in SwiftUI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Bind the stack to a path and empty it. With a NavigationPath call path.removeLast(path.count), or assign a new NavigationPath(); with a typed array call path.removeAll(). SwiftUI animates back to the root view."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should I use NavigationPath or an array of routes?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Use a typed array such as [Route] when one enum describes every screen, because you can read, insert and encode it directly. Use NavigationPath when different modules push different Hashable types, accepting that you can only append, remove from the end and check the count."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I handle deep links with NavigationStack?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Add .onOpenURL to a view in your scene, parse the URL into one or more route values, and assign a new path to the stack. Register a custom URL scheme in the target's URL Types, or set up Universal Links for https URLs on your domain."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Site" data-nosnippet>
+  <a href="/">← Yifei Zhou · Case file YZ-01</a>
+  <span><a href="/blog/">Field notes</a> · <a href="/resume/">Resume</a></span>
+</nav>
+<main id="main">
+<article class="post">
+  <header class="post-head">
+    <p class="eyebrow"><a href="/blog/">Field notes</a> · SwiftUI · iOS · Swift · Navigation · Deep Links</p>
+    <h1>SwiftUI NavigationStack Tutorial: Type-Safe Navigation with NavigationPath and Deep Links</h1>
+    <p class="meta">By <a href="/" rel="author">Yifei Zhou</a> · <time datetime="2026-12-12">December 12, 2026</time> · 8 min read</p>
+    <aside class="tldr" aria-label="Short answer"><strong>TL;DR</strong> Model every screen as a case of a Hashable, Codable Route enum, push values with NavigationLink(value:), map them to views once with .navigationDestination(for: Route.self), and keep the stack in a NavigationPath (or [Route]) owned by a router. Deep links and state restoration then just set that path.</aside>
+  </header>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#navigationstack-in-30-seconds">NavigationStack in 30 seconds</a></li><li><a href="#step-1-describe-every-screen-as-a-route">Step 1: describe every screen as a Route</a></li><li><a href="#step-2-a-router-that-owns-the-path">Step 2: a router that owns the path</a></li><li><a href="#step-3-bind-the-stack-and-register-destinations-once">Step 3: bind the stack and register destinations once</a></li><li><a href="#step-4-deep-links-with-onopenurl">Step 4: deep links with onOpenURL</a></li><li><a href="#step-5-save-and-restore-the-stack">Step 5: save and restore the stack</a></li><li><a href="#navigationpath-or-a-typed-array">NavigationPath or a typed array?</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+  <div class="prose">
+<p>SwiftUI navigation becomes simple once you stop thinking in screens and start thinking in <strong>data</strong>. A <code>NavigationStack</code> shows one view per value in its path. Push a value and a screen appears; remove it and the screen goes away. Deep links, &quot;pop to root&quot; and restoring where the user left off are all the same move: set the path. This guide builds that setup step by step for <strong>iOS 17 / macOS 14 and later</strong> (<code>NavigationStack</code> and <code>NavigationPath</code> themselves need iOS 16 / macOS 13; the router below uses <code>@Observable</code>, which needs iOS 17).</p>
+<figure class="fig"><img src="stack-path.svg" alt="A navigation stack drawn as cards: the path array holds book 42 and author Le Guin, and each value becomes one pushed screen above the root list" width="960" height="560" loading="lazy" decoding="async"><figcaption>Figure 1. The path is the source of truth: each value in it is one screen on the stack.</figcaption></figure>
+<h2 id="navigationstack-in-30-seconds"><a class="anchor" href="#navigationstack-in-30-seconds" aria-hidden="true" tabindex="-1">#</a>NavigationStack in 30 seconds</h2>
+<div class="table"><table><thead><tr><th scope="col">API</th><th scope="col">What it does</th><th scope="col">Availability</th></tr></thead><tbody><tr><td><code>NavigationStack { }</code></td><td>Container that pushes and pops views</td><td>iOS 16+, macOS 13+</td></tr>
+<tr><td><code>NavigationStack(path:root:)</code></td><td>Same, with the stack bound to your state</td><td>iOS 16+, macOS 13+</td></tr>
+<tr><td><code>NavigationLink(value:)</code></td><td>Appends a value to the path when tapped</td><td>iOS 16+, macOS 13+</td></tr>
+<tr><td><code>.navigationDestination(for:destination:)</code></td><td>Turns a value of a type into a view</td><td>iOS 16+, macOS 13+</td></tr>
+<tr><td><code>NavigationPath</code></td><td>Type-erased path that can hold mixed <code>Hashable</code> values</td><td>iOS 16+, macOS 13+</td></tr>
+<tr><td><code>NavigationPath.CodableRepresentation</code></td><td>Serializable form of a path for saving</td><td>iOS 16+, macOS 13+</td></tr>
+<tr><td><code>.navigationDestination(item:destination:)</code></td><td>Pushes a view while an optional binding is non-nil</td><td>iOS 17+, macOS 14+</td></tr></tbody></table></div>
+<p>The old <code>NavigationView</code> and <code>NavigationLink(destination:isActive:)</code> are deprecated. If you are still using them, the pattern below replaces both.</p>
+<h2 id="step-1-describe-every-screen-as-a-route"><a class="anchor" href="#step-1-describe-every-screen-as-a-route" aria-hidden="true" tabindex="-1">#</a>Step 1: describe every screen as a Route</h2>
+<p>Instead of letting each <code>NavigationLink</code> build its destination view, describe <em>where</em> to go with a plain value. An enum is ideal: the compiler checks every case, and making it <code>Codable</code> lets you save and restore the stack later.</p>
+<figure class="code"><figcaption><span>Route.swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-swift"><span class="hljs-keyword">import</span> Foundation
+
+<span class="hljs-keyword">enum</span> <span class="hljs-title class_">Route</span>: <span class="hljs-title class_ inherited__">Hashable</span>, <span class="hljs-title class_ inherited__">Codable</span> {
+    <span class="hljs-keyword">case</span> book(id: <span class="hljs-type">Int</span>)
+    <span class="hljs-keyword">case</span> author(name: <span class="hljs-type">String</span>)
+    <span class="hljs-keyword">case</span> settings
+}
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Book</span>: <span class="hljs-title class_ inherited__">Identifiable</span>, <span class="hljs-title class_ inherited__">Hashable</span> {
+    <span class="hljs-keyword">let</span> id: <span class="hljs-type">Int</span>
+    <span class="hljs-keyword">let</span> title: <span class="hljs-type">String</span>
+    <span class="hljs-keyword">let</span> author: <span class="hljs-type">String</span>
+}
+
+<span class="hljs-keyword">enum</span> <span class="hljs-title class_">Catalog</span> {
+    <span class="hljs-keyword">static</span> <span class="hljs-keyword">let</span> books: [<span class="hljs-type">Book</span>] <span class="hljs-operator">=</span> [
+        <span class="hljs-type">Book</span>(id: <span class="hljs-number">42</span>, title: <span class="hljs-string">&quot;The Left Hand of Darkness&quot;</span>, author: <span class="hljs-string">&quot;Ursula K. Le Guin&quot;</span>),
+        <span class="hljs-type">Book</span>(id: <span class="hljs-number">7</span>, title: <span class="hljs-string">&quot;Kindred&quot;</span>, author: <span class="hljs-string">&quot;Octavia E. Butler&quot;</span>),
+        <span class="hljs-type">Book</span>(id: <span class="hljs-number">19</span>, title: <span class="hljs-string">&quot;Solaris&quot;</span>, author: <span class="hljs-string">&quot;Stanisław Lem&quot;</span>)
+    ]
+
+    <span class="hljs-keyword">static</span> <span class="hljs-keyword">func</span> <span class="hljs-title function_">book</span>(<span class="hljs-params">id</span>: <span class="hljs-type">Int</span>) -&gt; <span class="hljs-type">Book</span>? {
+        books.first { <span class="hljs-variable">$0</span>.id <span class="hljs-operator">==</span> id }
+    }
+}</code></pre></figure>
+<p>Store <strong>identifiers</strong>, not whole model objects, in the route. A small <code>Int</code> or <code>String</code> is cheap to hash, encodes cleanly and stays valid if the model is refreshed from a server.</p>
+<h2 id="step-2-a-router-that-owns-the-path"><a class="anchor" href="#step-2-a-router-that-owns-the-path" aria-hidden="true" tabindex="-1">#</a>Step 2: a router that owns the path</h2>
+<p>One object owns the navigation state so any view, a push notification handler or a URL can change it. <code>NavigationPath</code> holds values of any <code>Hashable</code> type; if your app only ever pushes <code>Route</code>, a plain <code>[Route]</code> works too (see the table further down).</p>
+<figure class="code"><figcaption><span>Router.swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-swift"><span class="hljs-keyword">import</span> SwiftUI
+<span class="hljs-keyword">import</span> Observation
+
+<span class="hljs-meta">@Observable</span>
+<span class="hljs-keyword">final</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Router</span> {
+    <span class="hljs-keyword">var</span> path <span class="hljs-operator">=</span> <span class="hljs-type">NavigationPath</span>()
+
+    <span class="hljs-keyword">func</span> <span class="hljs-title function_">push</span>(<span class="hljs-keyword">_</span> <span class="hljs-params">route</span>: <span class="hljs-type">Route</span>) {
+        path.append(route)
+    }
+
+    <span class="hljs-keyword">func</span> <span class="hljs-title function_">pop</span>() {
+        <span class="hljs-keyword">guard</span> <span class="hljs-operator">!</span>path.isEmpty <span class="hljs-keyword">else</span> { <span class="hljs-keyword">return</span> }
+        path.removeLast()
+    }
+
+    <span class="hljs-keyword">func</span> <span class="hljs-title function_">popToRoot</span>() {
+        path.removeLast(path.count)
+    }
+
+    <span class="hljs-comment">// MARK: Deep links: readinglist://book/42, readinglist://author/Le%20Guin, readinglist://settings</span>
+    <span class="hljs-keyword">func</span> <span class="hljs-title function_">handle</span>(<span class="hljs-keyword">_</span> <span class="hljs-params">url</span>: <span class="hljs-type">URL</span>) {
+        <span class="hljs-keyword">guard</span> url.scheme <span class="hljs-operator">==</span> <span class="hljs-string">&quot;readinglist&quot;</span>, <span class="hljs-keyword">let</span> host <span class="hljs-operator">=</span> url.host() <span class="hljs-keyword">else</span> { <span class="hljs-keyword">return</span> }
+        <span class="hljs-keyword">let</span> parts <span class="hljs-operator">=</span> url.pathComponents.filter { <span class="hljs-variable">$0</span> <span class="hljs-operator">!=</span> <span class="hljs-string">&quot;/&quot;</span> }
+
+        <span class="hljs-keyword">var</span> newPath <span class="hljs-operator">=</span> <span class="hljs-type">NavigationPath</span>()
+        <span class="hljs-keyword">switch</span> host {
+        <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;book&quot;</span>:
+            <span class="hljs-keyword">guard</span> <span class="hljs-keyword">let</span> first <span class="hljs-operator">=</span> parts.first, <span class="hljs-keyword">let</span> id <span class="hljs-operator">=</span> <span class="hljs-type">Int</span>(first) <span class="hljs-keyword">else</span> { <span class="hljs-keyword">return</span> }
+            newPath.append(<span class="hljs-type">Route</span>.book(id: id))
+        <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;author&quot;</span>:
+            <span class="hljs-keyword">guard</span> <span class="hljs-keyword">let</span> name <span class="hljs-operator">=</span> parts.first <span class="hljs-keyword">else</span> { <span class="hljs-keyword">return</span> }
+            newPath.append(<span class="hljs-type">Route</span>.author(name: name))
+        <span class="hljs-keyword">case</span> <span class="hljs-string">&quot;settings&quot;</span>:
+            newPath.append(<span class="hljs-type">Route</span>.settings)
+        <span class="hljs-keyword">default</span>:
+            <span class="hljs-keyword">return</span>
+        }
+        path <span class="hljs-operator">=</span> newPath   <span class="hljs-comment">// replace the whole stack in one assignment</span>
+    }
+
+    <span class="hljs-comment">// MARK: State restoration</span>
+    <span class="hljs-keyword">func</span> <span class="hljs-title function_">encoded</span>() -&gt; <span class="hljs-type">Data</span>? {
+        <span class="hljs-keyword">guard</span> <span class="hljs-keyword">let</span> representation <span class="hljs-operator">=</span> path.codable <span class="hljs-keyword">else</span> { <span class="hljs-keyword">return</span> <span class="hljs-literal">nil</span> }
+        <span class="hljs-keyword">return</span> <span class="hljs-keyword">try?</span> <span class="hljs-type">JSONEncoder</span>().encode(representation)
+    }
+
+    <span class="hljs-keyword">func</span> <span class="hljs-title function_">restore</span>(<span class="hljs-params">from</span> <span class="hljs-params">data</span>: <span class="hljs-type">Data</span>) {
+        <span class="hljs-keyword">guard</span> <span class="hljs-keyword">let</span> representation <span class="hljs-operator">=</span> <span class="hljs-keyword">try?</span> <span class="hljs-type">JSONDecoder</span>().decode(
+            <span class="hljs-type">NavigationPath</span>.<span class="hljs-type">CodableRepresentation</span>.<span class="hljs-keyword">self</span>, from: data
+        ) <span class="hljs-keyword">else</span> { <span class="hljs-keyword">return</span> }
+        path <span class="hljs-operator">=</span> <span class="hljs-type">NavigationPath</span>(representation)
+    }
+}</code></pre></figure>
+<p><code>url.pathComponents</code> already decodes percent escapes, so <code>Le%20Guin</code> arrives as <code>Le Guin</code>. Assigning a brand new path, rather than appending, means a deep link always lands on a predictable stack no matter where the user was.</p>
+<h2 id="step-3-bind-the-stack-and-register-destinations-once"><a class="anchor" href="#step-3-bind-the-stack-and-register-destinations-once" aria-hidden="true" tabindex="-1">#</a>Step 3: bind the stack and register destinations once</h2>
+<p>The root view creates the router with <code>@State</code>, binds the stack to <code>router.path</code>, and declares a single <code>.navigationDestination(for: Route.self)</code> that maps every case to a view. Links anywhere below only need a value.</p>
+<figure class="code"><figcaption><span>ContentView.swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-swift"><span class="hljs-keyword">import</span> SwiftUI
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">ContentView</span>: <span class="hljs-title class_ inherited__">View</span> {
+    <span class="hljs-meta">@State</span> <span class="hljs-keyword">private</span> <span class="hljs-keyword">var</span> router <span class="hljs-operator">=</span> <span class="hljs-type">Router</span>()
+
+    <span class="hljs-keyword">var</span> body: <span class="hljs-keyword">some</span> <span class="hljs-type">View</span> {
+        <span class="hljs-type">NavigationStack</span>(path: <span class="hljs-variable">$router</span>.path) {
+            <span class="hljs-type">List</span>(<span class="hljs-type">Catalog</span>.books) { book <span class="hljs-keyword">in</span>
+                <span class="hljs-type">NavigationLink</span>(value: <span class="hljs-type">Route</span>.book(id: book.id)) {
+                    <span class="hljs-type">VStack</span>(alignment: .leading) {
+                        <span class="hljs-type">Text</span>(book.title).font(.headline)
+                        <span class="hljs-type">Text</span>(book.author).foregroundStyle(.secondary)
+                    }
+                }
+            }
+            .navigationTitle(<span class="hljs-string">&quot;Reading list&quot;</span>)
+            .toolbar {
+                <span class="hljs-type">Button</span>(<span class="hljs-string">&quot;Settings&quot;</span>, systemImage: <span class="hljs-string">&quot;gear&quot;</span>) {
+                    router.push(.settings)
+                }
+            }
+            .navigationDestination(for: <span class="hljs-type">Route</span>.<span class="hljs-keyword">self</span>) { route <span class="hljs-keyword">in</span>
+                <span class="hljs-keyword">switch</span> route {
+                <span class="hljs-keyword">case</span> .book(<span class="hljs-keyword">let</span> id):
+                    <span class="hljs-type">BookDetailView</span>(bookID: id)
+                <span class="hljs-keyword">case</span> .author(<span class="hljs-keyword">let</span> name):
+                    <span class="hljs-type">AuthorView</span>(name: name)
+                <span class="hljs-keyword">case</span> .settings:
+                    <span class="hljs-type">Text</span>(<span class="hljs-string">&quot;Settings&quot;</span>)
+                }
+            }
+        }
+        .environment(router)
+    }
+}
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">BookDetailView</span>: <span class="hljs-title class_ inherited__">View</span> {
+    <span class="hljs-meta">@Environment</span>(<span class="hljs-type">Router</span>.<span class="hljs-keyword">self</span>) <span class="hljs-keyword">private</span> <span class="hljs-keyword">var</span> router
+    <span class="hljs-keyword">let</span> bookID: <span class="hljs-type">Int</span>
+
+    <span class="hljs-keyword">var</span> body: <span class="hljs-keyword">some</span> <span class="hljs-type">View</span> {
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">let</span> book <span class="hljs-operator">=</span> <span class="hljs-type">Catalog</span>.book(id: bookID) {
+            <span class="hljs-type">List</span> {
+                <span class="hljs-type">Text</span>(book.title).font(.title2.bold())
+                <span class="hljs-type">NavigationLink</span>(<span class="hljs-string">&quot;More by <span class="hljs-subst">\(book.author)</span>&quot;</span>, value: <span class="hljs-type">Route</span>.author(name: book.author))
+                <span class="hljs-type">Button</span>(<span class="hljs-string">&quot;Back to list&quot;</span>) { router.popToRoot() }
+            }
+            .navigationTitle(<span class="hljs-string">&quot;Book&quot;</span>)
+        } <span class="hljs-keyword">else</span> {
+            <span class="hljs-type">ContentUnavailableView</span>(<span class="hljs-string">&quot;Book not found&quot;</span>, systemImage: <span class="hljs-string">&quot;book.closed&quot;</span>)
+        }
+    }
+}
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">AuthorView</span>: <span class="hljs-title class_ inherited__">View</span> {
+    <span class="hljs-keyword">let</span> name: <span class="hljs-type">String</span>
+
+    <span class="hljs-keyword">var</span> body: <span class="hljs-keyword">some</span> <span class="hljs-type">View</span> {
+        <span class="hljs-type">List</span>(<span class="hljs-type">Catalog</span>.books.filter { <span class="hljs-variable">$0</span>.author <span class="hljs-operator">==</span> name }) { book <span class="hljs-keyword">in</span>
+            <span class="hljs-type">NavigationLink</span>(book.title, value: <span class="hljs-type">Route</span>.book(id: book.id))
+        }
+        .navigationTitle(name)
+    }
+}</code></pre></figure>
+<p>Notice that <code>BookDetailView</code> never builds <code>AuthorView</code> directly. It pushes <code>Route.author(...)</code>, and the single destination switch decides what to show. Adding a screen means one new enum case and one new <code>case</code> in the switch; the compiler tells you if you forget the second.</p>
+<p><code>.navigationDestination</code> sits on the <code>List</code>, not inside a row. Apple&#39;s documentation warns against placing it inside lazy containers such as <code>List</code> or <code>LazyVStack</code>, because rows that are not on screen are not loaded, so the destination may not be registered when the value is pushed.</p>
+<figure class="fig"><img src="detail-mockup.svg" alt="Phone mockup of the book detail screen: a back button labelled Reading list, the title The Left Hand of Darkness, a link More by Ursula K. Le Guin and a Back to list button" width="960" height="600" loading="lazy" decoding="async"><figcaption>Figure 2. The detail screen from the example, pushed by NavigationLink(value: Route.book(id: 42)).</figcaption></figure>
+<h2 id="step-4-deep-links-with-onopenurl"><a class="anchor" href="#step-4-deep-links-with-onopenurl" aria-hidden="true" tabindex="-1">#</a>Step 4: deep links with onOpenURL</h2>
+<p>Register a URL scheme (target &gt; Info &gt; URL Types, identifier anything, scheme <code>readinglist</code>), then forward incoming URLs to the router. Because the router simply replaces the path, a link opened from Safari, a widget or a notification all behave the same way.</p>
+<figure class="code"><figcaption><span>ReadingListApp.swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-swift"><span class="hljs-keyword">import</span> SwiftUI
+
+<span class="hljs-keyword">@main</span>
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">ReadingListApp</span>: <span class="hljs-title class_ inherited__">App</span> {
+    <span class="hljs-keyword">var</span> body: <span class="hljs-keyword">some</span> <span class="hljs-type">Scene</span> {
+        <span class="hljs-type">WindowGroup</span> {
+            <span class="hljs-type">RootView</span>()
+        }
+    }
+}
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">RootView</span>: <span class="hljs-title class_ inherited__">View</span> {
+    <span class="hljs-meta">@State</span> <span class="hljs-keyword">private</span> <span class="hljs-keyword">var</span> router <span class="hljs-operator">=</span> <span class="hljs-type">Router</span>()
+    <span class="hljs-meta">@SceneStorage</span>(<span class="hljs-string">&quot;navigationPath&quot;</span>) <span class="hljs-keyword">private</span> <span class="hljs-keyword">var</span> savedPath: <span class="hljs-type">Data</span>?
+
+    <span class="hljs-keyword">var</span> body: <span class="hljs-keyword">some</span> <span class="hljs-type">View</span> {
+        <span class="hljs-type">NavigationStack</span>(path: <span class="hljs-variable">$router</span>.path) {
+            <span class="hljs-type">BookListView</span>()
+                .navigationDestination(for: <span class="hljs-type">Route</span>.<span class="hljs-keyword">self</span>) { route <span class="hljs-keyword">in</span>
+                    <span class="hljs-keyword">switch</span> route {
+                    <span class="hljs-keyword">case</span> .book(<span class="hljs-keyword">let</span> id): <span class="hljs-type">BookDetailView</span>(bookID: id)
+                    <span class="hljs-keyword">case</span> .author(<span class="hljs-keyword">let</span> name): <span class="hljs-type">AuthorView</span>(name: name)
+                    <span class="hljs-keyword">case</span> .settings: <span class="hljs-type">Text</span>(<span class="hljs-string">&quot;Settings&quot;</span>)
+                    }
+                }
+        }
+        .environment(router)
+        .onOpenURL { url <span class="hljs-keyword">in</span>
+            router.handle(url)
+        }
+        .task {
+            <span class="hljs-keyword">if</span> <span class="hljs-keyword">let</span> savedPath { router.restore(from: savedPath) }
+        }
+        .onChange(of: router.path) {
+            savedPath <span class="hljs-operator">=</span> router.encoded()
+        }
+    }
+}
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">BookListView</span>: <span class="hljs-title class_ inherited__">View</span> {
+    <span class="hljs-keyword">var</span> body: <span class="hljs-keyword">some</span> <span class="hljs-type">View</span> {
+        <span class="hljs-type">List</span>(<span class="hljs-type">Catalog</span>.books) { book <span class="hljs-keyword">in</span>
+            <span class="hljs-type">NavigationLink</span>(book.title, value: <span class="hljs-type">Route</span>.book(id: book.id))
+        }
+        .navigationTitle(<span class="hljs-string">&quot;Reading list&quot;</span>)
+    }
+}</code></pre></figure>
+<p><code>RootView</code> is the production version of <code>ContentView</code> from step 3: same stack, plus deep links and restoration. Test a link in the Simulator without writing any UI:</p>
+<figure class="code"><figcaption><span>terminal</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">xcrun simctl openurl booted <span class="hljs-string">&quot;readinglist://author/Ursula%20K.%20Le%20Guin&quot;</span></code></pre></figure>
+<p>For links on your real domain (<code>https://example.com/book/42</code>) use Universal Links instead of a custom scheme; they arrive in the same <code>onOpenURL</code> closure, so <code>handle(_:)</code> only needs to accept the <code>https</code> scheme and your host as well.</p>
+<figure class="fig"><img src="deep-link-flow.svg" alt="Flowchart: a URL enters onOpenURL, Router.handle parses scheme, host and path, builds a new NavigationPath, assigns it, and NavigationStack renders the screens; invalid URLs are ignored" width="960" height="520" loading="lazy" decoding="async"><figcaption>Figure 3. A deep link is just a function from URL to path.</figcaption></figure>
+<h2 id="step-5-save-and-restore-the-stack"><a class="anchor" href="#step-5-save-and-restore-the-stack" aria-hidden="true" tabindex="-1">#</a>Step 5: save and restore the stack</h2>
+<p>The <code>.task</code> and <code>.onChange</code> lines in <code>RootView</code> already do it. Whenever the path changes, <code>path.codable</code> produces a <code>CodableRepresentation</code>, which is encoded to JSON and kept in <code>@SceneStorage</code>, so each window on iPad or Mac restores its own stack. Two conditions apply:</p>
+<ol>
+<li>Every value in the path must be <code>Codable</code>. If anything else is pushed, <code>codable</code> is <code>nil</code> and nothing is saved, which is why <code>Route</code> conforms to <code>Codable</code>.</li>
+<li>Keep restored data defensive. A saved <code>Route.book(id: 99)</code> may point to a book that no longer exists, so the detail view shows <code>ContentUnavailableView</code> instead of crashing.</li>
+</ol>
+<p>The zero-parameter <code>onChange(of:)</code> closure used here is the iOS 17 form; the single-parameter version from iOS 14 is deprecated.</p>
+<h2 id="navigationpath-or-a-typed-array"><a class="anchor" href="#navigationpath-or-a-typed-array" aria-hidden="true" tabindex="-1">#</a>NavigationPath or a typed array?</h2>
+<div class="table"><table><thead><tr><th scope="col"></th><th scope="col"><code>[Route]</code></th><th scope="col"><code>NavigationPath</code></th></tr></thead><tbody><tr><td>Value types allowed</td><td>One (<code>Route</code>)</td><td>Any mix of <code>Hashable</code> types</td></tr>
+<tr><td>Read the stack&#39;s contents</td><td>Yes, it is a normal array</td><td>No, only <code>count</code> and <code>isEmpty</code></td></tr>
+<tr><td>Save and restore</td><td>Encode the array directly</td><td><code>path.codable</code> (all values <code>Codable</code>)</td></tr>
+<tr><td>Insert or reorder in the middle</td><td>Yes</td><td>No, append and remove from the end only</td></tr>
+<tr><td>Best for</td><td>Apps with one route enum</td><td>Modules that push their own types</td></tr></tbody></table></div>
+<p>If one <code>Route</code> enum covers your app, <code>@State var path: [Route] = []</code> with <code>NavigationStack(path: $path)</code> is the simpler choice and lets you inspect the stack (for example, &quot;is the settings screen already open?&quot;). Reach for <code>NavigationPath</code> when feature modules each define their own route types.</p>
+<h2 id="common-mistakes"><a class="anchor" href="#common-mistakes" aria-hidden="true" tabindex="-1">#</a>Common mistakes</h2>
+<ul>
+<li><strong>Mixing value links with view links.</strong> A <code>NavigationLink(destination:)</code> push is not represented in your path, so setting the path later can leave the stack in an unexpected state. In a path-driven stack, use <code>NavigationLink(value:)</code> everywhere.</li>
+<li><strong>Pushing a type with no destination.</strong> If a value is appended and no <code>.navigationDestination(for:)</code> matches its type, nothing is pushed and Xcode logs a warning. Register destinations on the stack&#39;s root, not on a screen that may not be on the stack yet.</li>
+<li><strong>Nesting NavigationStacks.</strong> A child view that wraps itself in another <code>NavigationStack</code> creates a second stack with its own path, which breaks back navigation and deep links. Only the root (and each sheet or tab root) gets a stack.</li>
+<li><strong>Declaring the same destination type twice.</strong> Two <code>.navigationDestination(for: Route.self)</code> modifiers in one stack make it unclear which one wins. Keep one switch per type.</li>
+<li><strong>Creating the router inside a child view.</strong> A <code>Router()</code> made in a view that is re-created loses the path. Own it once with <code>@State</code> at the root and pass it with <code>.environment(_:)</code>.</li>
+<li><strong>Putting whole objects in routes.</strong> Routes holding large or reference-type models are slow to hash and cannot be restored. Store an id and look the model up.</li>
+</ul>
+<h2 id="faq"><a class="anchor" href="#faq" aria-hidden="true" tabindex="-1">#</a>FAQ</h2>
+<h3 id="what-is-the-difference-between-navigationstack-and-navigationview"><a class="anchor" href="#what-is-the-difference-between-navigationstack-and-navigationview" aria-hidden="true" tabindex="-1">#</a>What is the difference between NavigationStack and NavigationView?</h3>
+<p>NavigationStack, introduced in iOS 16, replaces the deprecated NavigationView. It can be bound to a path of data values, which makes programmatic navigation, deep linking and state restoration possible without the isActive and tag bindings NavigationView needed.</p>
+<h3 id="how-do-i-pop-to-the-root-view-in-swiftui"><a class="anchor" href="#how-do-i-pop-to-the-root-view-in-swiftui" aria-hidden="true" tabindex="-1">#</a>How do I pop to the root view in SwiftUI?</h3>
+<p>Bind the stack to a path and empty it. With a NavigationPath call path.removeLast(path.count), or assign a new NavigationPath(); with a typed array call path.removeAll(). SwiftUI animates back to the root view.</p>
+<h3 id="should-i-use-navigationpath-or-an-array-of-routes"><a class="anchor" href="#should-i-use-navigationpath-or-an-array-of-routes" aria-hidden="true" tabindex="-1">#</a>Should I use NavigationPath or an array of routes?</h3>
+<p>Use a typed array such as [Route] when one enum describes every screen, because you can read, insert and encode it directly. Use NavigationPath when different modules push different Hashable types, accepting that you can only append, remove from the end and check the count.</p>
+<h3 id="how-do-i-handle-deep-links-with-navigationstack"><a class="anchor" href="#how-do-i-handle-deep-links-with-navigationstack" aria-hidden="true" tabindex="-1">#</a>How do I handle deep links with NavigationStack?</h3>
+<p>Add .onOpenURL to a view in your scene, parse the URL into one or more route values, and assign a new path to the stack. Register a custom URL scheme in the target&#39;s URL Types, or set up Universal Links for https URLs on your domain.</p>
+
+  </div>
+  <section class="author" aria-label="About the author">
+    <p><strong>Yifei Zhou</strong> is a Simon Fraser University economics graduate in Burnaby, BC, who builds iOS and web apps and AI automation. More on the <a href="/">case file</a> or <a href="https://github.com/lmentrix" rel="me">GitHub</a>.</p>
+  </section>
+  <nav class="pager" aria-label="More posts">
+    <a href="/blog/swiftui-state-management-observable/"><span>← Older</span>SwiftUI State Management: @State vs @Binding vs @Observable vs @Environment</a>
+    <span></span>
+  </nav>
+</article>
+</main>
+<footer data-nosnippet>
+  <span>© Yifei Zhou · Burnaby, BC</span>
+  <span><a href="/blog/feed.xml">RSS</a> · <a href="https://github.com/lmentrix" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/yifei-zhou-b4b707184/" rel="me">LinkedIn</a></span>
+</footer>
+<script>
+document.querySelectorAll("button.copy").forEach(b => b.addEventListener("click", () => {
+  const code = b.closest("figure").querySelector("code").innerText;
+  navigator.clipboard.writeText(code).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1400); });
+}));
+</script>
+</body>
+</html>
