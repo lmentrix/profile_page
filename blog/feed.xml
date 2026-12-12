@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Yifei Zhou — Field notes</title>
+  <link>https://yifeizhou.com/blog/</link>
+  <atom:link href="https://yifeizhou.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Practical notes on SwiftUI, iOS, web development, Python and AI automation.</description>
+  <language>en</language>
+  <item>
+    <title>SwiftUI State Management: @State vs @Binding vs @Observable vs @Environment</title>
+    <link>https://yifeizhou.com/blog/swiftui-state-management-observable/</link>
+    <guid isPermaLink="true">https://yifeizhou.com/blog/swiftui-state-management-observable/</guid>
+    <pubDate>Fri, 11 Dec 2026 16:00:00 GMT</pubDate>
+    <description>Ask who owns the data. A view's own simple value is @State; a child that edits a parent's value takes a @Binding; shared model data is an @Observable class, owned once with @State, passed down as a plain property, edited through @Bindable, and shared app-wide with .environment(_:) and @Environment(Type.self).</description>
+    <category>SwiftUI</category>
+    <category>iOS</category>
+    <category>Swift</category>
+    <category>Observation</category>
+  </item>
+</channel>
+</rss>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="t">
+  <title id="t">How one Library instance flows through the views</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#9fdcff"/></marker>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#f2c46d"/></marker>
+    <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#9fdcff" stroke-opacity=".05"/></pattern>
+  </defs>
+  <style>
+    .v{fill:#0d1218;stroke:#3a4a57;stroke-width:1.2}
+    .own{fill:rgba(244,93,80,.07);stroke:#f45d50;stroke-width:1.4}
+    .n{font:700 17px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#e6ecf1}
+    .w{font:500 14px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#9fdcff}
+    .s{font:400 12.5px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#8a97a3}
+    .e{font:500 12.5px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#9fdcff}
+    .hd{font:700 13px 'JetBrains Mono',Menlo,Consolas,monospace;letter-spacing:.22em;fill:#f45d50}
+    .obj{fill:rgba(242,196,109,.08);stroke:#f2c46d;stroke-width:1.4}
+    .ot{font:700 17px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#f2c46d}
+  </style>
+  <rect width="960" height="560" fill="#0a0e13"/>
+  <rect width="960" height="560" fill="url(#g)"/>
+  <text x="40" y="44" class="hd">ONE OWNER · MANY READERS</text>
+
+  <!-- the shared object -->
+  <rect class="obj" x="690" y="200" width="230" height="150" rx="4"/>
+  <text x="710" y="232" class="ot">Library</text>
+  <text x="710" y="254" class="s">@Observable class</text>
+  <text x="710" y="286" class="s">books: [Book]</text>
+  <text x="710" y="306" class="s">filter: String</text>
+  <text x="710" y="326" class="s">add(_:)</text>
+
+  <!-- owner -->
+  <rect class="own" x="40" y="72" width="400" height="86" rx="4"/>
+  <text x="60" y="104" class="n">ReadingListApp</text>
+  <text x="60" y="128" class="w">@State private var library</text>
+  <text x="60" y="148" class="s">creates it once · OWNER</text>
+
+  <!-- list view -->
+  <rect class="v" x="40" y="232" width="400" height="86" rx="4"/>
+  <text x="60" y="264" class="n">ListView</text>
+  <text x="60" y="288" class="w">@Environment(Library.self)</text>
+  <text x="60" y="308" class="s">reads books, filter</text>
+
+  <!-- children -->
+  <rect class="v" x="40" y="414" width="250" height="104" rx="4"/>
+  <text x="60" y="446" class="n">BookRow</text>
+  <text x="60" y="470" class="w">let book: Book</text>
+  <text x="60" y="492" class="s">read-only · plain</text>
+  <text x="60" y="510" class="s">property</text>
+
+  <rect class="v" x="320" y="414" width="300" height="104" rx="4"/>
+  <text x="340" y="446" class="n">EditBookView</text>
+  <text x="340" y="470" class="w">@Bindable var book</text>
+  <text x="340" y="492" class="s">$book.title → TextField</text>
+  <text x="340" y="510" class="s">$book.isRead → Toggle</text>
+
+  <!-- view hierarchy arrows -->
+  <g stroke="#9fdcff" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M240 158v72"/>
+    <path d="M150 318v94"/>
+    <path d="M400 318 L470 412"/>
+  </g>
+  <text x="252" y="200" class="e">.environment(library)</text>
+  <text x="162" y="372" class="e">ForEach</text>
+  <text x="440" y="372" class="e">NavigationLink</text>
+
+  <!-- same instance, dashed -->
+  <g stroke="#f2c46d" stroke-width="1.2" stroke-dasharray="5 5" fill="none" marker-end="url(#m)">
+    <path d="M440 115 C600 115 700 140 760 198"/>
+    <path d="M440 275 H688"/>
+    <path d="M620 466 C700 466 780 420 800 352"/>
+  </g>
+  <text x="530" y="104" class="s">same instance</text>
+  <text x="520" y="266" class="s">reads by type</text>
+  <text x="650" y="500" class="s">a Book inside it</text>
+</svg>

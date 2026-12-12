@@ -97,6 +97,8 @@ cat >> llms.txt <<TXT
 TXT
 
 if [ $TOOLS = 1 ]; then
-  (cd tools && node postbuild.js && npx --no-install html-validate ../index.html ../resume/index.html)
+  # blog: blog/posts/*.md -> blog/<slug>/index.html, blog/index.html, blog/feed.xml (+ sitemap, llms.txt entries)
+  (cd tools && SITE_URL="$SITE_URL" node blog.js)
+  (cd tools && node postbuild.js && npx --no-install html-validate ../index.html ../resume/index.html ../blog/index.html ../blog/*/index.html)
 fi
 echo "built index.html, sitemap.xml, robots.txt, llms.txt for $SITE_URL (tools: $TOOLS)"

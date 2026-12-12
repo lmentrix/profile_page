@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="t">
+  <title id="t">Choosing a SwiftUI property wrapper</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8a97a3"/></marker>
+    <marker id="y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#9fdcff"/></marker>
+    <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#9fdcff" stroke-opacity=".05"/></pattern>
+  </defs>
+  <style>
+    .q{fill:#0d1218;stroke:#3a4a57;stroke-width:1.2}
+    .qt{font:500 16px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#e6ecf1}
+    .s{font:400 12.5px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#8a97a3}
+    .ans{fill:rgba(159,220,255,.08);stroke:#9fdcff;stroke-width:1.4}
+    .at{font:700 19px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#9fdcff}
+    .lbl{font:600 11px 'JetBrains Mono',Menlo,Consolas,monospace;letter-spacing:.12em}
+    .hd{font:700 13px 'JetBrains Mono',Menlo,Consolas,monospace;letter-spacing:.22em;fill:#f45d50}
+  </style>
+  <rect width="960" height="640" fill="#0a0e13"/>
+  <rect width="960" height="640" fill="url(#g)"/>
+  <text x="40" y="44" class="hd">WHO OWNS THIS DATA?</text>
+  <text x="40" y="66" class="s">Follow the questions top to bottom. The first YES is your answer.</text>
+
+  <!-- column of questions -->
+  <g>
+    <rect class="q" x="40" y="96" width="520" height="74" rx="4"/>
+    <text x="62" y="128" class="qt">Simple value, used only by this view?</text>
+    <text x="62" y="152" class="s">toggle · draft text · selected tab · sheet flag</text>
+
+    <rect class="q" x="40" y="200" width="520" height="74" rx="4"/>
+    <text x="62" y="232" class="qt">Owned by a parent, edited here?</text>
+    <text x="62" y="256" class="s">parent passes $value</text>
+
+    <rect class="q" x="40" y="304" width="520" height="74" rx="4"/>
+    <text x="62" y="336" class="qt">Shared model, and this view creates it?</text>
+    <text x="62" y="360" class="s">cart · session · library · view model</text>
+
+    <rect class="q" x="40" y="408" width="520" height="74" rx="4"/>
+    <text x="62" y="440" class="qt">Need $bindings into a model you got?</text>
+    <text x="62" y="464" class="s">TextField / Toggle on model properties</text>
+
+    <rect class="q" x="40" y="512" width="520" height="74" rx="4"/>
+    <text x="62" y="544" class="qt">Needed by many views, far apart?</text>
+    <text x="62" y="568" class="s">otherwise: pass it as a plain property</text>
+  </g>
+
+  <!-- NO arrows down -->
+  <g stroke="#8a97a3" stroke-width="1.3" fill="none" marker-end="url(#a)">
+    <path d="M300 170v28"/><path d="M300 274v28"/><path d="M300 378v28"/><path d="M300 482v28"/>
+  </g>
+  <g class="lbl" fill="#8a97a3">
+    <text x="310" y="190">NO</text><text x="310" y="294">NO</text><text x="310" y="398">NO</text><text x="310" y="502">NO</text>
+  </g>
+
+  <!-- YES arrows right -->
+  <g stroke="#9fdcff" stroke-width="1.5" fill="none" marker-end="url(#y)">
+    <path d="M560 133h86"/><path d="M560 237h86"/><path d="M560 341h86"/><path d="M560 445h86"/><path d="M560 549h86"/>
+  </g>
+  <g class="lbl" fill="#9fdcff">
+    <text x="584" y="124">YES</text><text x="584" y="228">YES</text><text x="584" y="332">YES</text><text x="584" y="436">YES</text><text x="584" y="540">YES</text>
+  </g>
+
+  <!-- answers -->
+  <g>
+    <rect class="ans" x="650" y="104" width="270" height="58" rx="4"/>
+    <text x="670" y="140" class="at">@State private var</text>
+
+    <rect class="ans" x="650" y="208" width="270" height="58" rx="4"/>
+    <text x="670" y="244" class="at">@Binding var</text>
+
+    <rect class="ans" x="650" y="312" width="270" height="58" rx="4"/>
+    <text x="670" y="337" class="at">@Observable class</text>
+    <text x="670" y="358" class="s">held in @State by the owner</text>
+
+    <rect class="ans" x="650" y="416" width="270" height="58" rx="4"/>
+    <text x="670" y="452" class="at">@Bindable var</text>
+
+    <rect class="ans" x="650" y="520" width="270" height="58" rx="4"/>
+    <text x="670" y="545" class="at">@Environment(T.self)</text>
+    <text x="670" y="566" class="s">inject with .environment(obj)</text>
+  </g>
+  <text x="40" y="616" class="s">iOS 17 · macOS 14 · watchOS 10 · tvOS 17 and later</text>
+</svg>

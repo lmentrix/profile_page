@@ -14,3 +14,5 @@ tools
 .htmlvalidate.json
 jsonld.json
 worker.js
+blog/posts
+blog/TOPICS.md

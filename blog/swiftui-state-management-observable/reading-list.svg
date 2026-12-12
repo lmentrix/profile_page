@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" role="img" aria-labelledby="t">
+  <title id="t">The Reading list example app, annotated with the property wrapper behind each part</title>
+  <defs>
+    <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#9fdcff" stroke-opacity=".05"/></pattern>
+    <clipPath id="scr"><rect x="94" y="44" width="300" height="572" rx="38"/></clipPath>
+  </defs>
+  <style>
+    .sf{font-family:-apple-system,'SF Pro Text','Helvetica Neue',Manrope,Arial,sans-serif}
+    .m{font:500 13px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#9fdcff}
+    .s{font:400 12px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#8a97a3}
+    .hd{font:700 13px 'JetBrains Mono',Menlo,Consolas,monospace;letter-spacing:.22em;fill:#f45d50}
+  </style>
+  <rect width="960" height="660" fill="#0a0e13"/>
+  <rect width="960" height="660" fill="url(#g)"/>
+
+  <!-- phone -->
+  <rect x="80" y="30" width="328" height="600" rx="50" fill="#1b2128" stroke="#3a4a57" stroke-width="2"/>
+  <g clip-path="url(#scr)">
+    <rect x="94" y="44" width="300" height="572" fill="#f2f2f7"/>
+    <!-- status bar -->
+    <text x="124" y="74" class="sf" font-size="14" font-weight="600" fill="#000">9:41</text>
+    <rect x="200" y="56" width="88" height="26" rx="13" fill="#000"/>
+    <rect x="340" y="64" width="24" height="11" rx="3" fill="none" stroke="#000" stroke-width="1.2"/>
+    <rect x="342" y="66" width="17" height="7" rx="1.5" fill="#000"/>
+    <!-- title -->
+    <text x="112" y="136" class="sf" font-size="30" font-weight="700" fill="#000">Reading list</text>
+    <!-- search -->
+    <rect x="112" y="152" width="264" height="34" rx="10" fill="#e3e3e8"/>
+    <circle cx="129" cy="168" r="5.5" fill="none" stroke="#8e8e93" stroke-width="1.6"/>
+    <path d="M133 172l4 4" stroke="#8e8e93" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="144" y="174" class="sf" font-size="15" fill="#8e8e93">Search</text>
+    <!-- add section -->
+    <rect x="112" y="204" width="264" height="44" rx="10" fill="#fff"/>
+    <text x="128" y="232" class="sf" font-size="15" fill="#c7c7cc">Add a book</text>
+    <text x="338" y="232" class="sf" font-size="15" fill="#c7c7cc">Add</text>
+    <!-- list section -->
+    <rect x="112" y="268" width="264" height="150" rx="10" fill="#fff"/>
+    <g class="sf" font-size="15" fill="#000">
+      <circle cx="136" cy="293" r="8" fill="#34c759"/><path d="M132 293l3 3 5-6" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="154" y="298">Swift Programming</text>
+      <path d="M362 288l5 5-5 5" stroke="#c7c7cc" stroke-width="1.8" fill="none"/>
+      <path d="M154 318h222" stroke="#e5e5ea"/>
+      <rect x="129" y="335" width="14" height="11" rx="1.5" fill="none" stroke="#007aff" stroke-width="1.6"/><path d="M136 335v11" stroke="#007aff" stroke-width="1.4"/>
+      <text x="154" y="347">Thinking in SwiftUI</text>
+      <path d="M362 337l5 5-5 5" stroke="#c7c7cc" stroke-width="1.8" fill="none"/>
+      <path d="M154 368h222" stroke="#e5e5ea"/>
+      <rect x="129" y="385" width="14" height="11" rx="1.5" fill="none" stroke="#007aff" stroke-width="1.6"/><path d="M136 385v11" stroke="#007aff" stroke-width="1.4"/>
+      <text x="154" y="397">Design Patterns</text>
+      <path d="M362 387l5 5-5 5" stroke="#c7c7cc" stroke-width="1.8" fill="none"/>
+    </g>
+    <rect x="198" y="598" width="92" height="5" rx="2.5" fill="#000"/>
+  </g>
+
+  <!-- annotations -->
+  <text x="470" y="70" class="hd">WHAT DRIVES EACH PART</text>
+  <g stroke="#f2c46d" stroke-width="1.2" fill="none" stroke-dasharray="4 4">
+    <path d="M380 169 H470"/>
+    <path d="M380 226 H470"/>
+    <path d="M380 296 H470"/>
+    <path d="M380 344 H470"/>
+    <path d="M380 136 C430 136 440 110 470 110"/>
+  </g>
+  <g>
+    <circle cx="380" cy="169" r="3.5" fill="#f2c46d"/><circle cx="380" cy="226" r="3.5" fill="#f2c46d"/>
+    <circle cx="380" cy="296" r="3.5" fill="#f2c46d"/><circle cx="380" cy="344" r="3.5" fill="#f2c46d"/>
+    <circle cx="380" cy="136" r="3.5" fill="#f2c46d"/>
+  </g>
+  <text x="480" y="106" class="m">@Environment(Library.self)</text>
+  <text x="480" y="124" class="s">ListView reads the shared Library</text>
+
+  <text x="480" y="166" class="m">$library.filter</text>
+  <text x="480" y="184" class="s">@Bindable var library = library</text>
+
+  <text x="480" y="222" class="m">@State private var newTitle</text>
+  <text x="480" y="240" class="s">draft text that only this view owns</text>
+
+  <text x="480" y="292" class="m">BookRow(book:)</text>
+  <text x="480" y="310" class="s">plain let · updates when isRead changes</text>
+
+  <text x="480" y="340" class="m">ForEach(library.visibleBooks)</text>
+  <text x="480" y="358" class="s">computed from books + filter</text>
+
+  <rect x="470" y="420" width="450" height="160" rx="4" fill="rgba(244,93,80,.06)" stroke="#f45d50" stroke-width="1.2"/>
+  <text x="490" y="452" class="hd">TAP A ROW</text>
+  <text x="490" y="482" class="m">EditBookView(book: book)</text>
+  <text x="490" y="504" class="s">@Bindable var book</text>
+  <text x="490" y="526" class="s">TextField("Title", text: $book.title)</text>
+  <text x="490" y="548" class="s">Toggle("Finished", isOn: $book.isRead)</text>
+  <text x="490" y="568" class="s">→ the list row updates as you type</text>
+</svg>

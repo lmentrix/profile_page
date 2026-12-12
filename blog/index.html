@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Field notes — SwiftUI, iOS, Web &amp; AI Automation | Yifei Zhou</title>
+<meta name="description" content="Practical, code-first notes on SwiftUI, iOS, web development, Python and AI automation by Yifei Zhou. A new post most days.">
+<meta name="author" content="Yifei Zhou">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://yifeizhou.com/blog/">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Yifei Zhou — Blog" href="https://yifeizhou.com/blog/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yifei Zhou">
+<meta property="og:title" content="Field notes — SwiftUI, iOS, Web &amp; AI Automation | Yifei Zhou">
+<meta property="og:description" content="Practical, code-first notes on SwiftUI, iOS, web development, Python and AI automation by Yifei Zhou. A new post most days.">
+<meta property="og:url" content="https://yifeizhou.com/blog/">
+<meta property="og:image" content="https://yifeizhou.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Field notes — SwiftUI, iOS, Web &amp; AI Automation | Yifei Zhou">
+<meta name="twitter:description" content="Practical, code-first notes on SwiftUI, iOS, web development, Python and AI automation by Yifei Zhou. A new post most days.">
+<meta name="twitter:image" content="https://yifeizhou.com/og-image.png">
+<link rel="preload" href="/fonts/syncopate-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Blog",
+   "@id": "https://yifeizhou.com/blog/#blog",
+   "url": "https://yifeizhou.com/blog/",
+   "name": "Yifei Zhou — Field notes",
+   "description": "Practical notes on SwiftUI, iOS, web development, Python and AI automation by Yifei Zhou.",
+   "author": {
+    "@id": "https://yifeizhou.com/#person"
+   },
+   "publisher": {
+    "@id": "https://yifeizhou.com/#person"
+   },
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://yifeizhou.com/#website"
+   },
+   "blogPost": [
+    {
+     "@type": "TechArticle",
+     "@id": "https://yifeizhou.com/blog/swiftui-state-management-observable/#article",
+     "headline": "SwiftUI State Management: @State vs @Binding vs @Observable vs @Environment",
+     "url": "https://yifeizhou.com/blog/swiftui-state-management-observable/",
+     "datePublished": "2026-12-11",
+     "dateModified": "2026-12-11",
+     "author": {
+      "@id": "https://yifeizhou.com/#person"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Yifei Zhou",
+     "item": "https://yifeizhou.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Field notes",
+     "item": "https://yifeizhou.com/blog/"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://yifeizhou.com/#person",
+   "name": "Yifei Zhou",
+   "url": "https://yifeizhou.com/",
+   "sameAs": [
+    "https://github.com/lmentrix",
+    "https://www.linkedin.com/in/yifei-zhou-b4b707184/"
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Site" data-nosnippet>
+  <a href="/">← Yifei Zhou · Case file YZ-01</a>
+  <span><a href="/blog/">Field notes</a> · <a href="/resume/">Resume</a></span>
+</nav>
+<main id="main" class="index">
+<header class="post-head">
+  <p class="eyebrow">Case file YZ-01 · Appendix</p>
+  <h1>Field notes</h1>
+  <p class="meta">Practical, code-first notes on SwiftUI, iOS, web development, Python and AI automation, written by Yifei Zhou. Every post opens with the short answer, then the working code.</p>
+</header>
+<ol class="posts" reversed>
+  <li>
+    <a href="/blog/swiftui-state-management-observable/">
+      <span class="when"><time datetime="2026-12-11">December 11, 2026</time> · 6 min</span>
+      <strong>SwiftUI State Management: @State vs @Binding vs @Observable vs @Environment</strong>
+      <small>When to use @State, @Binding, @Observable, @Bindable and @Environment in SwiftUI (iOS 17+): a decision chart, a full example app and a migration table.</small>
+      <span class="tags">SwiftUI · iOS · Swift · Observation</span>
+    </a>
+  </li>
+</ol>
+</main>
+<footer data-nosnippet>
+  <span>© Yifei Zhou · Burnaby, BC</span>
+  <span><a href="/blog/feed.xml">RSS</a> · <a href="https://github.com/lmentrix" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/yifei-zhou-b4b707184/" rel="me">LinkedIn</a></span>
+</footer>
+<script>
+document.querySelectorAll("button.copy").forEach(b => b.addEventListener("click", () => {
+  const code = b.closest("figure").querySelector("code").innerText;
+  navigator.clipboard.writeText(code).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1400); });
+}));
+</script>
+</body>
+</html>

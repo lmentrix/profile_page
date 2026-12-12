@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SwiftUI State Management: @State vs @Binding vs @Observable vs @Environment | Yifei Zhou</title>
+<meta name="description" content="When to use @State, @Binding, @Observable, @Bindable and @Environment in SwiftUI (iOS 17+): a decision chart, a full example app and a migration table.">
+<meta name="author" content="Yifei Zhou">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://yifeizhou.com/blog/swiftui-state-management-observable/">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Yifei Zhou — Blog" href="https://yifeizhou.com/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yifei Zhou">
+<meta property="og:title" content="SwiftUI State Management: @State vs @Binding vs @Observable vs @Environment | Yifei Zhou">
+<meta property="og:description" content="When to use @State, @Binding, @Observable, @Bindable and @Environment in SwiftUI (iOS 17+): a decision chart, a full example app and a migration table.">
+<meta property="og:url" content="https://yifeizhou.com/blog/swiftui-state-management-observable/">
+<meta property="og:image" content="https://yifeizhou.com/blog/swiftui-state-management-observable/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SwiftUI State Management: @State vs @Binding vs @Observable vs @Environment | Yifei Zhou">
+<meta name="twitter:description" content="When to use @State, @Binding, @Observable, @Bindable and @Environment in SwiftUI (iOS 17+): a decision chart, a full example app and a migration table.">
+<meta name="twitter:image" content="https://yifeizhou.com/blog/swiftui-state-management-observable/og.png">
+<meta property="article:published_time" content="2026-12-11">
+<meta property="article:modified_time" content="2026-12-11">
+<meta property="article:author" content="https://yifeizhou.com/">
+<meta property="article:tag" content="SwiftUI">
+<meta property="article:tag" content="iOS">
+<meta property="article:tag" content="Swift">
+<meta property="article:tag" content="Observation">
+<link rel="preload" href="/fonts/syncopate-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://yifeizhou.com/blog/swiftui-state-management-observable/#article",
+   "headline": "SwiftUI State Management: @State vs @Binding vs @Observable vs @Environment",
+   "description": "When to use @State, @Binding, @Observable, @Bindable and @Environment in SwiftUI (iOS 17+): a decision chart, a full example app and a migration table.",
+   "abstract": "Ask who owns the data. A view's own simple value is @State; a child that edits a parent's value takes a @Binding; shared model data is an @Observable class, owned once with @State, passed down as a plain property, edited through @Bindable, and shared app-wide with .environment(_:) and @Environment(Type.self).",
+   "url": "https://yifeizhou.com/blog/swiftui-state-management-observable/",
+   "mainEntityOfPage": "https://yifeizhou.com/blog/swiftui-state-management-observable/",
+   "image": "https://yifeizhou.com/blog/swiftui-state-management-observable/og.png",
+   "datePublished": "2026-12-11",
+   "dateModified": "2026-12-11",
+   "author": {
+    "@id": "https://yifeizhou.com/#person"
+   },
+   "publisher": {
+    "@id": "https://yifeizhou.com/#person"
+   },
+   "keywords": "SwiftUI, iOS, Swift, Observation",
+   "wordCount": 1244,
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://yifeizhou.com/blog/#blog"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Yifei Zhou",
+     "item": "https://yifeizhou.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Field notes",
+     "item": "https://yifeizhou.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "SwiftUI State Management: @State vs @Binding vs @Observable vs @Environment",
+     "item": "https://yifeizhou.com/blog/swiftui-state-management-observable/"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://yifeizhou.com/#person",
+   "name": "Yifei Zhou",
+   "url": "https://yifeizhou.com/",
+   "sameAs": [
+    "https://github.com/lmentrix",
+    "https://www.linkedin.com/in/yifei-zhou-b4b707184/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://yifeizhou.com/blog/swiftui-state-management-observable/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the difference between @State and @Binding in SwiftUI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "@State creates and owns a value inside a view, while @Binding borrows a value owned by another view so the child can read and write the same storage. The parent passes the binding with a dollar sign, for example $isOn."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I still need @StateObject and @ObservedObject?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not for new code targeting iOS 17 or later. Mark the class @Observable, keep it in @State where it is created, and pass it to other views as a plain property; use @Bindable when you need bindings into it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "When should I use @Environment instead of passing a model down?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Use @Environment when many views at different depths need the same model, such as a store, a session or settings. Inject it once with .environment(model) and read it with @Environment(Model.self); pass it directly when only one or two levels need it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why is my @Observable view not updating?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually the view never reads the property in body, the object was recreated because it was not held in @State by its owner, or the property is marked @ObservationIgnored. SwiftUI only re-renders views that read a changed property during body."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Site" data-nosnippet>
+  <a href="/">← Yifei Zhou · Case file YZ-01</a>
+  <span><a href="/blog/">Field notes</a> · <a href="/resume/">Resume</a></span>
+</nav>
+<main id="main">
+<article class="post">
+  <header class="post-head">
+    <p class="eyebrow"><a href="/blog/">Field notes</a> · SwiftUI · iOS · Swift · Observation</p>
+    <h1>SwiftUI State Management: @State vs @Binding vs @Observable vs @Environment</h1>
+    <p class="meta">By <a href="/" rel="author">Yifei Zhou</a> · <time datetime="2026-12-11">December 11, 2026</time> · 6 min read</p>
+    <aside class="tldr" aria-label="Short answer"><strong>TL;DR</strong> Ask who owns the data. A view's own simple value is @State; a child that edits a parent's value takes a @Binding; shared model data is an @Observable class, owned once with @State, passed down as a plain property, edited through @Bindable, and shared app-wide with .environment(_:) and @Environment(Type.self).</aside>
+  </header>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#the-five-tools-at-a-glance">The five tools at a glance</a></li><li><a href="#state-data-that-belongs-to-this-view">@State: data that belongs to this view</a></li><li><a href="#binding-edit-a-value-someone-else-owns">@Binding: edit a value someone else owns</a></li><li><a href="#observable-shared-model-data">@Observable: shared model data</a></li><li><a href="#bindable-bindings-into-an-observable-object">@Bindable: bindings into an observable object</a></li><li><a href="#environment-share-without-threading-through-every-init">@Environment: share without threading through every init</a></li><li><a href="#migrating-from-observableobject">Migrating from ObservableObject</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+  <div class="prose">
+<p>Most SwiftUI state bugs come from one question asked too late: <strong>who owns this piece of data?</strong> Once you know the owner, the property wrapper almost picks itself. This guide covers the modern Observation tools (iOS 17, macOS 14 and later) and ends with a migration table for code still using <code>ObservableObject</code>.</p>
+<figure class="fig"><img src="state-decision.svg" alt="A decision chart: is the data a simple value owned by this view (State), owned by a parent and edited here (Binding), a shared model (an Observable class held in State), needed for editing (Bindable) or needed deep in the tree (Environment)" width="960" height="640" loading="lazy" decoding="async"><figcaption>Figure 1. Pick the property wrapper by asking who owns the data.</figcaption></figure>
+<h2 id="the-five-tools-at-a-glance"><a class="anchor" href="#the-five-tools-at-a-glance" aria-hidden="true" tabindex="-1">#</a>The five tools at a glance</h2>
+<div class="table"><table><thead><tr><th scope="col">You have…</th><th scope="col">Use</th><th scope="col">Owns the data?</th></tr></thead><tbody><tr><td>A simple value only this view cares about</td><td><code>@State</code></td><td>Yes</td></tr>
+<tr><td>A value owned by a parent that this view edits</td><td><code>@Binding</code></td><td>No</td></tr>
+<tr><td>A model class shared by several views</td><td><code>@Observable</code> class, kept in <code>@State</code> by its owner</td><td>Owner: yes</td></tr>
+<tr><td>An <code>@Observable</code> object you need <code>$</code> bindings into</td><td><code>@Bindable</code></td><td>No</td></tr>
+<tr><td>A model many distant views need</td><td><code>.environment(_:)</code> + <code>@Environment(Type.self)</code></td><td>No</td></tr></tbody></table></div>
+<h2 id="state-data-that-belongs-to-this-view"><a class="anchor" href="#state-data-that-belongs-to-this-view" aria-hidden="true" tabindex="-1">#</a>@State: data that belongs to this view</h2>
+<p><code>@State</code> gives a view storage that survives re-renders. SwiftUI keeps the value outside the struct, so it is not reset each time <code>body</code> runs. Mark it <code>private</code>: if anything outside can set it, it is not really this view&#39;s state.</p>
+<figure class="code"><figcaption><span>CounterView.swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-swift"><span class="hljs-keyword">import</span> SwiftUI
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">CounterView</span>: <span class="hljs-title class_ inherited__">View</span> {
+    <span class="hljs-meta">@State</span> <span class="hljs-keyword">private</span> <span class="hljs-keyword">var</span> count <span class="hljs-operator">=</span> <span class="hljs-number">0</span>
+
+    <span class="hljs-keyword">var</span> body: <span class="hljs-keyword">some</span> <span class="hljs-type">View</span> {
+        <span class="hljs-type">Button</span>(<span class="hljs-string">&quot;Tapped <span class="hljs-subst">\(count)</span> times&quot;</span>) {
+            count <span class="hljs-operator">+=</span> <span class="hljs-number">1</span>
+        }
+        .buttonStyle(.borderedProminent)
+    }
+}</code></pre></figure>
+<p>Use it for toggles, text-field drafts, selected tabs, sheet flags: small value types that live and die with the view.</p>
+<h2 id="binding-edit-a-value-someone-else-owns"><a class="anchor" href="#binding-edit-a-value-someone-else-owns" aria-hidden="true" tabindex="-1">#</a>@Binding: edit a value someone else owns</h2>
+<p>A child view that needs to <strong>change</strong> its parent&#39;s state receives a <code>@Binding</code>. The parent passes <code>$value</code>, and both read and write the same storage. No copy, no callback.</p>
+<figure class="code"><figcaption><span>SettingsView.swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-swift"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">SettingsView</span>: <span class="hljs-title class_ inherited__">View</span> {
+    <span class="hljs-meta">@State</span> <span class="hljs-keyword">private</span> <span class="hljs-keyword">var</span> notificationsOn <span class="hljs-operator">=</span> <span class="hljs-literal">true</span>
+
+    <span class="hljs-keyword">var</span> body: <span class="hljs-keyword">some</span> <span class="hljs-type">View</span> {
+        <span class="hljs-type">Form</span> {
+            <span class="hljs-type">SettingRow</span>(title: <span class="hljs-string">&quot;Notifications&quot;</span>, isOn: <span class="hljs-variable">$notificationsOn</span>)
+            <span class="hljs-type">Text</span>(notificationsOn <span class="hljs-operator">?</span> <span class="hljs-string">&quot;You&#x27;ll get reminders&quot;</span> : <span class="hljs-string">&quot;Reminders are off&quot;</span>)
+        }
+    }
+}
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">SettingRow</span>: <span class="hljs-title class_ inherited__">View</span> {
+    <span class="hljs-keyword">let</span> title: <span class="hljs-type">String</span>
+    <span class="hljs-meta">@Binding</span> <span class="hljs-keyword">var</span> isOn: <span class="hljs-type">Bool</span>          <span class="hljs-comment">// not private: the parent supplies it</span>
+
+    <span class="hljs-keyword">var</span> body: <span class="hljs-keyword">some</span> <span class="hljs-type">View</span> {
+        <span class="hljs-type">Toggle</span>(title, isOn: <span class="hljs-variable">$isOn</span>)
+    }
+}</code></pre></figure>
+<p>If the child only <strong>reads</strong> the value, pass a plain <code>let</code> instead. A binding signals &quot;I will write to this&quot;.</p>
+<h2 id="observable-shared-model-data"><a class="anchor" href="#observable-shared-model-data" aria-hidden="true" tabindex="-1">#</a>@Observable: shared model data</h2>
+<p>When several views share data with real behaviour (a list of books, a user session, a cart) use a class marked with the <code>@Observable</code> macro. Every stored property is tracked automatically; there is no <code>@Published</code>.</p>
+<figure class="code"><figcaption><span>Library.swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-swift"><span class="hljs-keyword">import</span> Observation
+
+<span class="hljs-meta">@Observable</span>
+<span class="hljs-keyword">final</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Library</span> {
+    <span class="hljs-keyword">var</span> books: [<span class="hljs-type">Book</span>] <span class="hljs-operator">=</span> []
+    <span class="hljs-keyword">var</span> filter <span class="hljs-operator">=</span> <span class="hljs-string">&quot;&quot;</span>
+
+    <span class="hljs-keyword">var</span> visibleBooks: [<span class="hljs-type">Book</span>] {
+        filter.isEmpty <span class="hljs-operator">?</span> books : books.filter { <span class="hljs-variable">$0</span>.title.localizedCaseInsensitiveContains(filter) }
+    }
+
+    <span class="hljs-keyword">func</span> <span class="hljs-title function_">add</span>(<span class="hljs-keyword">_</span> <span class="hljs-params">title</span>: <span class="hljs-type">String</span>) {
+        books.append(<span class="hljs-type">Book</span>(title: title))
+    }
+}
+
+<span class="hljs-meta">@Observable</span>
+<span class="hljs-keyword">final</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Book</span>: <span class="hljs-title class_ inherited__">Identifiable</span> {
+    <span class="hljs-keyword">let</span> id <span class="hljs-operator">=</span> <span class="hljs-type">UUID</span>()
+    <span class="hljs-keyword">var</span> title: <span class="hljs-type">String</span>
+    <span class="hljs-keyword">var</span> isRead <span class="hljs-operator">=</span> <span class="hljs-literal">false</span>
+
+    <span class="hljs-keyword">init</span>(<span class="hljs-params">title</span>: <span class="hljs-type">String</span>) { <span class="hljs-keyword">self</span>.title <span class="hljs-operator">=</span> title }
+}</code></pre></figure>
+<p>Two rules make it work:</p>
+<ol>
+<li><strong>Exactly one view owns the object, with <code>@State</code>.</strong> That keeps the same instance alive for the view&#39;s lifetime.</li>
+<li><strong>Every other view receives it as a plain property.</strong> No wrapper needed: SwiftUI notices which properties a view&#39;s <code>body</code> reads and re-renders only those views when those properties change.</li>
+</ol>
+<p>That second point is the big upgrade over <code>ObservableObject</code>. A row that reads only <code>book.title</code> is not re-rendered when <code>book.isRead</code> changes elsewhere.</p>
+<figure class="fig"><img src="state-flow.svg" alt="Ownership diagram: the app owns the Library with @State and injects it into the environment; ListView reads it with @Environment; BookRow receives a Book as a plain property; EditView uses @Bindable to get bindings" width="960" height="560" loading="lazy" decoding="async"><figcaption>Figure 2. One owner, many readers. Arrows show how the same Library instance reaches each view.</figcaption></figure>
+<h2 id="bindable-bindings-into-an-observable-object"><a class="anchor" href="#bindable-bindings-into-an-observable-object" aria-hidden="true" tabindex="-1">#</a>@Bindable: bindings into an observable object</h2>
+<p>Controls like <code>TextField</code> and <code>Toggle</code> need a <code>Binding</code>. To get <code>$book.title</code> from an <code>@Observable</code> object you didn&#39;t create, mark it <code>@Bindable</code>.</p>
+<figure class="code"><figcaption><span>EditBookView.swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-swift"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">EditBookView</span>: <span class="hljs-title class_ inherited__">View</span> {
+    <span class="hljs-meta">@Bindable</span> <span class="hljs-keyword">var</span> book: <span class="hljs-type">Book</span>
+
+    <span class="hljs-keyword">var</span> body: <span class="hljs-keyword">some</span> <span class="hljs-type">View</span> {
+        <span class="hljs-type">Form</span> {
+            <span class="hljs-type">TextField</span>(<span class="hljs-string">&quot;Title&quot;</span>, text: <span class="hljs-variable">$book</span>.title)
+            <span class="hljs-type">Toggle</span>(<span class="hljs-string">&quot;Finished&quot;</span>, isOn: <span class="hljs-variable">$book</span>.isRead)
+        }
+        .navigationTitle(<span class="hljs-string">&quot;Edit&quot;</span>)
+    }
+}</code></pre></figure>
+<p>You can also create one inline when the object arrives some other way, for example from the environment:</p>
+<figure class="code"><figcaption><span>swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-swift"><span class="hljs-keyword">var</span> body: <span class="hljs-keyword">some</span> <span class="hljs-type">View</span> {
+    <span class="hljs-meta">@Bindable</span> <span class="hljs-keyword">var</span> library <span class="hljs-operator">=</span> library
+    <span class="hljs-type">TextField</span>(<span class="hljs-string">&quot;Search&quot;</span>, text: <span class="hljs-variable">$library</span>.filter)
+}</code></pre></figure>
+<h2 id="environment-share-without-threading-through-every-init"><a class="anchor" href="#environment-share-without-threading-through-every-init" aria-hidden="true" tabindex="-1">#</a>@Environment: share without threading through every init</h2>
+<p>Passing a model through five initializers just so the sixth view can read it is noise. Put it in the environment once, near the top, and read it by type wherever it&#39;s needed.</p>
+<figure class="code"><figcaption><span>ReadingListApp.swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-swift"><span class="hljs-keyword">@main</span>
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">ReadingListApp</span>: <span class="hljs-title class_ inherited__">App</span> {
+    <span class="hljs-meta">@State</span> <span class="hljs-keyword">private</span> <span class="hljs-keyword">var</span> library <span class="hljs-operator">=</span> <span class="hljs-type">Library</span>()   <span class="hljs-comment">// the single owner</span>
+
+    <span class="hljs-keyword">var</span> body: <span class="hljs-keyword">some</span> <span class="hljs-type">Scene</span> {
+        <span class="hljs-type">WindowGroup</span> {
+            <span class="hljs-type">NavigationStack</span> {
+                <span class="hljs-type">ListView</span>()
+            }
+            .environment(library)
+        }
+    }
+}</code></pre></figure>
+<figure class="code"><figcaption><span>ListView.swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-swift"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">ListView</span>: <span class="hljs-title class_ inherited__">View</span> {
+    <span class="hljs-meta">@Environment</span>(<span class="hljs-type">Library</span>.<span class="hljs-keyword">self</span>) <span class="hljs-keyword">private</span> <span class="hljs-keyword">var</span> library
+    <span class="hljs-meta">@State</span> <span class="hljs-keyword">private</span> <span class="hljs-keyword">var</span> newTitle <span class="hljs-operator">=</span> <span class="hljs-string">&quot;&quot;</span>
+
+    <span class="hljs-keyword">var</span> body: <span class="hljs-keyword">some</span> <span class="hljs-type">View</span> {
+        <span class="hljs-meta">@Bindable</span> <span class="hljs-keyword">var</span> library <span class="hljs-operator">=</span> library
+
+        <span class="hljs-type">List</span> {
+            <span class="hljs-type">Section</span> {
+                <span class="hljs-type">HStack</span> {
+                    <span class="hljs-type">TextField</span>(<span class="hljs-string">&quot;Add a book&quot;</span>, text: <span class="hljs-variable">$newTitle</span>)
+                    <span class="hljs-type">Button</span>(<span class="hljs-string">&quot;Add&quot;</span>) {
+                        library.add(newTitle)
+                        newTitle <span class="hljs-operator">=</span> <span class="hljs-string">&quot;&quot;</span>
+                    }
+                    .disabled(newTitle.isEmpty)
+                }
+            }
+            <span class="hljs-type">ForEach</span>(library.visibleBooks) { book <span class="hljs-keyword">in</span>
+                <span class="hljs-type">NavigationLink</span> {
+                    <span class="hljs-type">EditBookView</span>(book: book)
+                } label: {
+                    <span class="hljs-type">BookRow</span>(book: book)
+                }
+            }
+        }
+        .searchable(text: <span class="hljs-variable">$library</span>.filter)
+        .navigationTitle(<span class="hljs-string">&quot;Reading list&quot;</span>)
+    }
+}
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">BookRow</span>: <span class="hljs-title class_ inherited__">View</span> {
+    <span class="hljs-keyword">let</span> book: <span class="hljs-type">Book</span>   <span class="hljs-comment">// plain property: still updates when book.title or book.isRead changes</span>
+
+    <span class="hljs-keyword">var</span> body: <span class="hljs-keyword">some</span> <span class="hljs-type">View</span> {
+        <span class="hljs-type">Label</span>(book.title, systemImage: book.isRead <span class="hljs-operator">?</span> <span class="hljs-string">&quot;checkmark.circle.fill&quot;</span> : <span class="hljs-string">&quot;book&quot;</span>)
+    }
+}</code></pre></figure>
+<p><code>@Environment(Library.self)</code> crashes at runtime if no ancestor injected a <code>Library</code>. Declare it as <code>Library?</code> when the object is genuinely optional, and remember to add <code>.environment(...)</code> in your <code>#Preview</code> too.</p>
+<figure class="fig"><img src="reading-list.svg" alt="Phone screenshot mockup of the Reading list app: a search field, an add-book row, and three books, one marked as finished" width="960" height="660" loading="lazy" decoding="async"><figcaption>Figure 3. The finished example: every wrapper above working together in one small app.</figcaption></figure>
+<h2 id="migrating-from-observableobject"><a class="anchor" href="#migrating-from-observableobject" aria-hidden="true" tabindex="-1">#</a>Migrating from ObservableObject</h2>
+<p>Code written before iOS 17 uses the Combine-based <code>ObservableObject</code>. The mapping is mechanical:</p>
+<div class="table"><table><thead><tr><th scope="col">Before (ObservableObject)</th><th scope="col">After (Observation)</th></tr></thead><tbody><tr><td><code>class Model: ObservableObject</code></td><td><code>@Observable class Model</code></td></tr>
+<tr><td><code>@Published var items</code></td><td><code>var items</code></td></tr>
+<tr><td><code>@StateObject var model = Model()</code></td><td><code>@State var model = Model()</code></td></tr>
+<tr><td><code>@ObservedObject var model</code></td><td><code>var model</code> (or <code>@Bindable var model</code> if you need <code>$</code>)</td></tr>
+<tr><td><code>@EnvironmentObject var model: Model</code></td><td><code>@Environment(Model.self) var model</code></td></tr>
+<tr><td><code>.environmentObject(model)</code></td><td><code>.environment(model)</code></td></tr></tbody></table></div>
+<p>Migrate one model at a time; the two systems work side by side. Your deployment target must be iOS 17 / macOS 14 or later.</p>
+<h2 id="common-mistakes"><a class="anchor" href="#common-mistakes" aria-hidden="true" tabindex="-1">#</a>Common mistakes</h2>
+<ul>
+<li><strong>Expecting <code>@State</code> to follow a new initial value.</strong> <code>@State private var name: String</code> set from <code>init</code> takes the first value only; later values from the parent are ignored. If the parent owns it, use <code>@Binding</code> or a plain <code>let</code>.</li>
+<li><strong>Creating a model in a view without <code>@State</code>.</strong> <code>let model = Library()</code> makes a fresh instance whenever the parent re-creates the view, wiping its data.</li>
+<li><strong>Heavy work in a <code>@State</code> initializer.</strong> The expression in <code>@State private var model = Model()</code> runs each time the view struct is created, even though SwiftUI keeps only the first instance. Keep <code>init</code> cheap and load data in <code>.task { }</code>.</li>
+<li><strong>Tracking things that never change the UI.</strong> Mark caches and loggers with <code>@ObservationIgnored</code> so they don&#39;t trigger updates.</li>
+<li><strong>Using a struct with <code>@Observable</code>.</strong> The macro only works on classes. For value types, <code>@State</code> and <code>@Binding</code> are already the right tools.</li>
+</ul>
+<h2 id="faq"><a class="anchor" href="#faq" aria-hidden="true" tabindex="-1">#</a>FAQ</h2>
+<h3 id="what-is-the-difference-between-state-and-binding-in-swiftui"><a class="anchor" href="#what-is-the-difference-between-state-and-binding-in-swiftui" aria-hidden="true" tabindex="-1">#</a>What is the difference between @State and @Binding in SwiftUI?</h3>
+<p>@State creates and owns a value inside a view, while @Binding borrows a value owned by another view so the child can read and write the same storage. The parent passes the binding with a dollar sign, for example $isOn.</p>
+<h3 id="do-i-still-need-stateobject-and-observedobject"><a class="anchor" href="#do-i-still-need-stateobject-and-observedobject" aria-hidden="true" tabindex="-1">#</a>Do I still need @StateObject and @ObservedObject?</h3>
+<p>Not for new code targeting iOS 17 or later. Mark the class @Observable, keep it in @State where it is created, and pass it to other views as a plain property; use @Bindable when you need bindings into it.</p>
+<h3 id="when-should-i-use-environment-instead-of-passing-a-model-down"><a class="anchor" href="#when-should-i-use-environment-instead-of-passing-a-model-down" aria-hidden="true" tabindex="-1">#</a>When should I use @Environment instead of passing a model down?</h3>
+<p>Use @Environment when many views at different depths need the same model, such as a store, a session or settings. Inject it once with .environment(model) and read it with @Environment(Model.self); pass it directly when only one or two levels need it.</p>
+<h3 id="why-is-my-observable-view-not-updating"><a class="anchor" href="#why-is-my-observable-view-not-updating" aria-hidden="true" tabindex="-1">#</a>Why is my @Observable view not updating?</h3>
+<p>Usually the view never reads the property in body, the object was recreated because it was not held in @State by its owner, or the property is marked @ObservationIgnored. SwiftUI only re-renders views that read a changed property during body.</p>
+
+  </div>
+  <section class="author" aria-label="About the author">
+    <p><strong>Yifei Zhou</strong> is a Simon Fraser University economics graduate in Burnaby, BC, who builds iOS and web apps and AI automation. More on the <a href="/">case file</a> or <a href="https://github.com/lmentrix" rel="me">GitHub</a>.</p>
+  </section>
+  <nav class="pager" aria-label="More posts">
+    <span></span>
+    <span></span>
+  </nav>
+</article>
+</main>
+<footer data-nosnippet>
+  <span>© Yifei Zhou · Burnaby, BC</span>
+  <span><a href="/blog/feed.xml">RSS</a> · <a href="https://github.com/lmentrix" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/yifei-zhou-b4b707184/" rel="me">LinkedIn</a></span>
+</footer>
+<script>
+document.querySelectorAll("button.copy").forEach(b => b.addEventListener("click", () => {
+  const code = b.closest("figure").querySelector("code").innerText;
+  navigator.clipboard.writeText(code).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1400); });
+}));
+</script>
+</body>
+</html>

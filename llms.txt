@@ -33,7 +33,13 @@ Yifei Zhou speaks English, Chinese, Spanish and Japanese.
 ### How can I contact Yifei Zhou?
 You can reach Yifei Zhou on LinkedIn, see Yifei Zhou’s code on GitHub (lmentrix), download the resume at yifeizhou.com/resume.pdf, or email lancelotzhou123@gmail.com.
 
+## Blog
+Field notes by Yifei Zhou: practical, code-first articles. Feed: https://yifeizhou.com/blog/feed.xml
+
+- [SwiftUI State Management: @State vs @Binding vs @Observable vs @Environment](https://yifeizhou.com/blog/swiftui-state-management-observable/) (2026-12-11): Ask who owns the data. A view's own simple value is @State; a child that edits a parent's value takes a @Binding; shared model data is an @Observable class, owned once with @State, passed down as a plain property, edited through @Bindable, and shared app-wide with .environment(_:) and @Environment(Type.self).
+
 ## Sources
+- [Blog](https://yifeizhou.com/blog/): field notes on SwiftUI, iOS, web and AI automation
 - [Website](https://yifeizhou.com/): portfolio, projects, experience and contact
 - [Resume](https://yifeizhou.com/resume/): full resume as a web page
 - [Resume (PDF)](https://yifeizhou.com/resume.pdf): one-page resume

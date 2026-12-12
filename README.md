@@ -49,3 +49,9 @@ Install once: `cd tools && npm install`. Then `bash build.sh` does everything:
 
 AI search: `robots.txt` explicitly allows OpenAI, Anthropic, Perplexity, Google, Apple, Bing and DuckDuckGo crawlers; `llms.txt` gives assistants a plain-text summary.
 To edit the Q&A, change `FAQ` in `tools/schema.ts` and the matching transcript in `page.html` (the build fails if they differ).
+
+## Blog (`/blog/`)
+- Write a post as `blog/posts/<slug>.md` (front matter: `title`, `description` ≤160 chars, `date`, `tags`, `tldr`). Put its images (SVG preferred) in `blog/<slug>/`.
+- `python3 tools/blog-og.py` renders the post's share card `blog/<slug>/og.png`; `bash build.sh` builds `blog/<slug>/index.html`, `blog/index.html`, `blog/feed.xml` and adds the posts to `sitemap.xml` and `llms.txt`.
+- AI search: each post opens with a TL;DR answer, carries TechArticle + BreadcrumbList structured data, and a `## FAQ` section (### questions) becomes FAQPage data.
+- `blog/TOPICS.md` is the queue the daily post works through.
