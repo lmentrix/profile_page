@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="t">
+  <title id="t">Lifecycle of a SwiftUI .task(id:) from appear to cancel</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#9fdcff"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#f45d50"/></marker>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#f2c46d"/></marker>
+    <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#9fdcff" stroke-opacity=".05"/></pattern>
+  </defs>
+  <style>
+    .hd{font:700 13px 'JetBrains Mono',Menlo,Consolas,monospace;letter-spacing:.22em;fill:#f45d50}
+    .s{font:400 12.5px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#8a97a3}
+    .t{font:500 15px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#e6ecf1}
+    .c{font:600 14px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#9fdcff}
+    .am{font:600 13px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#f2c46d}
+    .rd{font:600 13px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#f45d50}
+    .nav{font:700 26px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#e6ecf1}
+    .box{fill:#0d1218;stroke:#3a4a57;stroke-width:1.2}
+    .key{fill:rgba(159,220,255,.08);stroke:#9fdcff;stroke-width:1.4}
+    .ln{fill:none;stroke:#9fdcff;stroke-width:1.4}
+  </style>
+  <rect width="960" height="520" fill="#0a0e13"/>
+  <rect width="960" height="520" fill="url(#g)"/>
+  <text x="40" y="44" class="hd">.task(id: query) LIFECYCLE</text>
+  <text x="40" y="66" class="s">One task per id value. SwiftUI starts, cancels and restarts it; you never store it.</text>
+
+  <!-- time axis -->
+  <path class="ln" d="M40 460 H920" marker-end="url(#a)"/>
+  <text x="870" y="485" class="s">time</text>
+
+  <!-- events on axis -->
+  <g class="c">
+    <text x="40" y="110">appear</text>
+    <text x="330" y="110">id "ur" → "urs"</text>
+    <text x="720" y="110">disappear</text>
+  </g>
+  <path d="M60 120 V450" stroke="#9fdcff" stroke-dasharray="4 5"/>
+  <path d="M370 120 V450" stroke="#9fdcff" stroke-dasharray="4 5"/>
+  <path d="M760 120 V450" stroke="#f45d50" stroke-dasharray="4 5"/>
+
+  <!-- task 1 -->
+  <text x="76" y="160" class="am">task #1 · id "ur"</text>
+  <rect class="key" x="62" y="176" width="70" height="36" rx="3"/>
+  <text x="70" y="199" class="t">run</text>
+  <rect class="box" x="132" y="176" width="232" height="36" rx="3"/>
+  <text x="142" y="199" class="s">await Task.sleep (debounce)</text>
+  <text x="248" y="240" class="rd">✕ cancelled, sleep throws</text>
+  <path d="M366 194 h-2" stroke="#f45d50"/>
+
+  <!-- task 2 -->
+  <text x="386" y="290" class="am">task #2 · id "urs"</text>
+  <rect class="key" x="372" y="306" width="60" height="36" rx="3"/>
+  <text x="380" y="329" class="t">run</text>
+  <rect class="box" x="432" y="306" width="110" height="36" rx="3"/>
+  <text x="442" y="329" class="s">sleep 300ms</text>
+  <rect class="box" x="542" y="306" width="150" height="36" rx="3"/>
+  <text x="552" y="329" class="s">await search()</text>
+  <rect class="key" x="692" y="306" width="66" height="36" rx="3"/>
+  <text x="698" y="329" class="t">set</text>
+  <text x="560" y="372" class="s">phase = .loaded(quotes)</text>
+
+  <text x="776" y="300" class="rd">If still running</text>
+  <text x="776" y="320" class="rd">here: cancelled</text>
+  <text x="776" y="350" class="s">URLSession throws</text>
+  <text x="776" y="370" class="s">URLError.cancelled</text>
+
+  <!-- legend -->
+  <rect class="key" x="40" y="492" width="22" height="16" rx="2"/>
+  <text x="72" y="505" class="s">on the main actor</text>
+  <rect class="box" x="260" y="492" width="22" height="16" rx="2"/>
+  <text x="292" y="505" class="s">suspended at await (main thread free)</text>
+</svg>

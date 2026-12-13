@@ -7,6 +7,18 @@
   <description>Practical notes on SwiftUI, iOS, web development, Python and AI automation.</description>
   <language>en</language>
   <item>
+    <title>Swift Concurrency in SwiftUI: async/await, the .task Modifier and @MainActor Explained</title>
+    <link>https://yifeizhou.com/blog/swift-concurrency-swiftui-async-await-task-mainactor/</link>
+    <guid isPermaLink="true">https://yifeizhou.com/blog/swift-concurrency-swiftui-async-await-task-mainactor/</guid>
+    <pubDate>Sat, 12 Dec 2026 16:00:00 GMT</pubDate>
+    <description>Start async work from a view with .task (or .task(id:) to restart it when a value changes), keep UI state in a @MainActor @Observable model, and await network calls there. SwiftUI cancels the task when the view disappears, and CPU-heavy work goes to a @concurrent function so the main actor stays free.</description>
+    <category>SwiftUI</category>
+    <category>Swift</category>
+    <category>Concurrency</category>
+    <category>async/await</category>
+    <category>iOS</category>
+  </item>
+  <item>
     <title>SwiftUI NavigationStack Tutorial: Type-Safe Navigation with NavigationPath and Deep Links</title>
     <link>https://yifeizhou.com/blog/swiftui-navigationstack-navigationpath-deep-links/</link>
     <guid isPermaLink="true">https://yifeizhou.com/blog/swiftui-navigationstack-navigationpath-deep-links/</guid>

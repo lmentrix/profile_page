@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Swift Concurrency in SwiftUI: async/await, the .task Modifier and @MainActor Explained | Yifei Zhou</title>
+<meta name="description" content="Load data in SwiftUI the modern way: async/await, .task(id:) with automatic cancellation, a @MainActor view model, actors and @concurrent in Swift 6.2.">
+<meta name="author" content="Yifei Zhou">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://yifeizhou.com/blog/swift-concurrency-swiftui-async-await-task-mainactor/">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Yifei Zhou — Blog" href="https://yifeizhou.com/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yifei Zhou">
+<meta property="og:title" content="Swift Concurrency in SwiftUI: async/await, the .task Modifier and @MainActor Explained | Yifei Zhou">
+<meta property="og:description" content="Load data in SwiftUI the modern way: async/await, .task(id:) with automatic cancellation, a @MainActor view model, actors and @concurrent in Swift 6.2.">
+<meta property="og:url" content="https://yifeizhou.com/blog/swift-concurrency-swiftui-async-await-task-mainactor/">
+<meta property="og:image" content="https://yifeizhou.com/blog/swift-concurrency-swiftui-async-await-task-mainactor/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Swift Concurrency in SwiftUI: async/await, the .task Modifier and @MainActor Explained | Yifei Zhou">
+<meta name="twitter:description" content="Load data in SwiftUI the modern way: async/await, .task(id:) with automatic cancellation, a @MainActor view model, actors and @concurrent in Swift 6.2.">
+<meta name="twitter:image" content="https://yifeizhou.com/blog/swift-concurrency-swiftui-async-await-task-mainactor/og.png">
+<meta property="article:published_time" content="2026-12-12">
+<meta property="article:modified_time" content="2026-12-12">
+<meta property="article:author" content="https://yifeizhou.com/">
+<meta property="article:tag" content="SwiftUI">
+<meta property="article:tag" content="Swift">
+<meta property="article:tag" content="Concurrency">
+<meta property="article:tag" content="async/await">
+<meta property="article:tag" content="iOS">
+<link rel="preload" href="/fonts/syncopate-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://yifeizhou.com/blog/swift-concurrency-swiftui-async-await-task-mainactor/#article",
+   "headline": "Swift Concurrency in SwiftUI: async/await, the .task Modifier and @MainActor Explained",
+   "description": "Load data in SwiftUI the modern way: async/await, .task(id:) with automatic cancellation, a @MainActor view model, actors and @concurrent in Swift 6.2.",
+   "abstract": "Start async work from a view with .task (or .task(id:) to restart it when a value changes), keep UI state in a @MainActor @Observable model, and await network calls there. SwiftUI cancels the task when the view disappears, and CPU-heavy work goes to a @concurrent function so the main actor stays free.",
+   "url": "https://yifeizhou.com/blog/swift-concurrency-swiftui-async-await-task-mainactor/",
+   "mainEntityOfPage": "https://yifeizhou.com/blog/swift-concurrency-swiftui-async-await-task-mainactor/",
+   "image": "https://yifeizhou.com/blog/swift-concurrency-swiftui-async-await-task-mainactor/og.png",
+   "datePublished": "2026-12-12",
+   "dateModified": "2026-12-12",
+   "author": {
+    "@id": "https://yifeizhou.com/#person"
+   },
+   "publisher": {
+    "@id": "https://yifeizhou.com/#person"
+   },
+   "keywords": "SwiftUI, Swift, Concurrency, async/await, iOS",
+   "wordCount": 1873,
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://yifeizhou.com/blog/#blog"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Yifei Zhou",
+     "item": "https://yifeizhou.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Field notes",
+     "item": "https://yifeizhou.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Swift Concurrency in SwiftUI: async/await, the .task Modifier and @MainActor Explained",
+     "item": "https://yifeizhou.com/blog/swift-concurrency-swiftui-async-await-task-mainactor/"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://yifeizhou.com/#person",
+   "name": "Yifei Zhou",
+   "url": "https://yifeizhou.com/",
+   "sameAs": [
+    "https://github.com/lmentrix",
+    "https://www.linkedin.com/in/yifei-zhou-b4b707184/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://yifeizhou.com/blog/swift-concurrency-swiftui-async-await-task-mainactor/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does the SwiftUI .task modifier run on the main thread?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The closure you pass to .task inherits the isolation of the view, and SwiftUI views are main-actor-isolated, so the closure starts on the main actor. Each await suspends instead of blocking, so network calls do not freeze the UI, but long synchronous work inside the closure does. Move that work into a @concurrent function."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "When does SwiftUI cancel a .task?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "SwiftUI cancels the task if the view disappears before the closure finishes. With .task(id:), it also cancels and restarts the task whenever the id value changes. Cancellation is cooperative: Task.sleep and URLSession throw when cancelled, and your own loops should check Task.isCancelled or call try Task.checkCancellation()."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between .task and Task { } in SwiftUI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": ".task is a view modifier whose task lives exactly as long as the view and is cancelled automatically. Task { } creates an unstructured task that runs until it finishes or you cancel it yourself. Use .task for loading a screen's data and Task { } for actions triggered by the user, such as saving from a button."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I still need @MainActor on my view model in Swift 6.2?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not if the target's default actor isolation is MainActor, which is the setting for new Xcode 26 projects, because unannotated classes are already main-actor-isolated. Writing @MainActor explicitly is still fine and keeps the model correct if the code moves to a target or package that uses the nonisolated default."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Site" data-nosnippet>
+  <a href="/">← Yifei Zhou · Case file YZ-01</a>
+  <span><a href="/blog/">Field notes</a> · <a href="/resume/">Resume</a></span>
+</nav>
+<main id="main">
+<article class="post">
+  <header class="post-head">
+    <p class="eyebrow"><a href="/blog/">Field notes</a> · SwiftUI · Swift · Concurrency · async/await · iOS</p>
+    <h1>Swift Concurrency in SwiftUI: async/await, the .task Modifier and @MainActor Explained</h1>
+    <p class="meta">By <a href="/" rel="author">Yifei Zhou</a> · <time datetime="2026-12-12">December 12, 2026</time> · 9 min read</p>
+    <aside class="tldr" aria-label="Short answer"><strong>TL;DR</strong> Start async work from a view with .task (or .task(id:) to restart it when a value changes), keep UI state in a @MainActor @Observable model, and await network calls there. SwiftUI cancels the task when the view disappears, and CPU-heavy work goes to a @concurrent function so the main actor stays free.</aside>
+  </header>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#the-short-version">The short version</a></li><li><a href="#step-1-a-service-that-does-the-network-work">Step 1: a service that does the network work</a></li><li><a href="#step-2-a-mainactor-model-that-owns-the-ui-state">Step 2: a @MainActor model that owns the UI state</a></li><li><a href="#step-3-start-the-work-from-the-view-with-task-id">Step 3: start the work from the view with .task(id:)</a></li><li><a href="#step-4-share-mutable-state-with-an-actor">Step 4: share mutable state with an actor</a></li><li><a href="#step-5-turn-on-the-swift-6-2-settings-deliberately">Step 5: turn on the Swift 6.2 settings deliberately</a></li><li><a href="#task-task-detached-or-task">Task, Task.detached or .task?</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+  <div class="prose">
+<p>Most SwiftUI concurrency questions come down to three things: <strong>where async work starts</strong> (<code>.task</code>), <strong>where its results land</strong> (the main actor), and <strong>where slow work runs</strong> (anywhere but the main actor). Get those three right and you rarely need <code>DispatchQueue</code>, completion handlers or manual cancellation flags again. This guide builds a small search screen that covers all three, for <strong>iOS 17 / macOS 14 and later, built with Xcode 26 and Swift 6.2</strong>. <code>async/await</code> and <code>.task</code> themselves work back to iOS 15; <code>@Observable</code> needs iOS 17, and <code>@concurrent</code> and default actor isolation need the Swift 6.2 compiler.</p>
+<figure class="fig"><img src="task-lifecycle.svg" alt="Timeline of a view's .task: the task starts when the view appears, suspends at each await, restarts when its id changes, and is cancelled when the view disappears" width="960" height="520" loading="lazy" decoding="async"><figcaption>Figure 1. The lifetime of a .task(id:) is tied to the view and to its id.</figcaption></figure>
+<h2 id="the-short-version"><a class="anchor" href="#the-short-version" aria-hidden="true" tabindex="-1">#</a>The short version</h2>
+<div class="table"><table><thead><tr><th scope="col">Tool</th><th scope="col">Use it for</th><th scope="col">Runs on</th><th scope="col">Cancelled when</th></tr></thead><tbody><tr><td><code>.task { }</code></td><td>Loading data when a view appears</td><td>The view&#39;s actor (main)</td><td>The view disappears</td></tr>
+<tr><td><code>.task(id:) { }</code></td><td>Reloading when a value changes (search text, selection)</td><td>Main</td><td>The id changes or the view disappears</td></tr>
+<tr><td><code>.refreshable { }</code></td><td>Pull to refresh</td><td>Main</td><td>The refresh gesture ends with the view</td></tr>
+<tr><td><code>Task { }</code> in a button</td><td>One-off work from a synchronous action</td><td>Inherits the caller&#39;s actor</td><td>Only if you cancel it</td></tr>
+<tr><td><code>actor</code></td><td>Shared mutable state used from many tasks</td><td>Its own serial executor</td><td>n/a</td></tr>
+<tr><td><code>@concurrent func</code></td><td>CPU-heavy work (decoding, image processing)</td><td>The global concurrent pool</td><td>When its parent task is</td></tr></tbody></table></div>
+<p><code>View</code> is <code>@MainActor</code> (since the Xcode 16 SDK), so the closures you write in <code>.task</code>, <code>.refreshable</code> and button actions run on the main actor. That is what you want: <code>await</code> <strong>suspends</strong> without blocking the main thread, and when the awaited call returns you are back on the main actor, safe to update state.</p>
+<h2 id="step-1-a-service-that-does-the-network-work"><a class="anchor" href="#step-1-a-service-that-does-the-network-work" aria-hidden="true" tabindex="-1">#</a>Step 1: a service that does the network work</h2>
+<p>The service is a plain value type with an <code>async throws</code> method. <code>URLSession.data(from:)</code> (iOS 15+) suspends while the request is in flight and throws <code>CancellationError</code> or <code>URLError(.cancelled)</code> if the surrounding task is cancelled.</p>
+<figure class="code"><figcaption><span>QuoteService.swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-swift"><span class="hljs-keyword">import</span> Foundation
+
+<span class="hljs-keyword">nonisolated</span> <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Quote</span>: <span class="hljs-title class_ inherited__">Decodable</span>, <span class="hljs-title class_ inherited__">Identifiable</span>, <span class="hljs-title class_ inherited__">Sendable</span> {
+    <span class="hljs-keyword">let</span> id: <span class="hljs-type">Int</span>
+    <span class="hljs-keyword">let</span> text: <span class="hljs-type">String</span>
+    <span class="hljs-keyword">let</span> author: <span class="hljs-type">String</span>
+}
+
+<span class="hljs-keyword">nonisolated</span> <span class="hljs-keyword">struct</span> <span class="hljs-title class_">QuoteService</span>: <span class="hljs-title class_ inherited__">Sendable</span> {
+    <span class="hljs-keyword">var</span> baseURL <span class="hljs-operator">=</span> <span class="hljs-type">URL</span>(string: <span class="hljs-string">&quot;https://api.example.com&quot;</span>)<span class="hljs-operator">!</span>
+
+    <span class="hljs-keyword">func</span> <span class="hljs-title function_">search</span>(<span class="hljs-keyword">_</span> <span class="hljs-params">term</span>: <span class="hljs-type">String</span>) <span class="hljs-keyword">async</span> <span class="hljs-keyword">throws</span> -&gt; [<span class="hljs-type">Quote</span>] {
+        <span class="hljs-keyword">var</span> components <span class="hljs-operator">=</span> <span class="hljs-type">URLComponents</span>(
+            url: baseURL.appending(path: <span class="hljs-string">&quot;quotes&quot;</span>),
+            resolvingAgainstBaseURL: <span class="hljs-literal">false</span>
+        )<span class="hljs-operator">!</span>
+        components.queryItems <span class="hljs-operator">=</span> [<span class="hljs-type">URLQueryItem</span>(name: <span class="hljs-string">&quot;q&quot;</span>, value: term)]
+
+        <span class="hljs-keyword">let</span> (data, response) <span class="hljs-operator">=</span> <span class="hljs-keyword">try</span> <span class="hljs-keyword">await</span> <span class="hljs-type">URLSession</span>.shared.data(from: components.url<span class="hljs-operator">!</span>)
+        <span class="hljs-keyword">guard</span> <span class="hljs-keyword">let</span> http <span class="hljs-operator">=</span> response <span class="hljs-keyword">as?</span> <span class="hljs-type">HTTPURLResponse</span>,
+              (<span class="hljs-number">200</span><span class="hljs-operator">..&lt;</span><span class="hljs-number">300</span>).contains(http.statusCode) <span class="hljs-keyword">else</span> {
+            <span class="hljs-keyword">throw</span> <span class="hljs-type">URLError</span>(.badServerResponse)
+        }
+        <span class="hljs-keyword">return</span> <span class="hljs-keyword">try</span> <span class="hljs-keyword">await</span> decode(data)
+    }
+
+    <span class="hljs-comment">// Swift 6.2: always runs on the concurrent pool, never on the caller&#x27;s actor.</span>
+    <span class="hljs-meta">@concurrent</span>
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">func</span> <span class="hljs-title function_">decode</span>(<span class="hljs-keyword">_</span> <span class="hljs-params">data</span>: <span class="hljs-type">Data</span>) <span class="hljs-keyword">async</span> <span class="hljs-keyword">throws</span> -&gt; [<span class="hljs-type">Quote</span>] {
+        <span class="hljs-keyword">try</span> <span class="hljs-type">JSONDecoder</span>().decode([<span class="hljs-type">Quote</span>].<span class="hljs-keyword">self</span>, from: data)
+    }
+}</code></pre></figure>
+<p>Two details matter here. First, <code>nonisolated</code> on the types: new Xcode 26 projects set <strong>Default Actor Isolation</strong> to <code>MainActor</code>, which would make <code>Quote</code>&#39;s <code>Decodable</code> conformance main-actor-only and stop you decoding it in the background. Marking the model and service <code>nonisolated</code> opts them out, and it is harmless in projects that use the old default. Second, <code>@concurrent</code> guarantees the JSON decoding leaves the main actor. With Swift 6.2&#39;s &quot;approachable concurrency&quot; settings, a plain <code>nonisolated async</code> function runs on the <strong>caller&#39;s</strong> actor, so without <code>@concurrent</code> a large decode started from the UI would run on the main thread.</p>
+<h2 id="step-2-a-mainactor-model-that-owns-the-ui-state"><a class="anchor" href="#step-2-a-mainactor-model-that-owns-the-ui-state" aria-hidden="true" tabindex="-1">#</a>Step 2: a @MainActor model that owns the UI state</h2>
+<p>The model holds everything the screen shows. Marking it <code>@MainActor</code> means every property write happens on the main actor, so the compiler stops you from updating UI state from a background thread.</p>
+<figure class="code"><figcaption><span>QuoteSearchModel.swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-swift"><span class="hljs-keyword">import</span> Foundation
+<span class="hljs-keyword">import</span> Observation
+
+<span class="hljs-meta">@MainActor</span>
+<span class="hljs-meta">@Observable</span>
+<span class="hljs-keyword">final</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">QuoteSearchModel</span> {
+    <span class="hljs-keyword">enum</span> <span class="hljs-title class_">Phase</span> {
+        <span class="hljs-keyword">case</span> idle
+        <span class="hljs-keyword">case</span> loading
+        <span class="hljs-keyword">case</span> loaded([<span class="hljs-type">Quote</span>])
+        <span class="hljs-keyword">case</span> failed(<span class="hljs-type">String</span>)
+    }
+
+    <span class="hljs-keyword">var</span> query <span class="hljs-operator">=</span> <span class="hljs-string">&quot;&quot;</span>
+    <span class="hljs-keyword">private(set)</span> <span class="hljs-keyword">var</span> phase: <span class="hljs-type">Phase</span> <span class="hljs-operator">=</span> .idle
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">let</span> service: <span class="hljs-type">QuoteService</span>
+
+    <span class="hljs-keyword">init</span>(<span class="hljs-params">service</span>: <span class="hljs-type">QuoteService</span> <span class="hljs-operator">=</span> <span class="hljs-type">QuoteService</span>()) {
+        <span class="hljs-keyword">self</span>.service <span class="hljs-operator">=</span> service
+    }
+
+    <span class="hljs-keyword">func</span> <span class="hljs-title function_">search</span>(<span class="hljs-params">debounce</span>: <span class="hljs-type">Bool</span> <span class="hljs-operator">=</span> <span class="hljs-literal">true</span>) <span class="hljs-keyword">async</span> {
+        <span class="hljs-keyword">let</span> term <span class="hljs-operator">=</span> query.trimmingCharacters(in: .whitespacesAndNewlines)
+        <span class="hljs-keyword">guard</span> <span class="hljs-operator">!</span>term.isEmpty <span class="hljs-keyword">else</span> {
+            phase <span class="hljs-operator">=</span> .idle
+            <span class="hljs-keyword">return</span>
+        }
+
+        <span class="hljs-keyword">if</span> debounce {
+            <span class="hljs-comment">// Throws CancellationError if the user keeps typing (the task&#x27;s id changed).</span>
+            <span class="hljs-keyword">do</span> { <span class="hljs-keyword">try</span> <span class="hljs-keyword">await</span> <span class="hljs-type">Task</span>.sleep(for: .milliseconds(<span class="hljs-number">300</span>)) } <span class="hljs-keyword">catch</span> { <span class="hljs-keyword">return</span> }
+        }
+
+        phase <span class="hljs-operator">=</span> .loading
+        <span class="hljs-keyword">do</span> {
+            <span class="hljs-keyword">let</span> quotes <span class="hljs-operator">=</span> <span class="hljs-keyword">try</span> <span class="hljs-keyword">await</span> service.search(term)
+            phase <span class="hljs-operator">=</span> .loaded(quotes)
+        } <span class="hljs-keyword">catch</span> <span class="hljs-keyword">is</span> <span class="hljs-type">CancellationError</span> {
+            <span class="hljs-comment">// A newer search replaced this one; leave the state to it.</span>
+        } <span class="hljs-keyword">catch</span> <span class="hljs-keyword">let</span> error <span class="hljs-keyword">as</span> <span class="hljs-type">URLError</span> <span class="hljs-keyword">where</span> error.code <span class="hljs-operator">==</span> .cancelled {
+            <span class="hljs-comment">// URLSession reports cancellation as URLError.cancelled.</span>
+        } <span class="hljs-keyword">catch</span> {
+            phase <span class="hljs-operator">=</span> .failed(error.localizedDescription)
+        }
+    }
+}</code></pre></figure>
+<p>The debounce costs nothing extra: <code>Task.sleep(for:)</code> (iOS 16+) throws as soon as the task is cancelled, so a keystroke that restarts the task also ends the previous sleep. Treating cancellation as &quot;do nothing&quot; is important. Showing an error for a request the user abandoned is the most common bug in async SwiftUI code.</p>
+<h2 id="step-3-start-the-work-from-the-view-with-task-id"><a class="anchor" href="#step-3-start-the-work-from-the-view-with-task-id" aria-hidden="true" tabindex="-1">#</a>Step 3: start the work from the view with .task(id:)</h2>
+<p><code>.task(id:)</code> runs its closure when the view appears and again every time the <code>id</code> value changes, cancelling the previous run first. That makes search-as-you-type a one-liner.</p>
+<figure class="code"><figcaption><span>QuoteSearchView.swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-swift"><span class="hljs-keyword">import</span> SwiftUI
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">QuoteSearchView</span>: <span class="hljs-title class_ inherited__">View</span> {
+    <span class="hljs-meta">@State</span> <span class="hljs-keyword">private</span> <span class="hljs-keyword">var</span> model <span class="hljs-operator">=</span> <span class="hljs-type">QuoteSearchModel</span>()
+
+    <span class="hljs-keyword">var</span> body: <span class="hljs-keyword">some</span> <span class="hljs-type">View</span> {
+        <span class="hljs-type">NavigationStack</span> {
+            content
+                .navigationTitle(<span class="hljs-string">&quot;Quotes&quot;</span>)
+                .searchable(text: <span class="hljs-variable">$model</span>.query, prompt: <span class="hljs-string">&quot;Search quotes&quot;</span>)
+                .task(id: model.query) {
+                    <span class="hljs-keyword">await</span> model.search()
+                }
+                .refreshable {
+                    <span class="hljs-keyword">await</span> model.search(debounce: <span class="hljs-literal">false</span>)
+                }
+        }
+    }
+
+    <span class="hljs-meta">@ViewBuilder</span>
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">var</span> content: <span class="hljs-keyword">some</span> <span class="hljs-type">View</span> {
+        <span class="hljs-keyword">switch</span> model.phase {
+        <span class="hljs-keyword">case</span> .idle:
+            <span class="hljs-type">ContentUnavailableView</span>(<span class="hljs-string">&quot;Search quotes&quot;</span>, systemImage: <span class="hljs-string">&quot;text.quote&quot;</span>)
+        <span class="hljs-keyword">case</span> .loading:
+            <span class="hljs-type">ProgressView</span>(<span class="hljs-string">&quot;Searching…&quot;</span>)
+        <span class="hljs-keyword">case</span> .loaded(<span class="hljs-keyword">let</span> quotes) <span class="hljs-keyword">where</span> quotes.isEmpty:
+            <span class="hljs-type">ContentUnavailableView</span>.search(text: model.query)
+        <span class="hljs-keyword">case</span> .loaded(<span class="hljs-keyword">let</span> quotes):
+            <span class="hljs-type">List</span>(quotes) { quote <span class="hljs-keyword">in</span>
+                <span class="hljs-type">VStack</span>(alignment: .leading, spacing: <span class="hljs-number">4</span>) {
+                    <span class="hljs-type">Text</span>(quote.text)
+                    <span class="hljs-type">Text</span>(quote.author)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        <span class="hljs-keyword">case</span> .failed(<span class="hljs-keyword">let</span> message):
+            <span class="hljs-type">ContentUnavailableView</span>(
+                <span class="hljs-string">&quot;Couldn&#x27;t load quotes&quot;</span>,
+                systemImage: <span class="hljs-string">&quot;wifi.exclamationmark&quot;</span>,
+                description: <span class="hljs-type">Text</span>(message)
+            )
+        }
+    }
+}
+
+#<span class="hljs-type">Preview</span> {
+    <span class="hljs-type">QuoteSearchView</span>()
+}</code></pre></figure>
+<p>Apple&#39;s documentation describes the lifecycle precisely: if the task has not finished when the view disappears, SwiftUI cancels it; if the <code>id</code> changes, SwiftUI cancels and restarts it. In current SDKs the task is created with <code>Task.immediate</code>, so the closure starts synchronously and only leaves the current call stack at its first <code>await</code>. You never store the task or call <code>cancel()</code> yourself.</p>
+<figure class="fig"><img src="search-mockup.svg" alt="Phone mockup of the quote search screen: a search field containing &quot;ursula&quot;, a list of three quotes with authors, and a caption noting the task restarts on every keystroke" width="960" height="600" loading="lazy" decoding="async"><figcaption>Figure 2. The finished search screen. Each keystroke changes the id, cancelling the old request.</figcaption></figure>
+<h2 id="step-4-share-mutable-state-with-an-actor"><a class="anchor" href="#step-4-share-mutable-state-with-an-actor" aria-hidden="true" tabindex="-1">#</a>Step 4: share mutable state with an actor</h2>
+<p>When several tasks touch the same mutable state, such as a cache of thumbnails fetched by many list rows, put that state in an <code>actor</code>. Only one task at a time runs code inside it, so there are no data races and no locks.</p>
+<figure class="code"><figcaption><span>ThumbnailCache.swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-swift"><span class="hljs-keyword">import</span> Foundation
+
+<span class="hljs-keyword">actor</span> <span class="hljs-title class_">ThumbnailCache</span> {
+    <span class="hljs-keyword">static</span> <span class="hljs-keyword">let</span> shared <span class="hljs-operator">=</span> <span class="hljs-type">ThumbnailCache</span>()
+
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">var</span> cache: [<span class="hljs-type">URL</span>: <span class="hljs-type">Data</span>] <span class="hljs-operator">=</span> [:]
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">var</span> inFlight: [<span class="hljs-type">URL</span>: <span class="hljs-type">Task</span>&lt;<span class="hljs-type">Data</span>, <span class="hljs-type">Error</span>&gt;] <span class="hljs-operator">=</span> [:]
+
+    <span class="hljs-keyword">func</span> <span class="hljs-title function_">data</span>(<span class="hljs-params">for</span> <span class="hljs-params">url</span>: <span class="hljs-type">URL</span>) <span class="hljs-keyword">async</span> <span class="hljs-keyword">throws</span> -&gt; <span class="hljs-type">Data</span> {
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">let</span> cached <span class="hljs-operator">=</span> cache[url] { <span class="hljs-keyword">return</span> cached }
+
+        <span class="hljs-comment">// Another row already asked for this URL: wait for the same download.</span>
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">let</span> running <span class="hljs-operator">=</span> inFlight[url] { <span class="hljs-keyword">return</span> <span class="hljs-keyword">try</span> <span class="hljs-keyword">await</span> running.value }
+
+        <span class="hljs-keyword">let</span> task <span class="hljs-operator">=</span> <span class="hljs-type">Task</span> {
+            <span class="hljs-keyword">let</span> (data, <span class="hljs-keyword">_</span>) <span class="hljs-operator">=</span> <span class="hljs-keyword">try</span> <span class="hljs-keyword">await</span> <span class="hljs-type">URLSession</span>.shared.data(from: url)
+            <span class="hljs-keyword">return</span> data
+        }
+        inFlight[url] <span class="hljs-operator">=</span> task
+        <span class="hljs-keyword">defer</span> { inFlight[url] <span class="hljs-operator">=</span> <span class="hljs-literal">nil</span> }
+
+        <span class="hljs-keyword">let</span> data <span class="hljs-operator">=</span> <span class="hljs-keyword">try</span> <span class="hljs-keyword">await</span> task.value
+        cache[url] <span class="hljs-operator">=</span> data
+        <span class="hljs-keyword">return</span> data
+    }
+}</code></pre></figure>
+<p>Actors are <strong>re-entrant</strong>: while one call is suspended at <code>await task.value</code>, another call can enter. That is why the code records the in-flight task <em>before</em> awaiting. If it checked the cache, awaited the download and only then wrote to the cache, two rows asking for the same URL would both start a download. From a row you call it with <code>.task { thumbnail = try? await ThumbnailCache.shared.data(for: url) }</code>.</p>
+<figure class="fig"><img src="actor-hops.svg" alt="Diagram of three lanes: the main actor runs the view, model and .task; an actor lane serialises cache access; the concurrent pool runs the @concurrent decode; arrows show each await hopping between lanes and back" width="960" height="560" loading="lazy" decoding="async"><figcaption>Figure 3. Each await can hop to another executor; results always come back to the main actor before touching UI state.</figcaption></figure>
+<h2 id="step-5-turn-on-the-swift-6-2-settings-deliberately"><a class="anchor" href="#step-5-turn-on-the-swift-6-2-settings-deliberately" aria-hidden="true" tabindex="-1">#</a>Step 5: turn on the Swift 6.2 settings deliberately</h2>
+<p>In Xcode, new projects already use <strong>Default Actor Isolation = MainActor</strong> and <strong>Approachable Concurrency = Yes</strong> in Build Settings. For a Swift package you opt in with the matching settings (requires <code>swift-tools-version: 6.2</code>):</p>
+<figure class="code"><figcaption><span>Package.swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-swift"><span class="hljs-comment">// swift-tools-version: 6.2</span>
+<span class="hljs-keyword">import</span> PackageDescription
+
+<span class="hljs-keyword">let</span> <span class="hljs-keyword">package</span> <span class="hljs-operator">=</span> <span class="hljs-type">Package</span>(
+    name: <span class="hljs-string">&quot;QuoteKit&quot;</span>,
+    platforms: [.iOS(.v17), .macOS(.v14)],
+    products: [
+        .library(name: <span class="hljs-string">&quot;QuoteKit&quot;</span>, targets: [<span class="hljs-string">&quot;QuoteKit&quot;</span>])
+    ],
+    targets: [
+        .target(
+            name: <span class="hljs-string">&quot;QuoteKit&quot;</span>,
+            swiftSettings: [
+                .defaultIsolation(<span class="hljs-type">MainActor</span>.<span class="hljs-keyword">self</span>),
+                .enableUpcomingFeature(<span class="hljs-string">&quot;NonisolatedNonsendingByDefault&quot;</span>),
+                .enableUpcomingFeature(<span class="hljs-string">&quot;InferIsolatedConformances&quot;</span>)
+            ]
+        )
+    ]
+)</code></pre></figure>
+<p>With default <code>MainActor</code> isolation, every declaration without an explicit annotation is main-actor-isolated. That suits an app target, where most code is UI code, and removes most <code>@MainActor</code> annotations. Library and networking code should opt out with <code>nonisolated</code>, as <code>QuoteService</code> does above. If you keep the old defaults instead, everything in this guide still works; you simply write <code>@MainActor</code> on the model yourself, as Step 2 already does.</p>
+<h2 id="task-task-detached-or-task"><a class="anchor" href="#task-task-detached-or-task" aria-hidden="true" tabindex="-1">#</a>Task, Task.detached or .task?</h2>
+<div class="table"><table><thead><tr><th scope="col">You want to…</th><th scope="col">Use</th><th scope="col">Why</th></tr></thead><tbody><tr><td>Load data for a screen</td><td><code>.task</code> / <code>.task(id:)</code></td><td>Cancelled automatically with the view</td></tr>
+<tr><td>Run async code from a button</td><td><code>Task { await model.save() }</code></td><td>Inherits the main actor; finishes even if the view goes away</td></tr>
+<tr><td>Run code with no actor and no inherited priority</td><td><code>Task.detached</code></td><td>Rarely needed; prefer a <code>@concurrent</code> function</td></tr>
+<tr><td>Run several requests in parallel</td><td><code>async let</code> or <code>withThrowingTaskGroup</code></td><td>Child tasks are cancelled with the parent</td></tr>
+<tr><td>Do heavy CPU work</td><td>A <code>@concurrent</code> function</td><td>Leaves the main actor and keeps structured cancellation</td></tr></tbody></table></div>
+<h2 id="common-mistakes"><a class="anchor" href="#common-mistakes" aria-hidden="true" tabindex="-1">#</a>Common mistakes</h2>
+<ul>
+<li><strong>Starting work in <code>.onAppear { Task { … } }</code>.</strong> That task is not tied to the view, so it keeps running after the user leaves and can write stale results. Use <code>.task</code>, which does the same thing with cancellation built in.</li>
+<li><strong>Reporting cancellation as an error.</strong> Fast typing or leaving a screen cancels requests by design. Catch <code>CancellationError</code> and <code>URLError(.cancelled)</code> and ignore them, as the model above does.</li>
+<li><strong>Assuming <code>async</code> means &quot;background&quot;.</strong> An <code>async</code> function runs wherever its isolation says. A <code>@MainActor</code> method, or a <code>nonisolated</code> one under Swift 6.2&#39;s defaults, runs heavy synchronous code on the main thread. Mark CPU-heavy functions <code>@concurrent</code>.</li>
+<li><strong>Using <code>DispatchQueue.main.async</code> to update state.</strong> Inside a <code>@MainActor</code> model you are already on the main actor after every <code>await</code>. Mixing GCD back in hides isolation from the compiler and reintroduces races.</li>
+<li><strong>Keeping state across an <code>await</code> in an actor.</strong> Values read before a suspension may be stale afterwards because of re-entrancy. Re-check, or record intent first (the in-flight dictionary pattern).</li>
+<li><strong>Using <code>Task.detached</code> to &quot;fix&quot; warnings.</strong> It drops priority, task-local values and cancellation from the parent. Isolation warnings are better fixed with <code>nonisolated</code>, <code>Sendable</code> types or <code>@concurrent</code>.</li>
+</ul>
+<h2 id="faq"><a class="anchor" href="#faq" aria-hidden="true" tabindex="-1">#</a>FAQ</h2>
+<h3 id="does-the-swiftui-task-modifier-run-on-the-main-thread"><a class="anchor" href="#does-the-swiftui-task-modifier-run-on-the-main-thread" aria-hidden="true" tabindex="-1">#</a>Does the SwiftUI .task modifier run on the main thread?</h3>
+<p>The closure you pass to .task inherits the isolation of the view, and SwiftUI views are main-actor-isolated, so the closure starts on the main actor. Each await suspends instead of blocking, so network calls do not freeze the UI, but long synchronous work inside the closure does. Move that work into a @concurrent function.</p>
+<h3 id="when-does-swiftui-cancel-a-task"><a class="anchor" href="#when-does-swiftui-cancel-a-task" aria-hidden="true" tabindex="-1">#</a>When does SwiftUI cancel a .task?</h3>
+<p>SwiftUI cancels the task if the view disappears before the closure finishes. With .task(id:), it also cancels and restarts the task whenever the id value changes. Cancellation is cooperative: Task.sleep and URLSession throw when cancelled, and your own loops should check Task.isCancelled or call try Task.checkCancellation().</p>
+<h3 id="what-is-the-difference-between-task-and-task-in-swiftui"><a class="anchor" href="#what-is-the-difference-between-task-and-task-in-swiftui" aria-hidden="true" tabindex="-1">#</a>What is the difference between .task and Task { } in SwiftUI?</h3>
+<p>.task is a view modifier whose task lives exactly as long as the view and is cancelled automatically. Task { } creates an unstructured task that runs until it finishes or you cancel it yourself. Use .task for loading a screen&#39;s data and Task { } for actions triggered by the user, such as saving from a button.</p>
+<h3 id="do-i-still-need-mainactor-on-my-view-model-in-swift-6-2"><a class="anchor" href="#do-i-still-need-mainactor-on-my-view-model-in-swift-6-2" aria-hidden="true" tabindex="-1">#</a>Do I still need @MainActor on my view model in Swift 6.2?</h3>
+<p>Not if the target&#39;s default actor isolation is MainActor, which is the setting for new Xcode 26 projects, because unannotated classes are already main-actor-isolated. Writing @MainActor explicitly is still fine and keeps the model correct if the code moves to a target or package that uses the nonisolated default.</p>
+
+  </div>
+  <section class="author" aria-label="About the author">
+    <p><strong>Yifei Zhou</strong> is a Simon Fraser University economics graduate in Burnaby, BC, who builds iOS and web apps and AI automation. More on the <a href="/">case file</a> or <a href="https://github.com/lmentrix" rel="me">GitHub</a>.</p>
+  </section>
+  <nav class="pager" aria-label="More posts">
+    <a href="/blog/swiftui-navigationstack-navigationpath-deep-links/"><span>← Older</span>SwiftUI NavigationStack Tutorial: Type-Safe Navigation with NavigationPath and Deep Links</a>
+    <span></span>
+  </nav>
+</article>
+</main>
+<footer data-nosnippet>
+  <span>© Yifei Zhou · Burnaby, BC</span>
+  <span><a href="/blog/feed.xml">RSS</a> · <a href="https://github.com/lmentrix" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/yifei-zhou-b4b707184/" rel="me">LinkedIn</a></span>
+</footer>
+<script>
+document.querySelectorAll("button.copy").forEach(b => b.addEventListener("click", () => {
+  const code = b.closest("figure").querySelector("code").innerText;
+  navigator.clipboard.writeText(code).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1400); });
+}));
+</script>
+</body>
+</html>
