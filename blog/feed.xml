@@ -7,6 +7,17 @@
   <description>Practical notes on SwiftUI, iOS, web development, Python and AI automation.</description>
   <language>en</language>
   <item>
+    <title>SwiftUI Layout Explained: How HStack, VStack, frame and Spacer Actually Size Views</title>
+    <link>https://yifeizhou.com/blog/swiftui-layout-hstack-vstack-frame-spacer/</link>
+    <guid isPermaLink="true">https://yifeizhou.com/blog/swiftui-layout-hstack-vstack-frame-spacer/</guid>
+    <pubDate>Sun, 13 Dec 2026 16:00:00 GMT</pubDate>
+    <description>In SwiftUI the parent proposes a size, the child chooses its own size, and the parent places it. Stacks offer space to their least flexible children first, Spacer takes what is left, .frame wraps a view in a new frame rather than resizing it, and layoutPriority or fixedSize decide who wins when space runs out.</description>
+    <category>SwiftUI</category>
+    <category>Layout</category>
+    <category>iOS</category>
+    <category>Swift</category>
+  </item>
+  <item>
     <title>Swift Concurrency in SwiftUI: async/await, the .task Modifier and @MainActor Explained</title>
     <link>https://yifeizhou.com/blog/swift-concurrency-swiftui-async-await-task-mainactor/</link>
     <guid isPermaLink="true">https://yifeizhou.com/blog/swift-concurrency-swiftui-async-await-task-mainactor/</guid>

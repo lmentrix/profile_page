@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="t">
+  <title id="t">Profile row before and after layoutPriority and fixedSize</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#9fdcff"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#f45d50"/></marker>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#f2c46d"/></marker>
+    <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#9fdcff" stroke-opacity=".05"/></pattern>
+  </defs>
+  <style>
+    .hd{font:700 13px 'JetBrains Mono',Menlo,Consolas,monospace;letter-spacing:.22em;fill:#f45d50}
+    .s{font:400 12.5px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#8a97a3}
+    .t{font:500 15px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#e6ecf1}
+    .c{font:600 14px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#9fdcff}
+    .am{font:600 13px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#f2c46d}
+    .rd{font:600 13px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#f45d50}
+    .big{font:700 22px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#e6ecf1}
+    .box{fill:#0d1218;stroke:#3a4a57;stroke-width:1.2}
+    .key{fill:rgba(159,220,255,.08);stroke:#9fdcff;stroke-width:1.4}
+  </style>
+  <rect width="960" height="520" fill="#0a0e13"/>
+  <rect width="960" height="520" fill="url(#g)"/>
+  <text x="40" y="44" class="hd">SAME ROW, TWO LAYOUTS</text>
+
+  <!-- left phone -->
+  <rect x="60" y="74" width="390" height="400" rx="34" fill="none" stroke="#3a4a57" stroke-width="2"/>
+  <rect x="72" y="86" width="366" height="376" rx="24" fill="#0d1218"/>
+  <text x="96" y="126" class="rd">✗ default priority</text>
+  <rect x="92" y="150" width="326" height="86" rx="10" fill="#111a22"/>
+  <circle cx="124" cy="193" r="20" fill="rgba(159,220,255,.25)" stroke="#9fdcff"/>
+  <text x="156" y="188" class="t">A remark…</text>
+  <text x="156" y="210" class="s">@long</text>
+  <rect x="330" y="164" width="76" height="58" rx="10" fill="#9fdcff"/>
+  <text x="350" y="188" style="font:600 14px 'JetBrains Mono',Menlo,monospace;fill:#0a0e13">Fol-</text>
+  <text x="350" y="208" style="font:600 14px 'JetBrains Mono',Menlo,monospace;fill:#0a0e13">low</text>
+  <text x="96" y="276" class="s">Name truncated early,</text>
+  <text x="96" y="296" class="s">button label wraps,</text>
+  <text x="96" y="316" class="s">row grows taller.</text>
+
+  <!-- right phone -->
+  <rect x="510" y="74" width="390" height="400" rx="34" fill="none" stroke="#3a4a57" stroke-width="2"/>
+  <rect x="522" y="86" width="366" height="376" rx="24" fill="#0d1218"/>
+  <text x="546" y="126" class="c">✓ priority + fixedSize</text>
+  <rect x="542" y="150" width="326" height="86" rx="10" fill="#111a22"/>
+  <circle cx="574" cy="193" r="20" fill="rgba(159,220,255,.25)" stroke="#9fdcff"/>
+  <text x="606" y="188" class="t">A remarkably l…</text>
+  <text x="606" y="210" class="s">@long</text>
+  <rect x="770" y="176" width="86" height="34" rx="10" fill="#9fdcff"/>
+  <text x="784" y="198" style="font:600 14px 'JetBrains Mono',Menlo,monospace;fill:#0a0e13">Follow</text>
+  <text x="546" y="276" class="s">Name uses all free space,</text>
+  <text x="546" y="296" class="s">button keeps one line,</text>
+  <text x="546" y="316" class="s">row stays 60 pt tall.</text>
+  <text x="546" y="370" class="am">.layoutPriority(1)</text>
+  <text x="546" y="394" class="am">.fixedSize()</text>
+</svg>
