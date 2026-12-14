@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="t">
+  <title id="t">Reconciliation flowchart: write the workbook only when the cleaned total matches the report</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#9fdcff"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#f45d50"/></marker>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#f2c46d"/></marker>
+    <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#9fdcff" stroke-opacity=".05"/></pattern>
+  </defs>
+  <style>
+    .hd{font:700 13px 'JetBrains Mono',Menlo,Consolas,monospace;letter-spacing:.22em;fill:#f45d50}
+    .s{font:400 12.5px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#8a97a3}
+    .t{font:500 14px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#e6ecf1}
+    .sm{font:400 12px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#e6ecf1}
+    .c{font:600 14px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#9fdcff}
+    .am{font:600 13px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#f2c46d}
+    .rd{font:600 13px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#f45d50}
+    .sr{font:400 12px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#f45d50}
+    .sa{font:400 12px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#f2c46d}
+    .box{fill:#0d1218;stroke:#3a4a57;stroke-width:1.2}
+    .key{fill:rgba(159,220,255,.08);stroke:#9fdcff;stroke-width:1.4}
+    .warn{fill:rgba(244,93,80,.08);stroke:#f45d50;stroke-width:1.4}
+    .ok{fill:rgba(242,196,109,.08);stroke:#f2c46d;stroke-width:1.4}
+    .ln{stroke:#26323c;stroke-width:1}
+  </style>
+  <rect width="960" height="470" fill="#0a0e13"/>
+  <rect width="960" height="470" fill="url(#g)"/>
+  <text x="40" y="44" class="hd">RECONCILE OR STOP</text>
+  <text x="40" y="66" class="s">The report's own grand total is the test the cleaned rows must pass.</text>
+  <rect class="box" x="40" y="110" width="250" height="100" rx="6"/>
+  <text x="60" y="146" class="c">sum(amount)</text>
+  <text x="60" y="172" class="sm">after filter + types,</text>
+  <text x="60" y="192" class="sm">before dedupe</text>
+  <rect class="box" x="40" y="270" width="250" height="100" rx="6"/>
+  <text x="60" y="306" class="c">reported total</text>
+  <text x="60" y="332" class="sm">"Grand Total" row</text>
+  <text x="60" y="352" class="sm">$2,474.48 → 2474.48</text>
+  <path d="M290 160 L398 225" stroke="#9fdcff" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <path d="M290 320 L398 255" stroke="#9fdcff" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <polygon points="520,150 640,240 520,330 400,240" class="ok"/>
+  <text x="520" y="232" class="am" text-anchor="middle">|a − b|</text>
+  <text x="520" y="254" class="am" text-anchor="middle">≤ 0.005 ?</text>
+  <path d="M640 240 H690 V160 H712" stroke="#9fdcff" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <text x="652" y="150" class="c">yes</text>
+  <path d="M640 240 H690 V320 H712" stroke="#f45d50" stroke-width="1.6" fill="none" marker-end="url(#r)"/>
+  <text x="652" y="342" class="rd">no</text>
+  <rect class="key" x="720" y="110" width="200" height="100" rx="6"/>
+  <text x="738" y="146" class="c">write xlsx</text>
+  <text x="738" y="172" class="sm">Data, Summary,</text>
+  <text x="738" y="192" class="sm">Issues · exit 0</text>
+  <rect class="warn" x="720" y="270" width="200" height="100" rx="6"/>
+  <text x="738" y="306" class="rd">ValueError</text>
+  <text x="738" y="332" class="sm">nothing written</text>
+  <text x="738" y="352" class="sm">exit 1</text>
+  <text x="40" y="430" class="s">Never compare money with ==. Floating-point sums of cents are rarely exact.</text>
+</svg>

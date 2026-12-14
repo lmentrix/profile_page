@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="t">
+  <title id="t">Pipeline of clean_report.py from a messy Excel export to a clean workbook</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#9fdcff"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#f45d50"/></marker>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#f2c46d"/></marker>
+    <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#9fdcff" stroke-opacity=".05"/></pattern>
+  </defs>
+  <style>
+    .hd{font:700 13px 'JetBrains Mono',Menlo,Consolas,monospace;letter-spacing:.22em;fill:#f45d50}
+    .s{font:400 12.5px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#8a97a3}
+    .t{font:500 14px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#e6ecf1}
+    .sm{font:400 12px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#e6ecf1}
+    .c{font:600 14px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#9fdcff}
+    .am{font:600 13px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#f2c46d}
+    .rd{font:600 13px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#f45d50}
+    .sr{font:400 12px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#f45d50}
+    .sa{font:400 12px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#f2c46d}
+    .box{fill:#0d1218;stroke:#3a4a57;stroke-width:1.2}
+    .key{fill:rgba(159,220,255,.08);stroke:#9fdcff;stroke-width:1.4}
+    .warn{fill:rgba(244,93,80,.08);stroke:#f45d50;stroke-width:1.4}
+    .ok{fill:rgba(242,196,109,.08);stroke:#f2c46d;stroke-width:1.4}
+    .ln{stroke:#26323c;stroke-width:1}
+  </style>
+  <rect width="960" height="520" fill="#0a0e13"/>
+  <rect width="960" height="520" fill="url(#g)"/>
+  <text x="40" y="44" class="hd">MESSY EXPORT → CLEAN WORKBOOK</text>
+  <text x="40" y="66" class="s">One command: python clean_report.py sales_export.xlsx -o sales_clean.xlsx</text>
+  <rect class="warn" x="40" y="100" width="190" height="120" rx="6"/>
+  <text x="58" y="130" class="rd">sales_export</text>
+  <text x="58" y="150" class="rd">.xlsx</text>
+  <text x="58" y="178" class="s">title rows, totals,</text>
+  <text x="58" y="198" class="s">"$1,240.00" as text</text>
+  <path d="M230 160 H272" stroke="#9fdcff" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect class="box" x="280" y="100" width="290" height="120" rx="6"/>
+  <text x="298" y="140" class="c">1 find header</text>
+  <text x="298" y="172" class="sm">read_excel(header=None)</text>
+  <rect class="box" x="610" y="100" width="290" height="120" rx="6"/>
+  <text x="628" y="140" class="c">2 filter</text>
+  <text x="628" y="172" class="sm">drop totals, footnotes</text>
+  <path d="M570 160 H602" stroke="#9fdcff" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M755 220 V262" stroke="#9fdcff" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect class="box" x="610" y="270" width="290" height="110" rx="6"/>
+  <text x="628" y="308" class="c">3 fill + tidy</text>
+  <text x="628" y="338" class="sm">ffill(), str.strip()</text>
+  <rect class="box" x="280" y="270" width="290" height="110" rx="6"/>
+  <text x="298" y="308" class="c">4 types</text>
+  <text x="298" y="338" class="sm">to_numeric, to_datetime</text>
+  <path d="M610 325 H578" stroke="#9fdcff" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect class="ok" x="40" y="270" width="200" height="110" rx="6"/>
+  <text x="58" y="308" class="am">5 dedupe +</text>
+  <text x="58" y="330" class="am">reconcile</text>
+  <text x="58" y="358" class="s">sum == grand total?</text>
+  <path d="M280 325 H248" stroke="#9fdcff" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M140 380 V422" stroke="#f2c46d" stroke-width="1.6" marker-end="url(#m)"/>
+  <rect class="key" x="40" y="430" width="880" height="60" rx="6"/>
+  <text x="58" y="466" class="c">6 sales_clean.xlsx</text>
+  <text x="290" y="466" class="t">Data</text>
+  <text x="370" y="466" class="s">one row per order</text>
+  <text x="560" y="466" class="t">Summary</text>
+  <text x="650" y="466" class="t">Issues</text>
+  <text x="735" y="466" class="s">flagged rows</text>
+</svg>

@@ -7,6 +7,18 @@
   <description>Practical notes on SwiftUI, iOS, web development, Python and AI automation.</description>
   <language>en</language>
   <item>
+    <title>Python Excel Automation with pandas: Clean a Messy Excel Report in One Command</title>
+    <link>https://yifeizhou.com/blog/python-pandas-clean-messy-excel-report/</link>
+    <guid isPermaLink="true">https://yifeizhou.com/blog/python-pandas-clean-messy-excel-report/</guid>
+    <pubDate>Mon, 14 Dec 2026 16:00:00 GMT</pubDate>
+    <description>Read the sheet with header=None to find the real header row, reload with header= set to it, drop subtotal and footnote rows, forward-fill grouped columns, convert text to numbers and dates with pd.to_numeric and pd.to_datetime, reconcile against the report's own total, and write clean sheets with pd.ExcelWriter. Wrap it in argparse so the whole job is one command.</description>
+    <category>Python</category>
+    <category>pandas</category>
+    <category>Excel</category>
+    <category>Automation</category>
+    <category>Data Cleaning</category>
+  </item>
+  <item>
     <title>SwiftData Basics: @Model, @Query and Relationships in a SwiftUI App</title>
     <link>https://yifeizhou.com/blog/swiftdata-model-query-relationships/</link>
     <guid isPermaLink="true">https://yifeizhou.com/blog/swiftdata-model-query-relationships/</guid>
