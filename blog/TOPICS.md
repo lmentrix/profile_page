@@ -7,7 +7,7 @@ Add, remove or reorder lines freely. Done topics stay checked so they are not re
 - [x] SwiftUI NavigationStack: type-safe navigation with NavigationPath and deep links (2026-12-12)
 - [x] Swift concurrency for SwiftUI apps: async/await, .task, and @MainActor explained (2026-12-12)
 - [x] SwiftUI layout: how HStack, VStack, frame and Spacer actually size views (2026-12-13)
-- [ ] SwiftData basics: @Model, @Query and relationships in a SwiftUI app
+- [x] SwiftData basics: @Model, @Query and relationships in a SwiftUI app (2026-12-13)
 - [ ] Python automation: turning a messy Excel report into a one-command script with pandas
 - [ ] Prompt patterns for reliable LLM workflows: structured output, retries and validation
 - [ ] SwiftUI animations: withAnimation, transitions and matchedGeometryEffect

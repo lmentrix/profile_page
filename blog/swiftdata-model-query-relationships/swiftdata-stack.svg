@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="t">
+  <title id="t">SwiftData stack: ModelContainer, ModelContext, @Model objects and @Query views</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#9fdcff"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#f45d50"/></marker>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#f2c46d"/></marker>
+    <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#9fdcff" stroke-opacity=".05"/></pattern>
+  </defs>
+  <style>
+    .hd{font:700 13px 'JetBrains Mono',Menlo,Consolas,monospace;letter-spacing:.22em;fill:#f45d50}
+    .s{font:400 12.5px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#8a97a3}
+    .t{font:500 15px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#e6ecf1}
+    .c{font:600 14px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#9fdcff}
+    .am{font:600 13px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#f2c46d}
+    .rd{font:600 13px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#f45d50}
+    .big{font:700 20px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#e6ecf1}
+    .box{fill:#0d1218;stroke:#3a4a57;stroke-width:1.2}
+    .key{fill:rgba(159,220,255,.08);stroke:#9fdcff;stroke-width:1.4}
+  </style>
+  <rect width="960" height="520" fill="#0a0e13"/>
+  <rect width="960" height="520" fill="url(#g)"/>
+  <text x="40" y="44" class="hd">CONTAINER · CONTEXT · QUERY</text>
+  <text x="40" y="66" class="s">One container per app. Views talk to its main context, never to the file.</text>
+
+  <rect class="box" x="40" y="110" width="250" height="330" rx="6"/>
+  <text x="62" y="142" class="am">ModelContainer</text>
+  <text x="62" y="164" class="s">.modelContainer(for:)</text>
+  <text x="62" y="206" class="t">schema</text>
+  <text x="62" y="228" class="s">Folder, Note</text>
+  <rect x="62" y="300" width="206" height="110" rx="4" fill="none" stroke="#3a4a57" stroke-dasharray="4 4"/>
+  <text x="80" y="332" class="t">default.store</text>
+  <text x="80" y="354" class="s">SQLite on disk</text>
+  <text x="80" y="376" class="s">Application Support</text>
+
+  <rect class="key" x="355" y="110" width="250" height="330" rx="6"/>
+  <text x="377" y="142" class="c">ModelContext</text>
+  <text x="377" y="164" class="s">@Environment(\.modelContext)</text>
+  <text x="377" y="214" class="t">insert(folder)</text>
+  <text x="377" y="240" class="t">delete(note)</text>
+  <text x="377" y="266" class="t">fetch(descriptor)</text>
+  <text x="377" y="292" class="t">save()</text>
+  <text x="377" y="350" class="s">tracks changes,</text>
+  <text x="377" y="372" class="s">autosaves on the</text>
+  <text x="377" y="394" class="s">main context</text>
+
+  <rect class="box" x="670" y="110" width="250" height="150" rx="6"/>
+  <text x="692" y="142" class="c">@Query views</text>
+  <text x="692" y="174" class="t">@Query(sort:)</text>
+  <text x="692" y="198" class="t">var folders</text>
+  <text x="692" y="236" class="s">re-run on change</text>
+
+  <rect class="box" x="670" y="290" width="250" height="150" rx="6"/>
+  <text x="692" y="322" class="am">@Model objects</text>
+  <text x="692" y="354" class="t">@Bindable note</text>
+  <text x="692" y="378" class="t">$note.title</text>
+  <text x="692" y="416" class="s">edits go to context</text>
+
+  <path d="M355 330 H298" fill="none" stroke="#f2c46d" stroke-width="1.6" marker-end="url(#m)"/>
+  <text x="302" y="320" class="s">save</text>
+  <path d="M605 185 H662" fill="none" stroke="#9fdcff" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M670 365 H613" fill="none" stroke="#f45d50" stroke-width="1.6" marker-end="url(#r)"/>
+
+  <text x="40" y="484" class="s">Previews swap the container for ModelConfiguration(isStoredInMemoryOnly: true).</text>
+</svg>

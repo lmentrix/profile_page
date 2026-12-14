@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SwiftData Basics: @Model, @Query and Relationships in a SwiftUI App | Yifei Zhou</title>
+<meta name="description" content="Store data in a SwiftUI app with SwiftData: define @Model classes, fetch with @Query and #Predicate, link models with @Relationship, and preview in memory.">
+<meta name="author" content="Yifei Zhou">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://yifeizhou.com/blog/swiftdata-model-query-relationships/">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Yifei Zhou — Blog" href="https://yifeizhou.com/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Yifei Zhou">
+<meta property="og:title" content="SwiftData Basics: @Model, @Query and Relationships in a SwiftUI App | Yifei Zhou">
+<meta property="og:description" content="Store data in a SwiftUI app with SwiftData: define @Model classes, fetch with @Query and #Predicate, link models with @Relationship, and preview in memory.">
+<meta property="og:url" content="https://yifeizhou.com/blog/swiftdata-model-query-relationships/">
+<meta property="og:image" content="https://yifeizhou.com/blog/swiftdata-model-query-relationships/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SwiftData Basics: @Model, @Query and Relationships in a SwiftUI App | Yifei Zhou">
+<meta name="twitter:description" content="Store data in a SwiftUI app with SwiftData: define @Model classes, fetch with @Query and #Predicate, link models with @Relationship, and preview in memory.">
+<meta name="twitter:image" content="https://yifeizhou.com/blog/swiftdata-model-query-relationships/og.png">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-13">
+<meta property="article:author" content="https://yifeizhou.com/">
+<meta property="article:tag" content="SwiftData">
+<meta property="article:tag" content="SwiftUI">
+<meta property="article:tag" content="iOS">
+<meta property="article:tag" content="Swift">
+<meta property="article:tag" content="Persistence">
+<link rel="preload" href="/fonts/syncopate-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://yifeizhou.com/blog/swiftdata-model-query-relationships/#article",
+   "headline": "SwiftData Basics: @Model, @Query and Relationships in a SwiftUI App",
+   "description": "Store data in a SwiftUI app with SwiftData: define @Model classes, fetch with @Query and #Predicate, link models with @Relationship, and preview in memory.",
+   "abstract": "Mark a class with @Model, attach a container with .modelContainer(for:), insert and delete through the modelContext environment value, and read with @Query, which keeps the view updated. Use @Relationship(deleteRule: .cascade, inverse:) for one-to-many links and an in-memory ModelContainer for previews.",
+   "url": "https://yifeizhou.com/blog/swiftdata-model-query-relationships/",
+   "mainEntityOfPage": "https://yifeizhou.com/blog/swiftdata-model-query-relationships/",
+   "image": "https://yifeizhou.com/blog/swiftdata-model-query-relationships/og.png",
+   "datePublished": "2026-12-13",
+   "dateModified": "2026-12-13",
+   "author": {
+    "@id": "https://yifeizhou.com/#person"
+   },
+   "publisher": {
+    "@id": "https://yifeizhou.com/#person"
+   },
+   "keywords": "SwiftData, SwiftUI, iOS, Swift, Persistence",
+   "wordCount": 1866,
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://yifeizhou.com/blog/#blog"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Yifei Zhou",
+     "item": "https://yifeizhou.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Field notes",
+     "item": "https://yifeizhou.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "SwiftData Basics: @Model, @Query and Relationships in a SwiftUI App",
+     "item": "https://yifeizhou.com/blog/swiftdata-model-query-relationships/"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://yifeizhou.com/#person",
+   "name": "Yifei Zhou",
+   "url": "https://yifeizhou.com/",
+   "sameAs": [
+    "https://github.com/lmentrix",
+    "https://www.linkedin.com/in/yifei-zhou-b4b707184/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://yifeizhou.com/blog/swiftdata-model-query-relationships/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What iOS version does SwiftData require?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "SwiftData requires iOS 17, iPadOS 17, macOS 14, watchOS 10, tvOS 17 or visionOS 1 and later. Newer features need newer systems: the #Unique and #Index macros need iOS 18 and macOS 15, and model class inheritance needs iOS 26. If you must support iOS 16 or earlier, use Core Data."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need to call save() in SwiftData?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually not. The main context created by .modelContainer has autosave enabled and saves after UI events and when the app moves to the background. Call try modelContext.save() yourself when you need the data on disk immediately, for example before sharing the file or in a background context you created."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I filter a SwiftData @Query with a value from the view?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Move the list into a child view and build the query in its initializer: create a #Predicate that captures the value, then assign _items = Query(filter: predicate, sort: ...). Each time the parent passes a new value, SwiftUI recreates the child and the query runs with the new filter."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between SwiftData and Core Data?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "SwiftData is built on the same storage technology as Core Data but replaces the model editor and NSManagedObject subclasses with Swift macros on plain classes, and replaces NSFetchedResultsController with @Query. Core Data still offers more control, such as fetched properties, custom migrations in more detail and support for older iOS versions."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Site" data-nosnippet>
+  <a href="/">← Yifei Zhou · Case file YZ-01</a>
+  <span><a href="/blog/">Field notes</a> · <a href="/resume/">Resume</a></span>
+</nav>
+<main id="main">
+<article class="post">
+  <header class="post-head">
+    <p class="eyebrow"><a href="/blog/">Field notes</a> · SwiftData · SwiftUI · iOS · Swift · Persistence</p>
+    <h1>SwiftData Basics: @Model, @Query and Relationships in a SwiftUI App</h1>
+    <p class="meta">By <a href="/" rel="author">Yifei Zhou</a> · <time datetime="2026-12-13">December 13, 2026</time> · 8 min read</p>
+    <aside class="tldr" aria-label="Short answer"><strong>TL;DR</strong> Mark a class with @Model, attach a container with .modelContainer(for:), insert and delete through the modelContext environment value, and read with @Query, which keeps the view updated. Use @Relationship(deleteRule: .cascade, inverse:) for one-to-many links and an in-memory ModelContainer for previews.</aside>
+  </header>
+  <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#the-short-version">The short version</a></li><li><a href="#step-1-define-the-models">Step 1: define the models</a></li><li><a href="#step-2-create-the-container-at-the-app-root">Step 2: create the container at the app root</a></li><li><a href="#step-3-query-insert-and-delete">Step 3: query, insert and delete</a></li><li><a href="#step-4-edit-with-bindable-and-filter-with-predicate">Step 4: edit with @Bindable and filter with #Predicate</a></li><li><a href="#step-5-previews-with-an-in-memory-store">Step 5: previews with an in-memory store</a></li><li><a href="#step-6-uniqueness-and-indexes-ios-18">Step 6: uniqueness and indexes (iOS 18+)</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+  <div class="prose">
+<p>SwiftData is Apple&#39;s persistence framework for Swift: you write ordinary classes, add the <strong><code>@Model</code></strong> macro, and SwiftData stores them in a database (SQLite under the hood) for you. In a SwiftUI app the whole loop is four pieces: <strong><code>@Model</code></strong> defines the data, <strong><code>.modelContainer(for:)</code></strong> creates the store, <strong><code>@Environment(\.modelContext)</code></strong> inserts and deletes, and <strong><code>@Query</code></strong> fetches and keeps the view up to date. Relationships between models are plain properties, with <strong><code>@Relationship</code></strong> for delete rules. This guide builds a small notes app with folders, for <strong>iOS 17 / macOS 14 and later, built with Xcode 26</strong>. <code>#Unique</code> and <code>#Index</code> need iOS 18 / macOS 15.</p>
+<figure class="fig"><img src="swiftdata-stack.svg" alt="Diagram of SwiftData's pieces: a ModelContainer owns the on-disk store, it hands a ModelContext to the SwiftUI environment, views insert and delete through the context, and @Query views read models from it and refresh when it changes" width="960" height="520" loading="lazy" decoding="async"><figcaption>Figure 1. Container owns the store, context tracks changes, @Query reads and redraws.</figcaption></figure>
+<h2 id="the-short-version"><a class="anchor" href="#the-short-version" aria-hidden="true" tabindex="-1">#</a>The short version</h2>
+<div class="table"><table><thead><tr><th scope="col">Piece</th><th scope="col">What it is</th><th scope="col">Where you use it</th></tr></thead><tbody><tr><td><code>@Model</code></td><td>Macro that makes a class persistent and observable</td><td>On each data class</td></tr>
+<tr><td><code>ModelContainer</code></td><td>The database and its schema</td><td>Once, at the app&#39;s root via <code>.modelContainer(for:)</code></td></tr>
+<tr><td><code>ModelContext</code></td><td>Tracks inserts, edits and deletes; saves them</td><td><code>@Environment(\.modelContext)</code> in views</td></tr>
+<tr><td><code>@Query</code></td><td>Fetches models, sorted and filtered, and refreshes the view</td><td>In views that list data</td></tr>
+<tr><td><code>#Predicate</code></td><td>Type-checked filter compiled into a database query</td><td>Inside <code>@Query(filter:)</code> or <code>FetchDescriptor</code></td></tr>
+<tr><td><code>@Relationship</code></td><td>Delete rule and inverse for a link between models</td><td>On the to-many side</td></tr>
+<tr><td><code>@Attribute</code></td><td>Options for one property (<code>.unique</code>, <code>.externalStorage</code>)</td><td>On individual properties</td></tr></tbody></table></div>
+<p>You rarely call <code>save()</code>. The main context <strong>autosaves</strong> after changes in the UI, and <code>@Model</code> classes are observable, so editing a property redraws every view that reads it.</p>
+<h2 id="step-1-define-the-models"><a class="anchor" href="#step-1-define-the-models" aria-hidden="true" tabindex="-1">#</a>Step 1: define the models</h2>
+<p>A model is a <code>final class</code> with stored properties and an initializer. Every stored property is persisted unless you mark it <code>@Transient</code>. Supported types include the basics (<code>String</code>, <code>Int</code>, <code>Double</code>, <code>Bool</code>, <code>Date</code>, <code>UUID</code>, <code>URL</code>, <code>Data</code>), optionals, arrays of those, and any <code>Codable</code> struct or enum.</p>
+<figure class="code"><figcaption><span>Models.swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-swift"><span class="hljs-keyword">import</span> Foundation
+<span class="hljs-keyword">import</span> SwiftData
+
+<span class="hljs-meta">@Model</span>
+<span class="hljs-keyword">final</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Folder</span> {
+    <span class="hljs-keyword">var</span> name: <span class="hljs-type">String</span>
+    <span class="hljs-keyword">var</span> createdAt: <span class="hljs-type">Date</span>
+
+    <span class="hljs-comment">// One folder has many notes. Deleting the folder deletes its notes.</span>
+    <span class="hljs-meta">@Relationship</span>(deleteRule: .cascade, inverse: \<span class="hljs-type">Note</span>.folder)
+    <span class="hljs-keyword">var</span> notes: [<span class="hljs-type">Note</span>] <span class="hljs-operator">=</span> []
+
+    <span class="hljs-keyword">init</span>(<span class="hljs-params">name</span>: <span class="hljs-type">String</span>, <span class="hljs-params">createdAt</span>: <span class="hljs-type">Date</span> <span class="hljs-operator">=</span> .now) {
+        <span class="hljs-keyword">self</span>.name <span class="hljs-operator">=</span> name
+        <span class="hljs-keyword">self</span>.createdAt <span class="hljs-operator">=</span> createdAt
+    }
+}
+
+<span class="hljs-keyword">enum</span> <span class="hljs-title class_">NotePriority</span>: <span class="hljs-title class_ inherited__">String</span>, <span class="hljs-title class_ inherited__">Codable</span>, <span class="hljs-title class_ inherited__">CaseIterable</span> {
+    <span class="hljs-keyword">case</span> low, normal, high
+}
+
+<span class="hljs-meta">@Model</span>
+<span class="hljs-keyword">final</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Note</span> {
+    <span class="hljs-keyword">var</span> title: <span class="hljs-type">String</span>
+    <span class="hljs-keyword">var</span> body: <span class="hljs-type">String</span>
+    <span class="hljs-keyword">var</span> isPinned: <span class="hljs-type">Bool</span> <span class="hljs-operator">=</span> <span class="hljs-literal">false</span>
+    <span class="hljs-keyword">var</span> priority: <span class="hljs-type">NotePriority</span> <span class="hljs-operator">=</span> <span class="hljs-type">NotePriority</span>.normal
+    <span class="hljs-keyword">var</span> updatedAt: <span class="hljs-type">Date</span>
+
+    <span class="hljs-comment">// The other end of the relationship. Optional, because a note</span>
+    <span class="hljs-comment">// exists for a moment before it is attached to a folder.</span>
+    <span class="hljs-keyword">var</span> folder: <span class="hljs-type">Folder</span>?
+
+    <span class="hljs-keyword">init</span>(<span class="hljs-params">title</span>: <span class="hljs-type">String</span>, <span class="hljs-params">body</span>: <span class="hljs-type">String</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;&quot;</span>, <span class="hljs-params">updatedAt</span>: <span class="hljs-type">Date</span> <span class="hljs-operator">=</span> .now) {
+        <span class="hljs-keyword">self</span>.title <span class="hljs-operator">=</span> title
+        <span class="hljs-keyword">self</span>.body <span class="hljs-operator">=</span> body
+        <span class="hljs-keyword">self</span>.updatedAt <span class="hljs-operator">=</span> updatedAt
+    }
+}</code></pre></figure>
+<p>Two details matter. The relationship is declared on <strong>both</strong> sides, <code>notes</code> on <code>Folder</code> and <code>folder</code> on <code>Note</code>, and <code>inverse: \Note.folder</code> tells SwiftData they are the same link, so setting <code>note.folder = folder</code> also adds the note to <code>folder.notes</code>. And the to-many array is <strong>unordered</strong> in the store: the order you append in is not guaranteed after a relaunch, so sort it when you display it.</p>
+<figure class="fig"><img src="folder-note-relationship.svg" alt="Diagram of the Folder and Note models: Folder has name, createdAt and a notes array; Note has title, body, isPinned, priority, updatedAt and an optional folder; a one-to-many arrow links them, labelled with the cascade delete rule and the inverse key path" width="960" height="500" loading="lazy" decoding="async"><figcaption>Figure 2. A one-to-many relationship. Cascade means deleting a Folder deletes its Notes too.</figcaption></figure>
+<h2 id="step-2-create-the-container-at-the-app-root"><a class="anchor" href="#step-2-create-the-container-at-the-app-root" aria-hidden="true" tabindex="-1">#</a>Step 2: create the container at the app root</h2>
+<p><code>.modelContainer(for:)</code> creates the store (in the app&#39;s Application Support directory), puts its main context in the environment, and makes every view below it able to query. You only list the root types: <code>Note</code> is reachable through the relationship, so SwiftData includes it in the schema automatically. Listing it as well does no harm.</p>
+<figure class="code"><figcaption><span>NotesApp.swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-swift"><span class="hljs-keyword">import</span> SwiftUI
+<span class="hljs-keyword">import</span> SwiftData
+
+<span class="hljs-keyword">@main</span>
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">NotesApp</span>: <span class="hljs-title class_ inherited__">App</span> {
+    <span class="hljs-keyword">var</span> body: <span class="hljs-keyword">some</span> <span class="hljs-type">Scene</span> {
+        <span class="hljs-type">WindowGroup</span> {
+            <span class="hljs-type">FolderListView</span>()
+        }
+        .modelContainer(for: [<span class="hljs-type">Folder</span>.<span class="hljs-keyword">self</span>, <span class="hljs-type">Note</span>.<span class="hljs-keyword">self</span>])
+    }
+}</code></pre></figure>
+<p>If you need options, such as a different file name, a read-only store or no CloudKit sync, build the container yourself with <code>ModelContainer(for:configurations:)</code> and a <code>ModelConfiguration</code>, then pass it to <code>.modelContainer(_:)</code>.</p>
+<h2 id="step-3-query-insert-and-delete"><a class="anchor" href="#step-3-query-insert-and-delete" aria-hidden="true" tabindex="-1">#</a>Step 3: query, insert and delete</h2>
+<p><code>@Query</code> runs a fetch against the context in the environment and re-runs it whenever matching data changes. Sorting takes a key path or an array of <code>SortDescriptor</code>s. Inserting and deleting go through <code>modelContext</code>.</p>
+<figure class="code"><figcaption><span>FolderListView.swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-swift"><span class="hljs-keyword">import</span> SwiftUI
+<span class="hljs-keyword">import</span> SwiftData
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">FolderListView</span>: <span class="hljs-title class_ inherited__">View</span> {
+    <span class="hljs-meta">@Environment</span>(\.modelContext) <span class="hljs-keyword">private</span> <span class="hljs-keyword">var</span> modelContext
+    <span class="hljs-meta">@Query</span>(sort: \<span class="hljs-type">Folder</span>.name) <span class="hljs-keyword">private</span> <span class="hljs-keyword">var</span> folders: [<span class="hljs-type">Folder</span>]
+
+    <span class="hljs-keyword">var</span> body: <span class="hljs-keyword">some</span> <span class="hljs-type">View</span> {
+        <span class="hljs-type">NavigationStack</span> {
+            <span class="hljs-type">List</span> {
+                <span class="hljs-type">ForEach</span>(folders) { folder <span class="hljs-keyword">in</span>
+                    <span class="hljs-type">NavigationLink</span>(value: folder) {
+                        <span class="hljs-type">LabeledContent</span>(folder.name, value: <span class="hljs-string">&quot;<span class="hljs-subst">\(folder.notes.count)</span>&quot;</span>)
+                    }
+                }
+                .onDelete(perform: deleteFolders)
+            }
+            .navigationTitle(<span class="hljs-string">&quot;Folders&quot;</span>)
+            .navigationDestination(for: <span class="hljs-type">Folder</span>.<span class="hljs-keyword">self</span>) { folder <span class="hljs-keyword">in</span>
+                <span class="hljs-type">FolderDetailView</span>(folder: folder)
+            }
+            .toolbar {
+                <span class="hljs-type">Button</span>(<span class="hljs-string">&quot;Add Folder&quot;</span>, systemImage: <span class="hljs-string">&quot;folder.badge.plus&quot;</span>, action: addFolder)
+            }
+            .overlay {
+                <span class="hljs-keyword">if</span> folders.isEmpty {
+                    <span class="hljs-type">ContentUnavailableView</span>(<span class="hljs-string">&quot;No Folders&quot;</span>, systemImage: <span class="hljs-string">&quot;folder&quot;</span>,
+                                           description: <span class="hljs-type">Text</span>(<span class="hljs-string">&quot;Tap + to create one.&quot;</span>))
+                }
+            }
+        }
+    }
+
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">func</span> <span class="hljs-title function_">addFolder</span>() {
+        modelContext.insert(<span class="hljs-type">Folder</span>(name: <span class="hljs-string">&quot;Folder <span class="hljs-subst">\(folders.count <span class="hljs-operator">+</span> <span class="hljs-number">1</span>)</span>&quot;</span>))
+    }
+
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">func</span> <span class="hljs-title function_">deleteFolders</span>(<span class="hljs-params">at</span> <span class="hljs-params">offsets</span>: <span class="hljs-type">IndexSet</span>) {
+        <span class="hljs-keyword">for</span> index <span class="hljs-keyword">in</span> offsets {
+            modelContext.delete(folders[index])   <span class="hljs-comment">// cascade removes its notes</span>
+        }
+    }
+}</code></pre></figure>
+<p><code>@Model</code> classes are <code>Hashable</code> and <code>Identifiable</code>, so they work directly with <code>ForEach</code>, <code>NavigationLink(value:)</code> and <code>navigationDestination(for:)</code>. Notice there is no array to update after inserting: the query sees the new folder and the list animates it in.</p>
+<h2 id="step-4-edit-with-bindable-and-filter-with-predicate"><a class="anchor" href="#step-4-edit-with-bindable-and-filter-with-predicate" aria-hidden="true" tabindex="-1">#</a>Step 4: edit with @Bindable and filter with #Predicate</h2>
+<p>To edit a model in a form, take it as <strong><code>@Bindable</code></strong> so you can make bindings like <code>$note.title</code>. Changes go straight into the context and are saved by autosave.</p>
+<p>For a filter that depends on view input, such as a search field, <code>@Query</code> cannot read the view&#39;s properties in its declaration. The standard pattern is a small child view that builds its query in <code>init</code>, by assigning to the <code>_notes</code> storage.</p>
+<figure class="code"><figcaption><span>FolderDetailView.swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-swift"><span class="hljs-keyword">import</span> SwiftUI
+<span class="hljs-keyword">import</span> SwiftData
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">FolderDetailView</span>: <span class="hljs-title class_ inherited__">View</span> {
+    <span class="hljs-meta">@Bindable</span> <span class="hljs-keyword">var</span> folder: <span class="hljs-type">Folder</span>
+    <span class="hljs-meta">@Environment</span>(\.modelContext) <span class="hljs-keyword">private</span> <span class="hljs-keyword">var</span> modelContext
+    <span class="hljs-meta">@State</span> <span class="hljs-keyword">private</span> <span class="hljs-keyword">var</span> searchText <span class="hljs-operator">=</span> <span class="hljs-string">&quot;&quot;</span>
+
+    <span class="hljs-keyword">var</span> body: <span class="hljs-keyword">some</span> <span class="hljs-type">View</span> {
+        <span class="hljs-type">NoteResults</span>(folderName: folder.name, searchText: searchText)
+            .searchable(text: <span class="hljs-variable">$searchText</span>)
+            .navigationTitle(<span class="hljs-variable">$folder</span>.name)          <span class="hljs-comment">// editable title, saved automatically</span>
+            .toolbar {
+                <span class="hljs-type">Button</span>(<span class="hljs-string">&quot;New Note&quot;</span>, systemImage: <span class="hljs-string">&quot;square.and.pencil&quot;</span>) {
+                    <span class="hljs-keyword">let</span> note <span class="hljs-operator">=</span> <span class="hljs-type">Note</span>(title: <span class="hljs-string">&quot;Untitled&quot;</span>)
+                    modelContext.insert(note)
+                    note.folder <span class="hljs-operator">=</span> folder            <span class="hljs-comment">// inverse updates folder.notes</span>
+                }
+            }
+    }
+}
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">NoteResults</span>: <span class="hljs-title class_ inherited__">View</span> {
+    <span class="hljs-meta">@Query</span> <span class="hljs-keyword">private</span> <span class="hljs-keyword">var</span> notes: [<span class="hljs-type">Note</span>]
+
+    <span class="hljs-keyword">init</span>(<span class="hljs-params">folderName</span>: <span class="hljs-type">String</span>, <span class="hljs-params">searchText</span>: <span class="hljs-type">String</span>) {
+        <span class="hljs-keyword">let</span> predicate <span class="hljs-operator">=</span> #<span class="hljs-type">Predicate</span>&lt;<span class="hljs-type">Note</span>&gt; { note <span class="hljs-keyword">in</span>
+            note.folder<span class="hljs-operator">?</span>.name <span class="hljs-operator">==</span> folderName <span class="hljs-operator">&amp;&amp;</span>
+            (searchText.isEmpty <span class="hljs-operator">||</span> note.title.localizedStandardContains(searchText))
+        }
+        _notes <span class="hljs-operator">=</span> <span class="hljs-type">Query</span>(filter: predicate,
+                       sort: \<span class="hljs-type">Note</span>.updatedAt, order: .reverse,
+                       animation: .default)
+    }
+
+    <span class="hljs-keyword">var</span> body: <span class="hljs-keyword">some</span> <span class="hljs-type">View</span> {
+        <span class="hljs-type">List</span> {
+            <span class="hljs-type">Section</span>(<span class="hljs-string">&quot;Pinned&quot;</span>) { rows(notes.filter(\.isPinned)) }
+            <span class="hljs-type">Section</span>(<span class="hljs-string">&quot;Notes&quot;</span>) { rows(notes.filter { <span class="hljs-operator">!</span><span class="hljs-variable">$0</span>.isPinned }) }
+        }
+    }
+
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">func</span> <span class="hljs-title function_">rows</span>(<span class="hljs-keyword">_</span> <span class="hljs-params">items</span>: [<span class="hljs-type">Note</span>]) -&gt; <span class="hljs-keyword">some</span> <span class="hljs-type">View</span> {
+        <span class="hljs-type">ForEach</span>(items) { note <span class="hljs-keyword">in</span>
+            <span class="hljs-type">NavigationLink</span> {
+                <span class="hljs-type">NoteEditor</span>(note: note)
+            } label: {
+                <span class="hljs-type">Label</span>(note.title, systemImage: note.isPinned <span class="hljs-operator">?</span> <span class="hljs-string">&quot;pin.fill&quot;</span> : <span class="hljs-string">&quot;note.text&quot;</span>)
+            }
+        }
+    }
+}
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">NoteEditor</span>: <span class="hljs-title class_ inherited__">View</span> {
+    <span class="hljs-meta">@Bindable</span> <span class="hljs-keyword">var</span> note: <span class="hljs-type">Note</span>
+
+    <span class="hljs-keyword">var</span> body: <span class="hljs-keyword">some</span> <span class="hljs-type">View</span> {
+        <span class="hljs-type">Form</span> {
+            <span class="hljs-type">TextField</span>(<span class="hljs-string">&quot;Title&quot;</span>, text: <span class="hljs-variable">$note</span>.title)
+            <span class="hljs-type">TextField</span>(<span class="hljs-string">&quot;Body&quot;</span>, text: <span class="hljs-variable">$note</span>.body, axis: .vertical)
+            <span class="hljs-type">Toggle</span>(<span class="hljs-string">&quot;Pinned&quot;</span>, isOn: <span class="hljs-variable">$note</span>.isPinned)
+            <span class="hljs-type">Picker</span>(<span class="hljs-string">&quot;Priority&quot;</span>, selection: <span class="hljs-variable">$note</span>.priority) {
+                <span class="hljs-type">ForEach</span>(<span class="hljs-type">NotePriority</span>.allCases, id: \.<span class="hljs-keyword">self</span>) { <span class="hljs-type">Text</span>(<span class="hljs-variable">$0</span>.rawValue.capitalized) }
+            }
+        }
+        .onChange(of: note.title) { note.updatedAt <span class="hljs-operator">=</span> .now }
+        .onChange(of: note.body) { note.updatedAt <span class="hljs-operator">=</span> .now }
+    }
+}</code></pre></figure>
+<p><code>#Predicate</code> is checked by the compiler and translated into SQL, so only a subset of Swift is allowed: comparisons, <code>&amp;&amp;</code>/<code>||</code>, optional chaining, <code>contains</code>, <code>localizedStandardContains</code>, <code>starts(with:)</code> and a few more. Calling your own functions or computed properties inside it fails at build time or at runtime. Sort descriptors need a <code>Comparable</code> property, and <code>Bool</code> is not one, which is why pinned notes are split into a section in memory rather than sorted in the query. This example filters by folder name to keep the predicate simple; in a real app with duplicate names, filter on a stored identifier such as a <code>UUID</code> property instead.</p>
+<figure class="fig"><img src="notes-app-mockup.svg" alt="Phone mockup of the finished app: a Work folder with a search field, a pinned note at the top marked with a pin icon, then notes sorted by last edit, and a new-note button in the toolbar" width="960" height="560" loading="lazy" decoding="async"><figcaption>Figure 3. The folder screen: pinned notes first, then newest edits, filtered live by the search field.</figcaption></figure>
+<h2 id="step-5-previews-with-an-in-memory-store"><a class="anchor" href="#step-5-previews-with-an-in-memory-store" aria-hidden="true" tabindex="-1">#</a>Step 5: previews with an in-memory store</h2>
+<p>Previews should never touch the real database. Build an in-memory container, fill it with sample data, and attach it to the preview. On iOS 17 a shared helper works everywhere:</p>
+<figure class="code"><figcaption><span>SampleData.swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-swift"><span class="hljs-keyword">import</span> SwiftUI
+<span class="hljs-keyword">import</span> SwiftData
+
+<span class="hljs-meta">@MainActor</span>
+<span class="hljs-keyword">enum</span> <span class="hljs-title class_">SampleData</span> {
+    <span class="hljs-keyword">static</span> <span class="hljs-keyword">let</span> container: <span class="hljs-type">ModelContainer</span> <span class="hljs-operator">=</span> {
+        <span class="hljs-keyword">let</span> config <span class="hljs-operator">=</span> <span class="hljs-type">ModelConfiguration</span>(isStoredInMemoryOnly: <span class="hljs-literal">true</span>)
+        <span class="hljs-keyword">let</span> container <span class="hljs-operator">=</span> <span class="hljs-keyword">try!</span> <span class="hljs-type">ModelContainer</span>(for: <span class="hljs-type">Folder</span>.<span class="hljs-keyword">self</span>, <span class="hljs-type">Note</span>.<span class="hljs-keyword">self</span>,
+                                            configurations: config)
+        <span class="hljs-keyword">let</span> work <span class="hljs-operator">=</span> <span class="hljs-type">Folder</span>(name: <span class="hljs-string">&quot;Work&quot;</span>)
+        container.mainContext.insert(work)
+        <span class="hljs-keyword">for</span> (title, pinned) <span class="hljs-keyword">in</span> [(<span class="hljs-string">&quot;Q1 plan&quot;</span>, <span class="hljs-literal">true</span>), (<span class="hljs-string">&quot;Standup notes&quot;</span>, <span class="hljs-literal">false</span>), (<span class="hljs-string">&quot;Ideas&quot;</span>, <span class="hljs-literal">false</span>)] {
+            <span class="hljs-keyword">let</span> note <span class="hljs-operator">=</span> <span class="hljs-type">Note</span>(title: title)
+            note.isPinned <span class="hljs-operator">=</span> pinned
+            container.mainContext.insert(note)
+            note.folder <span class="hljs-operator">=</span> work
+        }
+        <span class="hljs-keyword">return</span> container
+    }()
+}
+
+#<span class="hljs-type">Preview</span>(<span class="hljs-string">&quot;Folders&quot;</span>) {
+    <span class="hljs-type">FolderListView</span>()
+        .modelContainer(<span class="hljs-type">SampleData</span>.container)
+}
+
+#<span class="hljs-type">Preview</span>(<span class="hljs-string">&quot;Empty&quot;</span>) {
+    <span class="hljs-type">FolderListView</span>()
+        .modelContainer(for: <span class="hljs-type">Folder</span>.<span class="hljs-keyword">self</span>, inMemory: <span class="hljs-literal">true</span>)
+}</code></pre></figure>
+<p>The <code>try!</code> is acceptable here because it only runs in previews; in app code, handle the error from <code>ModelContainer(for:configurations:)</code>.</p>
+<h2 id="step-6-uniqueness-and-indexes-ios-18"><a class="anchor" href="#step-6-uniqueness-and-indexes-ios-18" aria-hidden="true" tabindex="-1">#</a>Step 6: uniqueness and indexes (iOS 18+)</h2>
+<p>On iOS 18 and macOS 15, two macros go inside the model body. <code>#Unique</code> makes inserts with a matching value <strong>update the existing row</strong> instead of creating a duplicate (an &quot;upsert&quot;), which is ideal when syncing from a server. <code>#Index</code> tells SwiftData which properties you sort and filter on so it can build database indexes.</p>
+<figure class="code"><figcaption><span>Article.swift</span><button class="copy" type="button" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-swift"><span class="hljs-keyword">import</span> Foundation
+<span class="hljs-keyword">import</span> SwiftData
+
+<span class="hljs-keyword">@available</span>(<span class="hljs-keyword">iOS</span> <span class="hljs-number">18</span>, <span class="hljs-keyword">macOS</span> <span class="hljs-number">15</span>, <span class="hljs-operator">*</span>)
+<span class="hljs-meta">@Model</span>
+<span class="hljs-keyword">final</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Article</span> {
+    #<span class="hljs-type">Unique</span>&lt;<span class="hljs-type">Article</span>&gt;([\.remoteID])
+    #<span class="hljs-type">Index</span>&lt;<span class="hljs-type">Article</span>&gt;([\.publishedAt], [\.source, \.publishedAt])
+
+    <span class="hljs-keyword">var</span> remoteID: <span class="hljs-type">Int</span>
+    <span class="hljs-keyword">var</span> title: <span class="hljs-type">String</span>
+    <span class="hljs-keyword">var</span> source: <span class="hljs-type">String</span>
+    <span class="hljs-keyword">var</span> publishedAt: <span class="hljs-type">Date</span>
+
+    <span class="hljs-keyword">init</span>(<span class="hljs-params">remoteID</span>: <span class="hljs-type">Int</span>, <span class="hljs-params">title</span>: <span class="hljs-type">String</span>, <span class="hljs-params">source</span>: <span class="hljs-type">String</span>, <span class="hljs-params">publishedAt</span>: <span class="hljs-type">Date</span>) {
+        <span class="hljs-keyword">self</span>.remoteID <span class="hljs-operator">=</span> remoteID
+        <span class="hljs-keyword">self</span>.title <span class="hljs-operator">=</span> title
+        <span class="hljs-keyword">self</span>.source <span class="hljs-operator">=</span> source
+        <span class="hljs-keyword">self</span>.publishedAt <span class="hljs-operator">=</span> publishedAt
+    }
+}</code></pre></figure>
+<p>On iOS 17, the single-property form <code>@Attribute(.unique) var remoteID: Int</code> does the same job for one property.</p>
+<h2 id="common-mistakes"><a class="anchor" href="#common-mistakes" aria-hidden="true" tabindex="-1">#</a>Common mistakes</h2>
+<ul>
+<li><strong>Expecting relationship arrays to keep their order.</strong> <code>folder.notes</code> comes back in no particular order. Sort it, or query the notes with a <code>SortDescriptor</code>.</li>
+<li><strong>Forgetting the inverse, or declaring it on both sides.</strong> Put <code>@Relationship(inverse:)</code> on one side only. Without an inverse, cascade deletes and automatic back-links will not behave as you expect.</li>
+<li><strong>Using <code>@Query</code> outside a view.</strong> It only works in SwiftUI views with a container in the environment. In a view model or service, use <code>modelContext.fetch(FetchDescriptor&lt;Note&gt;(...))</code>.</li>
+<li><strong>Putting computed properties or custom functions in <code>#Predicate</code>.</strong> Only stored properties and supported operations translate to SQL. Store what you need to filter on.</li>
+<li><strong>Adding a non-optional property with no default to a shipped model.</strong> Existing rows have no value for it, and a lightweight migration fails. Give new properties a default or make them optional, or write a <code>SchemaMigrationPlan</code>.</li>
+<li><strong>Planning CloudKit sync with <code>#Unique</code> or required relationships.</strong> CloudKit-backed stores need optional relationships and default values, and do not support unique constraints. Decide on sync before you design the schema.</li>
+</ul>
+<h2 id="faq"><a class="anchor" href="#faq" aria-hidden="true" tabindex="-1">#</a>FAQ</h2>
+<h3 id="what-ios-version-does-swiftdata-require"><a class="anchor" href="#what-ios-version-does-swiftdata-require" aria-hidden="true" tabindex="-1">#</a>What iOS version does SwiftData require?</h3>
+<p>SwiftData requires iOS 17, iPadOS 17, macOS 14, watchOS 10, tvOS 17 or visionOS 1 and later. Newer features need newer systems: the #Unique and #Index macros need iOS 18 and macOS 15, and model class inheritance needs iOS 26. If you must support iOS 16 or earlier, use Core Data.</p>
+<h3 id="do-i-need-to-call-save-in-swiftdata"><a class="anchor" href="#do-i-need-to-call-save-in-swiftdata" aria-hidden="true" tabindex="-1">#</a>Do I need to call save() in SwiftData?</h3>
+<p>Usually not. The main context created by .modelContainer has autosave enabled and saves after UI events and when the app moves to the background. Call try modelContext.save() yourself when you need the data on disk immediately, for example before sharing the file or in a background context you created.</p>
+<h3 id="how-do-i-filter-a-swiftdata-query-with-a-value-from-the-view"><a class="anchor" href="#how-do-i-filter-a-swiftdata-query-with-a-value-from-the-view" aria-hidden="true" tabindex="-1">#</a>How do I filter a SwiftData @Query with a value from the view?</h3>
+<p>Move the list into a child view and build the query in its initializer: create a #Predicate that captures the value, then assign _items = Query(filter: predicate, sort: ...). Each time the parent passes a new value, SwiftUI recreates the child and the query runs with the new filter.</p>
+<h3 id="what-is-the-difference-between-swiftdata-and-core-data"><a class="anchor" href="#what-is-the-difference-between-swiftdata-and-core-data" aria-hidden="true" tabindex="-1">#</a>What is the difference between SwiftData and Core Data?</h3>
+<p>SwiftData is built on the same storage technology as Core Data but replaces the model editor and NSManagedObject subclasses with Swift macros on plain classes, and replaces NSFetchedResultsController with @Query. Core Data still offers more control, such as fetched properties, custom migrations in more detail and support for older iOS versions.</p>
+
+  </div>
+  <section class="author" aria-label="About the author">
+    <p><strong>Yifei Zhou</strong> is a Simon Fraser University economics graduate in Burnaby, BC, who builds iOS and web apps and AI automation. More on the <a href="/">case file</a> or <a href="https://github.com/lmentrix" rel="me">GitHub</a>.</p>
+  </section>
+  <nav class="pager" aria-label="More posts">
+    <a href="/blog/swiftui-layout-hstack-vstack-frame-spacer/"><span>← Older</span>SwiftUI Layout Explained: How HStack, VStack, frame and Spacer Actually Size Views</a>
+    <span></span>
+  </nav>
+</article>
+</main>
+<footer data-nosnippet>
+  <span>© Yifei Zhou · Burnaby, BC</span>
+  <span><a href="/blog/feed.xml">RSS</a> · <a href="https://github.com/lmentrix" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/yifei-zhou-b4b707184/" rel="me">LinkedIn</a></span>
+</footer>
+<script>
+document.querySelectorAll("button.copy").forEach(b => b.addEventListener("click", () => {
+  const code = b.closest("figure").querySelector("code").innerText;
+  navigator.clipboard.writeText(code).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1400); });
+}));
+</script>
+</body>
+</html>

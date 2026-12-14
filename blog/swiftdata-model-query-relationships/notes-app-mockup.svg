@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="t">
+  <title id="t">Mockup of the Work folder screen with search, pinned notes and recent notes</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#9fdcff"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#f45d50"/></marker>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#f2c46d"/></marker>
+    <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#9fdcff" stroke-opacity=".05"/></pattern>
+  </defs>
+  <style>
+    .hd{font:700 13px 'JetBrains Mono',Menlo,Consolas,monospace;letter-spacing:.22em;fill:#f45d50}
+    .s{font:400 12.5px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#8a97a3}
+    .t{font:500 15px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#e6ecf1}
+    .c{font:600 14px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#9fdcff}
+    .am{font:600 13px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#f2c46d}
+    .rd{font:600 13px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#f45d50}
+    .big{font:700 20px 'JetBrains Mono',Menlo,Consolas,monospace;fill:#e6ecf1}
+    .box{fill:#0d1218;stroke:#3a4a57;stroke-width:1.2}
+    .key{fill:rgba(159,220,255,.08);stroke:#9fdcff;stroke-width:1.4}
+  </style>
+  <rect width="960" height="560" fill="#0a0e13"/>
+  <rect width="960" height="560" fill="url(#g)"/>
+  <text x="40" y="44" class="hd">THE RESULT</text>
+  <text x="40" y="66" class="s">FolderDetailView with NoteResults</text>
+
+  <rect x="320" y="80" width="300" height="460" rx="36" fill="#0d1218" stroke="#3a4a57" stroke-width="2"/>
+  <rect x="420" y="94" width="100" height="22" rx="11" fill="#000"/>
+  <text x="344" y="150" class="c">&lt; Folders</text>
+  <text x="572" y="150" class="c">✎</text>
+  <text x="344" y="192" class="big">Work</text>
+  <rect x="344" y="208" width="252" height="32" rx="8" fill="#151c24"/>
+  <text x="358" y="229" class="s">⌕ Search</text>
+
+  <text x="344" y="268" class="s">PINNED</text>
+  <rect x="344" y="278" width="252" height="44" rx="8" fill="#151c24"/>
+  <text x="358" y="305" class="am">⚑</text>
+  <text x="382" y="305" class="t">Q1 plan</text>
+  <text x="578" y="305" class="s">›</text>
+
+  <text x="344" y="350" class="s">NOTES</text>
+  <rect x="344" y="360" width="252" height="132" rx="8" fill="#151c24"/>
+  <text x="358" y="387" class="c">▤</text><text x="382" y="387" class="t">Standup notes</text><text x="578" y="387" class="s">›</text>
+  <line x1="382" y1="404" x2="596" y2="404" stroke="#3a4a57"/>
+  <text x="358" y="431" class="c">▤</text><text x="382" y="431" class="t">Ideas</text><text x="578" y="431" class="s">›</text>
+  <line x1="382" y1="448" x2="596" y2="448" stroke="#3a4a57"/>
+  <text x="358" y="475" class="c">▤</text><text x="382" y="475" class="t">Untitled</text><text x="578" y="475" class="s">›</text>
+
+  <path d="M630 150 H700" fill="none" stroke="#9fdcff" stroke-width="1.4" marker-end="url(#a)" transform="rotate(180 665 150)"/>
+  <text x="710" y="146" class="c">New Note</text>
+  <text x="710" y="166" class="s">insert + note.folder</text>
+  <path d="M630 225 H700" fill="none" stroke="#9fdcff" stroke-width="1.4" marker-end="url(#a)" transform="rotate(180 665 225)"/>
+  <text x="710" y="221" class="c">.searchable</text>
+  <text x="710" y="241" class="s">rebuilds the #Predicate</text>
+  <path d="M630 300 H700" fill="none" stroke="#f2c46d" stroke-width="1.4" marker-end="url(#m)" transform="rotate(180 665 300)"/>
+  <text x="710" y="296" class="am">isPinned == true</text>
+  <text x="710" y="316" class="s">own section, first</text>
+  <path d="M630 425 H700" fill="none" stroke="#f2c46d" stroke-width="1.4" marker-end="url(#m)" transform="rotate(180 665 425)"/>
+  <text x="710" y="421" class="am">sort: updatedAt</text>
+  <text x="710" y="441" class="s">newest edit first</text>
+
+  <path d="M310 192 H240" fill="none" stroke="#f45d50" stroke-width="1.4" marker-end="url(#r)" transform="rotate(180 275 192)"/>
+  <text x="40" y="188" class="rd">$folder.name</text>
+  <text x="40" y="208" class="s">tap title to rename</text>
+</svg>
